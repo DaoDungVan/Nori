@@ -1,0 +1,27 @@
+# Git hooks bind every agent and developer. Installed by `bun run prepare`.
+pre-commit:
+  commands:
+    guard-main:
+      run: sh scripts/guard-main.sh
+    guard-secrets:
+      run: sh scripts/guard-secrets.sh
+    lint:
+      run: bun run lint
+    boundary:
+      run: bun run boundary
+    dart-format:
+      glob: "*.dart"
+      run: dart format --output=none --set-exit-if-changed {staged_files}
+
+commit-msg:
+  commands:
+    commitlint:
+      run: bunx commitlint --edit {1}
+    no-ai-attribution:
+      run: sh scripts/guard-commit-msg.sh {1}
+
+pre-push:
+  commands:
+    guard-push:
+      use_stdin: true
+      run: sh scripts/guard-push.sh
