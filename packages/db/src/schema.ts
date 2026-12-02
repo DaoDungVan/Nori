@@ -162,3 +162,39 @@ export const nutritionGoal = pgTable(
     ),
   ],
 )
+
+export const moodLog = pgTable(
+  'mood_log',
+  {
+    id: id(),
+    userId: ownerId(),
+    /** 1 is very bad, 5 very good. */
+    mood: integer('mood').notNull(),
+    loggedAt: moment('logged_at').notNull(),
+    note: text('note'),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (table) => [
+    index('mood_log_user_time_idx').on(table.userId, table.loggedAt),
+    check('mood_log_mood_check', sql`${table.mood} between 1 and 5`),
+  ],
+)
+
+export const sleepLog = pgTable(
+  'sleep_log',
+  {
+    id: id(),
+    userId: ownerId(),
+    bedAt: moment('bed_at').notNull(),
+    wokeAt: moment('woke_at').notNull(),
+    quality: integer('quality').notNull(),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (table) => [
+    index('sleep_log_user_time_idx').on(table.userId, table.wokeAt),
+    check('sleep_log_quality_check', sql`${table.quality} between 1 and 5`),
+    check('sleep_log_order_check', sql`${table.wokeAt} > ${table.bedAt}`),
+  ],
+)
