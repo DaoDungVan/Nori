@@ -18,6 +18,9 @@ class DayController extends ChangeNotifier {
   final VoidCallback onUnauthorized;
 
   List<Meal> meals = const [];
+
+  /// Meals of the 30 days that end with the shown one.
+  List<Meal> recentMeals = const [];
   List<Exercise> workouts = const [];
   NutritionGoal? goal;
   bool loaded = false;
@@ -28,6 +31,9 @@ class DayController extends ChangeNotifier {
 
   int _latestLoad = 0;
   bool _disposed = false;
+
+  /// Goes up with every load, for what loads alongside the day.
+  int get generation => _latestLoad;
 
   /// A past day picked by the user. Null keeps following today.
   DateTime? _picked;
@@ -50,6 +56,7 @@ class DayController extends ChangeNotifier {
     _picked = day.isBefore(_dayOf(DateTime.now())) ? day : null;
     // Records of another day must not be shown under this one.
     meals = const [];
+    recentMeals = const [];
     workouts = const [];
     loaded = false;
     return load();
@@ -93,14 +100,21 @@ class DayController extends ChangeNotifier {
       final meals = _nutrition.meals(from, to);
       final workouts = _exercises.exercises(from, to);
       final goal = _nutrition.goal();
-      await Future.wait<Object?>([meals, workouts, goal]);
+      // The server answers ranges of up to 31 days.
+      final recent = _nutrition.meals(
+        DateTime(from.year, from.month, from.day - 29),
+        to,
+      );
+      await Future.wait<Object?>([meals, workouts, goal, recent]);
       final (newMeals, newWorkouts, newGoal) = (
         await meals,
         await workouts,
         await goal,
       );
+      final newRecent = await recent;
       if (load != _latestLoad) return;
       this.meals = newMeals;
+      recentMeals = newRecent;
       this.workouts = newWorkouts;
       this.goal = newGoal;
       loaded = true;

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../api/api_client.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../widgets/breakpoints.dart';
 import '../../../widgets/display_text.dart';
 import '../../../widgets/mascot/nori_greeting.dart';
 import '../../../widgets/motion/appear.dart';
@@ -12,8 +14,12 @@ class DayScroll extends StatelessWidget {
     required this.day,
     required this.header,
     required this.children,
+    this.maxWidth = Breakpoints.column,
     super.key,
   });
+
+  /// Widest the content gets; it is centred in a wider window.
+  final double maxWidth;
 
   final DayController day;
   final Widget header;
@@ -35,32 +41,39 @@ class DayScroll extends StatelessWidget {
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           padding: EdgeInsets.fromLTRB(20, 12, 20, 24 + below),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              header,
-              const SizedBox(height: 16),
-              if (error != null) ...[
-                Text(apiErrorText(l10n, error), textAlign: TextAlign.center),
-                TextButton(onPressed: day.load, child: Text(l10n.retry)),
-              ],
-              if (day.loaded)
-                for (final (order, child) in children.indexed)
-                  Appear(order: order.clamp(0, 5), child: child)
-              else if (error == null)
-                Padding(
-                  padding: const EdgeInsets.all(48),
-                  child: Center(
-                    // Nori greets while the app opens; later waits are short.
-                    child: day.opening
-                        ? const NoriGreeting(size: 160)
-                        : const CircularProgressIndicator(),
-                  ),
-                ),
-            ],
+          child: Center(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: maxWidth),
+              child: _content(l10n, error),
+            ),
           ),
         ),
       ),
     );
   }
+
+  Widget _content(AppLocalizations l10n, ApiError? error) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      header,
+      const SizedBox(height: 16),
+      if (error != null) ...[
+        Text(apiErrorText(l10n, error), textAlign: TextAlign.center),
+        TextButton(onPressed: day.load, child: Text(l10n.retry)),
+      ],
+      if (day.loaded)
+        for (final (order, child) in children.indexed)
+          Appear(order: order.clamp(0, 5), child: child)
+      else if (error == null)
+        Padding(
+          padding: const EdgeInsets.all(48),
+          child: Center(
+            // Nori greets while the app opens; later waits are short.
+            child: day.opening
+                ? const NoriGreeting(size: 160)
+                : const CircularProgressIndicator(),
+          ),
+        ),
+    ],
+  );
 }

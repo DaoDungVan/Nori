@@ -29,7 +29,7 @@ class RecordList extends StatelessWidget {
               for (final (index, record) in records.indexed) ...[
                 if (index > 0)
                   const Divider(height: 1, indent: 72, endIndent: 16),
-                _Row(key: ValueKey(record.id), record: record),
+                RecordRow(key: ValueKey(record.id), record: record),
               ],
             ],
           ),
@@ -39,8 +39,9 @@ class RecordList extends StatelessWidget {
   }
 }
 
-class _Row extends StatelessWidget {
-  const _Row({required this.record, super.key});
+/// One record in a list; tapping it shows its details.
+class RecordRow extends StatelessWidget {
+  const RecordRow({required this.record, super.key});
 
   final DayRecord record;
 
@@ -62,39 +63,40 @@ class _Row extends StatelessWidget {
           onTap: () => showRecordSheet(context, record),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            child: Row(
-              spacing: 12,
-              children: [
-                RecordIcon(record: record),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: 2,
-                    children: [
-                      Text(record.name, style: strong),
-                      Text(record.kind, style: muted),
-                    ],
+            child: LayoutBuilder(
+              builder: (context, row) => Row(
+                spacing: 12,
+                children: [
+                  RecordIcon(record: record),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: 2,
+                      children: [
+                        Text(record.name, style: strong),
+                        Text(record.kind, style: muted),
+                      ],
+                    ),
                   ),
-                ),
-                // Capped, so that large text leaves room for the name.
-                ConstrainedBox(
-                  constraints: BoxConstraints(
-                    maxWidth: MediaQuery.sizeOf(context).width * 0.3,
+                  // Capped by the row, which may be one of two columns, so
+                  // that large text leaves room for the name.
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxWidth: row.maxWidth * 0.32),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      spacing: 2,
+                      children: [
+                        Text(
+                          record.value,
+                          style: strong,
+                          textAlign: TextAlign.end,
+                        ),
+                        Text(time, style: muted),
+                      ],
+                    ),
                   ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    spacing: 2,
-                    children: [
-                      Text(
-                        record.value,
-                        style: strong,
-                        textAlign: TextAlign.end,
-                      ),
-                      Text(time, style: muted),
-                    ],
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

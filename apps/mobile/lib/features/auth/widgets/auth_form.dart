@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../../../widgets/motion/switching.dart';
 import '../auth_api.dart';
 
 class AuthForm extends StatefulWidget {
@@ -43,6 +44,20 @@ class _AuthFormState extends State<AuthForm> {
     _email.dispose();
     _password.dispose();
     super.dispose();
+  }
+
+  /// Moves between signing in and signing up, keeping what was typed but not
+  /// the complaints about the other form.
+  void _switch() {
+    final typed = [
+      for (final field in [_name, _email, _password]) (field, field.text),
+    ];
+    _form.currentState!.reset();
+    for (final (field, text) in typed) {
+      field.text = text;
+    }
+    setState(() => _error = null);
+    widget.onSwitch();
   }
 
   Future<void> _submit() async {
@@ -91,18 +106,25 @@ class _AuthFormState extends State<AuthForm> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (widget.signingUp) ...[
-              TextFormField(
-                controller: _name,
-                decoration: InputDecoration(labelText: l10n.nameLabel),
-                textCapitalization: TextCapitalization.words,
-                textInputAction: TextInputAction.next,
-                autofillHints: const [AutofillHints.givenName],
-                validator: (value) =>
-                    (value ?? '').trim().isEmpty ? l10n.nameRequired : null,
+            Reveal(
+              visible: widget.signingUp,
+              child: Padding(
+                // The top is room for the raised label; Reveal clips outside it.
+                padding: const EdgeInsets.only(top: 8, bottom: 12),
+                child: TextFormField(
+                  controller: _name,
+                  decoration: InputDecoration(labelText: l10n.nameLabel),
+                  textCapitalization: TextCapitalization.words,
+                  textInputAction: TextInputAction.next,
+                  autofillHints: const [AutofillHints.givenName],
+                  // Not asked for while the field is on its way out.
+                  validator: (value) =>
+                      widget.signingUp && (value ?? '').trim().isEmpty
+                      ? l10n.nameRequired
+                      : null,
+                ),
               ),
-              gap,
-            ],
+            ),
             TextFormField(
               controller: _email,
               decoration: InputDecoration(labelText: l10n.emailLabel),
@@ -161,13 +183,13 @@ class _AuthFormState extends State<AuthForm> {
                       dimension: 22,
                       child: CircularProgressIndicator(strokeWidth: 2.5),
                     )
-                  : Text(widget.signingUp ? l10n.signUp : l10n.signIn),
+                  : FadingText(widget.signingUp ? l10n.signUp : l10n.signIn),
             ),
+            gap, // so the highlight on hover does not touch the button above
             TextButton(
-              onPressed: _busy ? null : widget.onSwitch,
-              child: Text(
+              onPressed: _busy ? null : _switch,
+              child: FadingText(
                 widget.signingUp ? l10n.goToSignIn : l10n.goToSignUp,
-                textAlign: TextAlign.center,
               ),
             ),
           ],

@@ -1,94 +1,91 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
-import '../../widgets/display_text.dart';
-import '../../widgets/form_sheet.dart';
-import '../../widgets/mascot/nori_mascot.dart';
-import '../nutrition/widgets/goal_form.dart';
+import '../../widgets/breakpoints.dart';
+import '../nutrition/meal_history.dart';
+import '../wellbeing/wellbeing_controller.dart';
+import '../wellbeing/widgets/wellbeing_card.dart';
 import 'day_controller.dart';
 import 'widgets/date_switcher.dart';
 import 'widgets/day_scroll.dart';
-import 'widgets/day_timeline.dart';
-import 'widgets/energy_leaves.dart';
 import 'widgets/insight_card.dart';
+import 'widgets/today/energy_hero.dart';
+import 'widgets/today/frequent_card.dart';
+import 'widgets/today/meal_card.dart';
+import 'widgets/today/today_header.dart';
+import 'widgets/today/week_chart.dart';
+import 'widgets/today/workout_card.dart';
 
 class TodayView extends StatelessWidget {
-  const TodayView({required this.day, required this.onShowBody, super.key});
+  const TodayView({
+    required this.name,
+    required this.day,
+    required this.wellbeing,
+    required this.onShowBody,
+    super.key,
+  });
 
+  final String name;
   final DayController day;
+  final WellbeingController wellbeing;
 
   /// Opens the training tab, where the body figure is.
   final VoidCallback onShowBody;
 
-  /// How the energy left comes out of the target, in words and numbers.
-  String _sum(AppLocalizations l10n) {
-    final target = day.goal?.dailyCalorieTargetKcal;
-    if (target == null) return l10n.estimateNote;
-    final burned = day.burnedKcal;
-    final budget = burned == 0
-        ? l10n.budgetGoal(formatNumber(target))
-        : l10n.budgetWithWorkout(formatNumber(target), formatNumber(burned));
-    final eaten = formatNumber(day.eatenKcal);
-    final left = target + burned - day.eatenKcal;
-    return left < 0
-        ? l10n.sumOver(budget, eaten, formatNumber(-left))
-        : l10n.sumLeft(budget, eaten, formatNumber(left));
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
+    final wide = Breakpoints.isWide(context);
     final trained = day.trainedGroups;
+    final frequent = frequentMeals(day.recentMeals);
+
+    final hero = EnergyHero(day: day);
+    final week = WeekChart(
+      days: dailyEnergy(day.recentMeals, day.date),
+      target: day.goal?.dailyCalorieTargetKcal,
+    );
+    final meals = MealCard(day: day);
+    final checkIn = WellbeingCard(wellbeing: wellbeing);
+    final training = [
+      WorkoutCard(day: day),
+      if (trained.isNotEmpty)
+        InsightCard(
+          trained: trained,
+          today: day.isToday,
+          onShowBody: onShowBody,
+        ),
+    ];
+    final again = [
+      if (frequent.isNotEmpty) FrequentCard(day: day, meals: frequent),
+    ];
 
     return DayScroll(
       day: day,
-      header: DateSwitcher(day: day),
+      maxWidth: wide ? Breakpoints.dashboard : Breakpoints.column,
+      header: TodayHeader(
+        greeting: l10n.greetingName(name),
+        date: day.date,
+        switcher: DateSwitcher(day: day),
+      ),
       children: [
-        EnergyLeaves(
-          eaten: day.eatenKcal,
-          burned: day.burnedKcal,
-          target: day.goal?.dailyCalorieTargetKcal,
-          trained: trained.length,
-          onShowBody: onShowBody,
-        ),
-        Padding(
-          padding: const EdgeInsets.only(top: 6, bottom: 6),
-          child: Text(
-            _sum(l10n),
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ),
-        if (day.goal == null)
-          TextButton(
-            onPressed: () => showFormSheet(context, GoalForm(day: day)),
-            child: Text(l10n.setGoal),
-          ),
-        if (trained.isNotEmpty) ...[
-          const SizedBox(height: 6),
-          InsightCard(
-            trained: trained,
-            today: day.isToday,
-            onShowBody: onShowBody,
-          ),
-        ],
-        const SizedBox(height: 12),
-        if (day.meals.isNotEmpty || day.workouts.isNotEmpty)
-          DayTimeline(day: day)
-        else ...[
-          Center(child: NoriMascot(label: l10n.mascotLabel, size: 120)),
-          const SizedBox(height: 8),
-          Text(
-            l10n.todayEmptyTitle,
-            style: theme.textTheme.titleMedium,
-            textAlign: TextAlign.center,
-          ),
-          Text(l10n.todayEmptyBody, textAlign: TextAlign.center),
-        ],
+        if (wide)
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 20,
+            children: [
+              Expanded(flex: 17, child: _stack([hero, checkIn, week])),
+              Expanded(flex: 11, child: _stack([meals, ...training, ...again])),
+            ],
+          )
+        else
+          _stack([hero, checkIn, meals, ...training, week, ...again]),
       ],
     );
   }
+
+  static Widget _stack(List<Widget> cards) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    spacing: 16,
+    children: cards,
+  );
 }

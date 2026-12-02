@@ -7,11 +7,16 @@ import 'package:http/testing.dart';
 class FakeServer {
   final meals = <Map<String, Object?>>[];
   final exercises = <Map<String, Object?>>[];
+  final moods = <Map<String, Object?>>[];
+  final sleeps = <Map<String, Object?>>[];
   Map<String, Object?>? goal;
   final requests = <http.Request>[];
 
   /// When set, every request is answered with this status.
   int? failWith;
+
+  /// Routes that answer with a server error.
+  final failing = <String>{};
 
   late final client = MockClient(handle);
 
@@ -21,9 +26,15 @@ class FakeServer {
     if (status != null) return _json({}, status);
 
     final [_, resource, ...rest] = request.url.pathSegments;
+    if (failing.contains(resource)) return _json({}, 500);
     if (resource == 'nutrition-goal') return _goal(request);
 
-    final records = resource == 'meals' ? meals : exercises;
+    final records = switch (resource) {
+      'meals' => meals,
+      'moods' => moods,
+      'sleeps' => sleeps,
+      _ => exercises,
+    };
     switch (request.method) {
       case 'POST':
         final record = {..._body(request), 'id': 'new-${records.length}'};
@@ -49,7 +60,11 @@ class FakeServer {
     final to = DateTime.parse(query['to']!);
     bool inside(Map<String, Object?> record) {
       final time = DateTime.parse(
-        (record['eatenAt'] ?? record['performedAt'])! as String,
+        (record['eatenAt'] ??
+                record['performedAt'] ??
+                record['loggedAt'] ??
+                record['wokeAt'])!
+            as String,
       );
       return !time.isBefore(from) && time.isBefore(to);
     }

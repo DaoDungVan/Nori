@@ -40,9 +40,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get add => 'Thêm';
 
   @override
-  String get muscleStat => 'nhóm cơ';
-
-  @override
   String get noGoalCaption => 'chưa đặt mục tiêu';
 
   @override
@@ -108,45 +105,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get themeSystem => 'Theo hệ thống';
 
   @override
-  String get todayEmptyTitle => 'Chưa có ghi nhận nào';
-
-  @override
-  String get todayEmptyBody => 'Bấm nút + để thêm bữa ăn hoặc buổi tập.';
-
-  @override
-  String get kcalLeft => 'kcal còn lại';
+  String get kcalLeft => 'kcal còn ăn được';
 
   @override
   String get kcalOver => 'kcal vượt mục tiêu';
-
-  @override
-  String get kcalEaten => 'kcal đã nạp';
 
   @override
   String get estimateNote => 'Số calo là ước tính.';
 
   @override
   String get kcalNotEntered => 'Chưa nhập calo';
-
-  @override
-  String budgetGoal(String target) {
-    return 'Mục tiêu $target';
-  }
-
-  @override
-  String budgetWithWorkout(String target, String burned) {
-    return 'Mục tiêu $target + tập $burned';
-  }
-
-  @override
-  String sumLeft(String budget, String eaten, String left) {
-    return '$budget − đã ăn $eaten = còn $left kcal (ước tính)';
-  }
-
-  @override
-  String sumOver(String budget, String eaten, String over) {
-    return '$budget − đã ăn $eaten = vượt $over kcal (ước tính)';
-  }
 
   @override
   String get setGoal => 'Đặt mục tiêu calo';
@@ -296,13 +264,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get signInTitle => 'Chào mừng bạn trở lại';
 
   @override
-  String get signInSubtitle => 'Đăng nhập để tiếp tục cùng Nori.';
+  String get signInSubtitle => 'Hôm nay bạn ăn gì, tập gì rồi?';
 
   @override
   String get signUpTitle => 'Mình là Nori';
 
   @override
-  String get signUpSubtitle => 'Tạo tài khoản để lưu nhật ký của riêng bạn.';
+  String get signUpSubtitle => 'Theo dõi bữa ăn, buổi tập và calo mỗi ngày.';
 
   @override
   String get nameLabel => 'Tên gọi';
@@ -371,4 +339,187 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get retry => 'Thử lại';
+
+  @override
+  String greetingName(String name) {
+    return 'Chào $name';
+  }
+
+  @override
+  String get mealsTitle => 'Bữa ăn';
+
+  @override
+  String get trainingTitle => 'Tập luyện';
+
+  @override
+  String get statTarget => 'Không ăn quá';
+
+  @override
+  String get statEaten => 'Đã ăn';
+
+  @override
+  String get statBurned => 'Tập đốt thêm';
+
+  @override
+  String get notLogged => 'Chưa ghi';
+
+  @override
+  String get weekTitle => '7 ngày qua';
+
+  @override
+  String get weekUnit => 'Đã ăn (kcal)';
+
+  @override
+  String weekAverage(int count, String value) {
+    return 'Trung bình $count ngày trước đã ghi: $value kcal';
+  }
+
+  @override
+  String get weekEmpty => 'Chưa ghi ngày nào trước đó.';
+
+  @override
+  String weekTarget(String value) {
+    return 'Vạch ngang: không ăn quá $value kcal';
+  }
+
+  @override
+  String get weekNoData => 'chưa ghi';
+
+  @override
+  String get frequentTitle => 'Món bạn hay ăn';
+
+  @override
+  String frequentCount(int count) {
+    return 'đã ghi $count lần';
+  }
+
+  @override
+  String addedMeal(String name) {
+    return 'Đã thêm $name';
+  }
+
+  @override
+  String sumGoal(String target) {
+    return '$target được ăn tối đa';
+  }
+
+  @override
+  String sumGoalWithWorkout(String target, String burned) {
+    return '$target được ăn tối đa + $burned tập';
+  }
+
+  @override
+  String sumLine(String budget, String eaten, String result) {
+    return '$budget − $eaten đã ăn = $result';
+  }
+
+  @override
+  String sumOverResult(String over) {
+    return 'vượt $over';
+  }
+
+  @override
+  String get overSlightTitle => 'Hơn mục tiêu một chút';
+
+  @override
+  String get overClearTitle => 'Hơn mục tiêu khá nhiều';
+
+  @override
+  String get overHighTitle => 'Hơn mục tiêu rất nhiều';
+
+  @override
+  String overAmount(String over) {
+    return 'Đã ăn hơn mục tiêu $over kcal (ước tính).';
+  }
+
+  @override
+  String get overClearAdvice => 'Bạn xem lại các món đã ghi trong ngày nhé.';
+
+  @override
+  String get overHighAdvice =>
+      'Các bữa sau bạn cứ ăn như bình thường nhé. Nếu chuyện này hay lặp lại hoặc bạn thấy khó kiểm soát việc ăn, bạn có thể trao đổi với người có chuyên môn.';
+
+  @override
+  String get understood => 'Đã hiểu';
+
+  @override
+  String get wellbeingTitle => 'Tâm trạng và giấc ngủ';
+
+  @override
+  String get moodQuestionToday => 'Hôm nay bạn thấy thế nào?';
+
+  @override
+  String get moodQuestionPast => 'Hôm đó bạn thấy thế nào?';
+
+  @override
+  String get mood1 => 'Rất tệ';
+
+  @override
+  String get mood2 => 'Không vui';
+
+  @override
+  String get mood3 => 'Bình thường';
+
+  @override
+  String get mood4 => 'Vui';
+
+  @override
+  String get mood5 => 'Rất vui';
+
+  @override
+  String get moodRemove => 'Xóa tâm trạng';
+
+  @override
+  String moodRecord(String mood) {
+    return 'Tâm trạng: $mood';
+  }
+
+  @override
+  String get sleepTitle => 'Giấc ngủ';
+
+  @override
+  String get sleepEmpty => 'Chưa ghi giấc ngủ';
+
+  @override
+  String get sleepAdd => 'Ghi giấc ngủ';
+
+  @override
+  String get sleepEdit => 'Sửa';
+
+  @override
+  String get sleepBedLabel => 'Giờ đi ngủ';
+
+  @override
+  String get sleepWakeLabel => 'Giờ thức dậy';
+
+  @override
+  String get sleepQualityLabel => 'Ngủ thế nào?';
+
+  @override
+  String get sleepSameTime => 'Giờ đi ngủ và giờ thức dậy phải khác nhau.';
+
+  @override
+  String sleepHours(String hours) {
+    return '$hours giờ';
+  }
+
+  @override
+  String sleepHoursMinutes(String hours, String minutes) {
+    return '$hours giờ $minutes phút';
+  }
+
+  @override
+  String get quality1 => 'Rất kém';
+
+  @override
+  String get quality2 => 'Kém';
+
+  @override
+  String get quality3 => 'Tạm được';
+
+  @override
+  String get quality4 => 'Ngon';
+
+  @override
+  String get quality5 => 'Rất ngon';
 }

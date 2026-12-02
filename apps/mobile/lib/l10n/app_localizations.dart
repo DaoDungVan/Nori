@@ -154,12 +154,6 @@ abstract class AppLocalizations {
   /// **'Thêm'**
   String get add;
 
-  /// No description provided for @muscleStat.
-  ///
-  /// In vi, this message translates to:
-  /// **'nhóm cơ'**
-  String get muscleStat;
-
   /// No description provided for @noGoalCaption.
   ///
   /// In vi, this message translates to:
@@ -274,22 +268,10 @@ abstract class AppLocalizations {
   /// **'Theo hệ thống'**
   String get themeSystem;
 
-  /// No description provided for @todayEmptyTitle.
-  ///
-  /// In vi, this message translates to:
-  /// **'Chưa có ghi nhận nào'**
-  String get todayEmptyTitle;
-
-  /// No description provided for @todayEmptyBody.
-  ///
-  /// In vi, this message translates to:
-  /// **'Bấm nút + để thêm bữa ăn hoặc buổi tập.'**
-  String get todayEmptyBody;
-
   /// No description provided for @kcalLeft.
   ///
   /// In vi, this message translates to:
-  /// **'kcal còn lại'**
+  /// **'kcal còn ăn được'**
   String get kcalLeft;
 
   /// No description provided for @kcalOver.
@@ -297,12 +279,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'kcal vượt mục tiêu'**
   String get kcalOver;
-
-  /// No description provided for @kcalEaten.
-  ///
-  /// In vi, this message translates to:
-  /// **'kcal đã nạp'**
-  String get kcalEaten;
 
   /// No description provided for @estimateNote.
   ///
@@ -315,30 +291,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Chưa nhập calo'**
   String get kcalNotEntered;
-
-  /// No description provided for @budgetGoal.
-  ///
-  /// In vi, this message translates to:
-  /// **'Mục tiêu {target}'**
-  String budgetGoal(String target);
-
-  /// No description provided for @budgetWithWorkout.
-  ///
-  /// In vi, this message translates to:
-  /// **'Mục tiêu {target} + tập {burned}'**
-  String budgetWithWorkout(String target, String burned);
-
-  /// No description provided for @sumLeft.
-  ///
-  /// In vi, this message translates to:
-  /// **'{budget} − đã ăn {eaten} = còn {left} kcal (ước tính)'**
-  String sumLeft(String budget, String eaten, String left);
-
-  /// No description provided for @sumOver.
-  ///
-  /// In vi, this message translates to:
-  /// **'{budget} − đã ăn {eaten} = vượt {over} kcal (ước tính)'**
-  String sumOver(String budget, String eaten, String over);
 
   /// No description provided for @setGoal.
   ///
@@ -613,7 +565,7 @@ abstract class AppLocalizations {
   /// No description provided for @signInSubtitle.
   ///
   /// In vi, this message translates to:
-  /// **'Đăng nhập để tiếp tục cùng Nori.'**
+  /// **'Hôm nay bạn ăn gì, tập gì rồi?'**
   String get signInSubtitle;
 
   /// No description provided for @signUpTitle.
@@ -625,7 +577,7 @@ abstract class AppLocalizations {
   /// No description provided for @signUpSubtitle.
   ///
   /// In vi, this message translates to:
-  /// **'Tạo tài khoản để lưu nhật ký của riêng bạn.'**
+  /// **'Theo dõi bữa ăn, buổi tập và calo mỗi ngày.'**
   String get signUpSubtitle;
 
   /// No description provided for @nameLabel.
@@ -753,6 +705,318 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Thử lại'**
   String get retry;
+
+  /// No description provided for @greetingName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chào {name}'**
+  String greetingName(String name);
+
+  /// No description provided for @mealsTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bữa ăn'**
+  String get mealsTitle;
+
+  /// No description provided for @trainingTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tập luyện'**
+  String get trainingTitle;
+
+  /// No description provided for @statTarget.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không ăn quá'**
+  String get statTarget;
+
+  /// No description provided for @statEaten.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã ăn'**
+  String get statEaten;
+
+  /// No description provided for @statBurned.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tập đốt thêm'**
+  String get statBurned;
+
+  /// No description provided for @notLogged.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa ghi'**
+  String get notLogged;
+
+  /// No description provided for @weekTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'7 ngày qua'**
+  String get weekTitle;
+
+  /// No description provided for @weekUnit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã ăn (kcal)'**
+  String get weekUnit;
+
+  /// No description provided for @weekAverage.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trung bình {count} ngày trước đã ghi: {value} kcal'**
+  String weekAverage(int count, String value);
+
+  /// No description provided for @weekEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa ghi ngày nào trước đó.'**
+  String get weekEmpty;
+
+  /// No description provided for @weekTarget.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vạch ngang: không ăn quá {value} kcal'**
+  String weekTarget(String value);
+
+  /// No description provided for @weekNoData.
+  ///
+  /// In vi, this message translates to:
+  /// **'chưa ghi'**
+  String get weekNoData;
+
+  /// No description provided for @frequentTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Món bạn hay ăn'**
+  String get frequentTitle;
+
+  /// No description provided for @frequentCount.
+  ///
+  /// In vi, this message translates to:
+  /// **'đã ghi {count} lần'**
+  String frequentCount(int count);
+
+  /// No description provided for @addedMeal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã thêm {name}'**
+  String addedMeal(String name);
+
+  /// No description provided for @sumGoal.
+  ///
+  /// In vi, this message translates to:
+  /// **'{target} được ăn tối đa'**
+  String sumGoal(String target);
+
+  /// No description provided for @sumGoalWithWorkout.
+  ///
+  /// In vi, this message translates to:
+  /// **'{target} được ăn tối đa + {burned} tập'**
+  String sumGoalWithWorkout(String target, String burned);
+
+  /// No description provided for @sumLine.
+  ///
+  /// In vi, this message translates to:
+  /// **'{budget} − {eaten} đã ăn = {result}'**
+  String sumLine(String budget, String eaten, String result);
+
+  /// No description provided for @sumOverResult.
+  ///
+  /// In vi, this message translates to:
+  /// **'vượt {over}'**
+  String sumOverResult(String over);
+
+  /// No description provided for @overSlightTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hơn mục tiêu một chút'**
+  String get overSlightTitle;
+
+  /// No description provided for @overClearTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hơn mục tiêu khá nhiều'**
+  String get overClearTitle;
+
+  /// No description provided for @overHighTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hơn mục tiêu rất nhiều'**
+  String get overHighTitle;
+
+  /// No description provided for @overAmount.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã ăn hơn mục tiêu {over} kcal (ước tính).'**
+  String overAmount(String over);
+
+  /// No description provided for @overClearAdvice.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn xem lại các món đã ghi trong ngày nhé.'**
+  String get overClearAdvice;
+
+  /// No description provided for @overHighAdvice.
+  ///
+  /// In vi, this message translates to:
+  /// **'Các bữa sau bạn cứ ăn như bình thường nhé. Nếu chuyện này hay lặp lại hoặc bạn thấy khó kiểm soát việc ăn, bạn có thể trao đổi với người có chuyên môn.'**
+  String get overHighAdvice;
+
+  /// No description provided for @understood.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã hiểu'**
+  String get understood;
+
+  /// No description provided for @wellbeingTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tâm trạng và giấc ngủ'**
+  String get wellbeingTitle;
+
+  /// No description provided for @moodQuestionToday.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hôm nay bạn thấy thế nào?'**
+  String get moodQuestionToday;
+
+  /// No description provided for @moodQuestionPast.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hôm đó bạn thấy thế nào?'**
+  String get moodQuestionPast;
+
+  /// No description provided for @mood1.
+  ///
+  /// In vi, this message translates to:
+  /// **'Rất tệ'**
+  String get mood1;
+
+  /// No description provided for @mood2.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không vui'**
+  String get mood2;
+
+  /// No description provided for @mood3.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bình thường'**
+  String get mood3;
+
+  /// No description provided for @mood4.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vui'**
+  String get mood4;
+
+  /// No description provided for @mood5.
+  ///
+  /// In vi, this message translates to:
+  /// **'Rất vui'**
+  String get mood5;
+
+  /// No description provided for @moodRemove.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa tâm trạng'**
+  String get moodRemove;
+
+  /// No description provided for @moodRecord.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tâm trạng: {mood}'**
+  String moodRecord(String mood);
+
+  /// No description provided for @sleepTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giấc ngủ'**
+  String get sleepTitle;
+
+  /// No description provided for @sleepEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa ghi giấc ngủ'**
+  String get sleepEmpty;
+
+  /// No description provided for @sleepAdd.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi giấc ngủ'**
+  String get sleepAdd;
+
+  /// No description provided for @sleepEdit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sửa'**
+  String get sleepEdit;
+
+  /// No description provided for @sleepBedLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giờ đi ngủ'**
+  String get sleepBedLabel;
+
+  /// No description provided for @sleepWakeLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giờ thức dậy'**
+  String get sleepWakeLabel;
+
+  /// No description provided for @sleepQualityLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngủ thế nào?'**
+  String get sleepQualityLabel;
+
+  /// No description provided for @sleepSameTime.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giờ đi ngủ và giờ thức dậy phải khác nhau.'**
+  String get sleepSameTime;
+
+  /// No description provided for @sleepHours.
+  ///
+  /// In vi, this message translates to:
+  /// **'{hours} giờ'**
+  String sleepHours(String hours);
+
+  /// No description provided for @sleepHoursMinutes.
+  ///
+  /// In vi, this message translates to:
+  /// **'{hours} giờ {minutes} phút'**
+  String sleepHoursMinutes(String hours, String minutes);
+
+  /// No description provided for @quality1.
+  ///
+  /// In vi, this message translates to:
+  /// **'Rất kém'**
+  String get quality1;
+
+  /// No description provided for @quality2.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kém'**
+  String get quality2;
+
+  /// No description provided for @quality3.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạm được'**
+  String get quality3;
+
+  /// No description provided for @quality4.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngon'**
+  String get quality4;
+
+  /// No description provided for @quality5.
+  ///
+  /// In vi, this message translates to:
+  /// **'Rất ngon'**
+  String get quality5;
 }
 
 class _AppLocalizationsDelegate
