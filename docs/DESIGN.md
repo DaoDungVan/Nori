@@ -6,11 +6,27 @@ Dial: ENERGY 3 / RHYTHM 2 / MOTION 3
 
 ## Ba tab
 
-- **Hôm nay:** thanh chọn ngày; ba lá nhỏ bằng nhau theo dáng logo, mực nước là số thật; một dòng phép tính "mục tiêu (+ tập) − đã ăn = còn lại" để thấy các số từ đâu ra; một câu tóm tắt buổi tập; danh sách "Trong ngày" gộp bữa ăn và buổi tập: ô biểu tượng theo màu, tên và loại ở bên trái, con số và giờ ở bên phải. Chạm một dòng để xem chi tiết, từ đó mới sửa hoặc xóa (xóa luôn hỏi lại). Danh sách buổi tập ở tab Tập dùng đúng kiểu dòng này.
+- **Hôm nay:** lời chào và thanh chọn ngày; một Nori lớn chứa nước (mực nước là calo còn lại) cạnh một con số thật to, dưới đó là ba ô "mục tiêu, đã ăn, đã tập" để thấy con số từ đâu ra; thẻ tâm trạng và giấc ngủ (năm mặt Nori, chạm một lần là ghi tâm trạng; giấc ngủ ghi giờ đi ngủ, giờ dậy, ngủ ngon hay không, tính cho ngày thức dậy); thẻ bữa ăn chia theo sáng, trưa, tối, phụ, bữa chưa ghi hiện "Chưa ghi" và nút thêm đúng bữa đó; thẻ tập luyện và một câu tóm tắt buổi tập; biểu đồ 7 ngày (ngày không ghi để trống, không tính là 0); "Món bạn hay ăn" (tên đã ghi từ 2 lần trong 30 ngày) thêm lại bằng một chạm. Chạm một dòng để xem chi tiết, từ đó mới sửa hoặc xóa (xóa luôn hỏi lại). Danh sách buổi tập ở tab Tập dùng đúng kiểu dòng này.
 - **Tập:** cùng nền và token màu với các tab khác; hình người phẳng 2D, mặt trước và mặt sau cạnh nhau, nhóm cơ đã tập phát sáng (chủ repo đã thử bản 3D và bỏ ngày 2026-12-02).
 - **Hồ sơ:** linh vật, mục tiêu calo, chọn giao diện, đăng xuất.
 
 Thanh tab là một khối nổi gồm ba tab rộng bằng nhau, đều có tên; mảng màu trượt tới tab đang chọn. nút "+" tròn bên cạnh để thêm bữa ăn hoặc buổi tập vào ngày đang xem.
+
+## Web làm sau, bố cục riêng
+
+Web là trang riêng bằng Next.js (`apps/web`, chưa dựng): cùng server, dữ liệu và phong cách Nori, nhưng bố cục khác app, không chép lại. Chạy app Flutter trong Chrome chỉ để xem thử, đó không phải web (chủ repo chốt ngày 2026-12-02: làm app trước).
+
+## Màn rộng
+
+Bố cục app đổi theo độ rộng (`lib/widgets/breakpoints.dart`): từ 960 px có menu bên trái và màn Hôm nay chia hai cột; hẹp hơn dùng thanh tab nổi và một cột. Quay lại app thì dữ liệu tải lại.
+
+## Chữ
+
+Be Vietnam Pro, đóng gói trong app (`assets/fonts/`, giấy phép SIL OFL).
+
+## Khi ăn quá mục tiêu
+
+Số to đổi thành "+X" màu hổ phách, Nori cạn nước và đổi vẻ mặt theo mức vượt: miệng ngang, rồi miệng tròn ngạc nhiên, rồi lo lắng. Không khóc, không giận, để không thành trách móc. Thẻ nhắc mạnh dần theo phần vượt so với mục tiêu (`lib/features/nutrition/over_target.dart`): đến 10% nhắc nhẹ; 10–25% viền đậm và biểu tượng cảnh báo; trên 25% tô đậm và hiện hộp thoại một lần ngay khi hôm nay vừa chạm mức đó. Ba ngưỡng là lựa chọn sản phẩm, không phải chỉ số y tế. Lời nhắc không phán xét, không khuyên nhịn ăn hay tập bù.
 
 ## Màu của từng số liệu
 
@@ -22,7 +38,7 @@ Người dùng chọn Sáng, Tối hoặc Theo hệ thống (mặc định) ở 
 
 ## Phẳng, theo nét linh vật
 
-Mảng màu phẳng, bo tròn, màu lấy từ linh vật. Không gradient, không đổ bóng, không cạnh nổi ở nút, thẻ và thanh tab (chủ repo đã thử kiểu nổi khối và bỏ ngày 2026-12-02). Viền mực đậm chỉ dùng cho linh vật và các chiếc lá. Nút ở `lib/theme/button_faces.dart`, thẻ ở `lib/widgets/soft_card.dart`.
+Mảng màu phẳng, bo tròn, màu lấy từ linh vật. Không gradient, không đổ bóng, không cạnh nổi ở nút, thẻ và thanh tab (chủ repo đã thử kiểu nổi khối và bỏ ngày 2026-12-02). Viền mực đậm chỉ dùng cho linh vật (kể cả Nori chứa nước). Nút ở `lib/theme/button_faces.dart`, thẻ ở `lib/widgets/soft_card.dart`.
 
 ## Chuyển động và lý do
 
@@ -35,6 +51,7 @@ Mảng màu phẳng, bo tròn, màu lấy từ linh vật. Không gradient, khô
 | Số đếm tới giá trị mới                                     | thấy được thay đổi sau khi lưu        |
 | Cơ đã tập sáng nhịp nhàng                                  | thấy ngay nhóm nào đã tập             |
 | Nội dung hiện lần lượt; trang mới trượt vào theo hướng tab | giữ mạch khi đổi màn                  |
+| Đổi đăng nhập/đăng ký: ô tên trượt mở, chữ mờ chuyển       | màn không giật, chữ đã gõ còn nguyên  |
 
 Màn chờ lúc mở app giữ tối thiểu 1,6 giây để thấy lời chào. Trang đã mở được giữ nguyên, không dựng lại khi quay về.
 

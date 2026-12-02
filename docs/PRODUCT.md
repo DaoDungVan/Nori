@@ -66,7 +66,7 @@ Giao diện tiếng Việt, sẵn cấu trúc thêm tiếng Anh. Linh vật là 
 
 - Đăng nhập bằng **Better Auth** chạy trong `apps/api`: email + mật khẩu, và Google (bật khi đã cấu hình OAuth client). App gửi bearer token.
 - Database là **PostgreSQL trên Neon**. Không dữ liệu giả.
-- Đã có ở server: tài khoản, bữa ăn, buổi tập, mục tiêu calo. Giấc ngủ và tâm trạng làm sau.
+- Đã có ở server: tài khoản, bữa ăn, buổi tập, mục tiêu calo, tâm trạng, giấc ngủ. Ghi chú và thẻ của tâm trạng chưa có trên app.
 - Chưa có: xác minh email, quên mật khẩu, xóa tài khoản.
 
 ## Chưa chốt
