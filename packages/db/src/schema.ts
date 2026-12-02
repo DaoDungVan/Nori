@@ -111,6 +111,16 @@ export const mealLog = pgTable(
   ],
 )
 
+export const muscleGroup = pgEnum('muscle_group', [
+  'chest',
+  'back',
+  'shoulders',
+  'arms',
+  'core',
+  'glutes',
+  'legs',
+])
+
 export const exerciseLog = pgTable(
   'exercise_log',
   {
@@ -121,6 +131,8 @@ export const exerciseLog = pgTable(
     /** Optional estimate. */
     caloriesBurnedKcal: integer('calories_burned_kcal'),
     performedAt: moment('performed_at').notNull(),
+    /** Picked by the user; empty when none was picked. */
+    muscleGroups: muscleGroup('muscle_groups').array().notNull().default([]),
     note: text('note'),
     createdAt: createdAt(),
     updatedAt: updatedAt(),

@@ -1,0 +1,2 @@
+CREATE TYPE "public"."muscle_group" AS ENUM('chest', 'back', 'shoulders', 'arms', 'core', 'glutes', 'legs');--> statement-breakpoint
+ALTER TABLE "exercise_log" ADD COLUMN "muscle_groups" "muscle_group"[] DEFAULT '{}' NOT NULL;
