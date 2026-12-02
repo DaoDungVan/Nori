@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../api/api_client.dart';
 import '../home/day_controller.dart';
+import 'advice.dart';
 import 'models/mood.dart';
 import 'models/sleep.dart';
 import 'wellbeing_api.dart';
@@ -26,6 +27,9 @@ class WellbeingController extends ChangeNotifier {
   /// The latest of the day, or null when nothing was recorded.
   Mood? mood;
   Sleep? sleep;
+
+  /// The seven days that end with the shown one.
+  List<DayCheck> week = const [];
   bool loaded = false;
   ApiError? error;
 
@@ -51,18 +55,21 @@ class WellbeingController extends ChangeNotifier {
       _shown = from;
       mood = null;
       sleep = null;
+      week = const [];
       loaded = false;
     }
     error = null;
     _notify();
     try {
+      final since = DateTime(from.year, from.month, from.day - 6);
       final (moods, sleeps) = await (
-        _api.moods(from, to),
-        _api.sleeps(from, to),
+        _api.moods(since, to),
+        _api.sleeps(since, to),
       ).wait;
       if (load != _latestLoad) return;
-      mood = moods.lastOrNull;
-      sleep = sleeps.lastOrNull;
+      mood = moodOn(from, moods);
+      sleep = sleepOn(from, sleeps);
+      week = weekChecks(from, moods, sleeps);
       loaded = true;
     } on ParallelWaitError<Object?, (AsyncError?, AsyncError?)> catch (failed) {
       if (load != _latestLoad) return;

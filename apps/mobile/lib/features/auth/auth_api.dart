@@ -21,10 +21,11 @@ class AuthException implements Exception {
 }
 
 class Session {
-  const Session({required this.token, required this.name});
+  const Session({required this.token, required this.name, this.userId = ''});
 
   final String token;
   final String name;
+  final String userId;
 }
 
 /// Calls the Better Auth routes of apps/api with a bearer token.
@@ -60,7 +61,7 @@ class AuthApi {
     if (response.statusCode != 200) throw const AuthException(AuthError.server);
     final user = _json(response)?['user'];
     if (user is! Map<String, Object?>) return null;
-    return Session(token: token, name: user['name'] as String? ?? '');
+    return _session(token, user);
   }
 
   Future<void> signOut(String token) async {
@@ -90,8 +91,14 @@ class AuthApi {
     if (token == null || user is! Map<String, Object?>) {
       throw const AuthException(AuthError.server);
     }
-    return Session(token: token, name: user['name'] as String? ?? '');
+    return _session(token, user);
   }
+
+  static Session _session(String token, Map<String, Object?> user) => Session(
+    token: token,
+    name: user['name'] as String? ?? '',
+    userId: user['id'] as String? ?? '',
+  );
 
   static AuthError _errorOf(int status, Object? code) {
     if (code is String && code.startsWith('USER_ALREADY_EXISTS')) {

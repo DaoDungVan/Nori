@@ -70,6 +70,7 @@ void main() {
     expect(server.profile?['weightKg'], 65.3);
     expect(server.profile?['activityLevel'], 'mostly_sitting');
     expect(find.text('1.929 kcal'), findsOneWidget);
+    expect(find.textContaining('Mốc ăn bạn đang đặt'), findsNothing);
 
     await _tap(tester, find.text('Giảm cân'));
     await _tap(tester, find.text('Dùng mốc này'));
@@ -81,6 +82,19 @@ void main() {
     expect(find.text('the app'), findsOneWidget);
   });
 
+  testWidgets('shows the saved target beside the new numbers', (tester) async {
+    final server = FakeServer()
+      ..profile = null
+      ..goal = {'dailyCalorieTargetKcal': 1600};
+    await _open(tester, server);
+    await _enter(tester);
+
+    expect(
+      find.text('Mốc ăn bạn đang đặt: 1.600 kcal mỗi ngày.'),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('offers no target to someone under 18', (tester) async {
     final server = FakeServer()
       ..profile = null
@@ -89,7 +103,7 @@ void main() {
     await _enter(tester);
 
     expect(find.text('Giảm cân'), findsNothing);
-    expect(find.text('Giữ cân'), findsNothing);
+    expect(find.text('Giữ nguyên cân nặng'), findsNothing);
     await _tap(tester, find.text('Vào app'));
     expect(find.text('the app'), findsOneWidget);
   });

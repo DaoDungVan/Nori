@@ -4,8 +4,10 @@ import '../../../l10n/app_localizations.dart';
 import '../../../widgets/display_text.dart';
 import '../../home/widgets/today/section_card.dart';
 import '../wellbeing_controller.dart';
+import 'advice_notes.dart';
 import 'mood_row.dart';
 import 'sleep_row.dart';
+import 'week_checks.dart';
 
 /// Today's check-in: mood and last night's sleep.
 class WellbeingCard extends StatelessWidget {
@@ -42,6 +44,17 @@ class WellbeingCard extends StatelessWidget {
                     MoodRow(wellbeing: wellbeing),
                     const Divider(height: 1),
                     SleepRow(wellbeing: wellbeing),
+                    AdviceNotes(
+                      sleep: wellbeing.sleep,
+                      week: wellbeing.week,
+                      today: wellbeing.day.isToday,
+                    ),
+                    // One day alone is not a week to look at.
+                    if (wellbeing.week.where((day) => !day.isEmpty).length >
+                        1) ...[
+                      const Divider(height: 1),
+                      WeekChecks(week: wellbeing.week),
+                    ],
                   ],
                 ],
               ),

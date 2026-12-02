@@ -37,16 +37,28 @@ class BodySetupPage extends StatefulWidget {
 class _BodySetupPageState extends State<BodySetupPage> {
   late BodyInput? _entered = widget.initial?.input;
   EnergyEstimate? _estimate;
+  int? _current;
 
   BodyApi get _body => BodyApi(widget.api);
 
   Future<void> _save(BodyInput input) async {
     final saved = await _body.save(input);
+    final current = await _savedTarget();
     if (!mounted) return;
     setState(() {
+      _current = current;
       _entered = saved.input;
       _estimate = saved.estimate;
     });
+  }
+
+  /// Only shown beside the new numbers, so a failure leaves it out.
+  Future<int?> _savedTarget() async {
+    try {
+      return (await NutritionApi(widget.api).goal())?.dailyCalorieTargetKcal;
+    } on ApiException {
+      return null;
+    }
   }
 
   Future<void> _delete() async {
@@ -88,6 +100,7 @@ class _BodySetupPageState extends State<BodySetupPage> {
                   else
                     EnergyResult(
                       estimate: estimate,
+                      current: _current,
                       onUse: _useTarget,
                       onLater: widget.onDone,
                       onBack: () => setState(() => _estimate = null),

@@ -26,7 +26,7 @@ class MoodRow extends StatelessWidget {
     final mood = wellbeing.mood;
 
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+      crossAxisAlignment: CrossAxisAlignment.start,
       spacing: 4,
       children: [
         Text(
@@ -35,29 +35,33 @@ class MoodRow extends StatelessWidget {
               : l10n.moodQuestionPast,
           style: theme.textTheme.bodyMedium,
         ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            for (var level = 1; level <= 5; level++)
-              Flexible(
-                child: Semantics(
-                  selected: mood?.level == level,
-                  child: IconButton(
-                    key: ValueKey('mood-$level'),
-                    tooltip: moodLabel(l10n, level),
-                    padding: const EdgeInsets.all(4),
-                    onPressed: () =>
-                        runChange(context, () => wellbeing.setMood(level)),
-                    icon: FittedBox(
-                      child: MoodFace(
-                        level: level,
-                        selected: mood?.level == level,
+        // Kept close together on a wide screen.
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 320),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              for (var level = 1; level <= 5; level++)
+                Flexible(
+                  child: Semantics(
+                    selected: mood?.level == level,
+                    child: IconButton(
+                      key: ValueKey('mood-$level'),
+                      tooltip: moodLabel(l10n, level),
+                      padding: const EdgeInsets.all(4),
+                      onPressed: () =>
+                          runChange(context, () => wellbeing.setMood(level)),
+                      icon: FittedBox(
+                        child: MoodFace(
+                          level: level,
+                          selected: mood?.level == level,
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-          ],
+            ],
+          ),
         ),
         if (mood != null)
           Wrap(

@@ -302,7 +302,7 @@
   },
   "energyChoose": "Bạn muốn gì?",
   "energyLose": "Giảm cân",
-  "energyMaintain": "Giữ cân",
+  "energyMaintain": "Giữ nguyên cân nặng",
   "energyUpTo": "Ăn tối đa {value} kcal mỗi ngày",
   "@energyUpTo": {
     "placeholders": {
@@ -315,5 +315,248 @@
   "energyBack": "Sửa số đo",
   "energyUnderAge": "Công thức này dành cho người từ 18 tuổi, nên Nori không đặt mức calo cho bạn. Bạn vẫn ghi ăn, tập và ngủ như bình thường.",
   "energyUnderweight": "Cân nặng đang thấp so với chiều cao, nên Nori không đề xuất giảm cân. Bạn có thể trao đổi với người có chuyên môn.",
-  "energyNote": "Đây là ước tính, không phải tư vấn y khoa."
+  "energyNote": "Đây là ước tính, không phải tư vấn y khoa.",
+  "exNameWalk": "Đi bộ nhanh",
+  "exHowWalk": "Đi nhanh hơn bình thường, vẫn nói chuyện được. Vai thả lỏng, tay đánh tự nhiên.",
+  "exNameRun": "Chạy bộ",
+  "exHowRun": "Chạy chậm, đáp chân nhẹ ngay dưới người. Hụt hơi thì chuyển sang đi bộ rồi chạy tiếp.",
+  "exNameCycle": "Đạp xe ngoài trời",
+  "exHowCycle": "Chỉnh yên để gối còn hơi cong khi bàn đạp ở thấp nhất. Đạp đều, không gồng vai.",
+  "exNameSwim": "Bơi",
+  "exHowSwim": "Bơi đều với kiểu bạn quen, nghỉ ở thành bể khi cần. Chỉ bơi ở nơi an toàn.",
+  "exNameMarch": "Đi bộ tại chỗ",
+  "exHowMarch": "Nâng gối vừa phải, đánh tay theo nhịp. Giữ lưng thẳng.",
+  "exNameJumpRope": "Nhảy dây",
+  "exHowJumpRope": "Nhảy thấp, quay dây bằng cổ tay, tiếp đất bằng nửa trước bàn chân.",
+  "exNameStairs": "Leo cầu thang",
+  "exHowStairs": "Bước cả bàn chân lên bậc, vịn tay nếu cần, đi xuống chậm.",
+  "exNamePushUp": "Hít đất",
+  "exHowPushUp": "Tay rộng hơn vai một chút, thân thẳng từ đầu đến gót. Hạ ngực gần sàn rồi đẩy lên.",
+  "exNameKneePushUp": "Hít đất quỳ gối",
+  "exHowKneePushUp": "Như hít đất nhưng đầu gối chạm sàn, hông không đẩy cao.",
+  "exNameSquat": "Squat",
+  "exHowSquat": "Chân rộng bằng vai, đẩy hông ra sau như ngồi xuống ghế, gối đi theo hướng mũi chân.",
+  "exNameGluteBridge": "Cầu mông",
+  "exHowGluteBridge": "Nằm ngửa, co gối, đẩy hông lên đến khi vai, hông, gối thẳng hàng rồi hạ chậm.",
+  "exNamePlank": "Plank",
+  "exHowPlank": "Chống khuỷu tay dưới vai, siết bụng và mông, không võng lưng. Thở đều.",
+  "exNameLunge": "Lunge (chùng chân)",
+  "exHowLunge": "Bước một chân lên, hạ gối sau gần sàn, thân thẳng. Đổi chân.",
+  "exNameCrunch": "Gập bụng",
+  "exHowCrunch": "Nằm co gối, nâng vai khỏi sàn bằng cơ bụng, không kéo cổ bằng tay.",
+  "exNameBirdDog": "Chim chó (bird dog)",
+  "exHowBirdDog": "Quỳ chống tay, duỗi tay này cùng chân kia, giữ hông không xoay. Đổi bên.",
+  "exNameSuperman": "Superman",
+  "exHowSuperman": "Nằm sấp, nâng nhẹ ngực và chân khỏi sàn, giữ một nhịp rồi hạ.",
+  "exNameChairDip": "Chống đẩy sau với ghế",
+  "exHowChairDip": "Chống tay lên mép ghế chắc chắn, hạ người bằng khuỷu tay rồi đẩy lên.",
+  "exNameBenchPress": "Đẩy ngực",
+  "exHowBenchPress": "Nằm trên ghế, hạ tạ về giữa ngực có kiểm soát rồi đẩy lên. Mới tập thì nhờ người đỡ.",
+  "exNameLatPulldown": "Kéo xô",
+  "exHowLatPulldown": "Kéo thanh xuống trước ngực, kéo bằng lưng, không ngả người quá nhiều.",
+  "exNameSeatedRow": "Chèo cáp ngồi",
+  "exHowSeatedRow": "Ngồi thẳng lưng, kéo tay cầm về bụng, ép hai bả vai lại.",
+  "exNameLegPress": "Đạp đùi",
+  "exHowLegPress": "Lưng và hông áp ghế, đẩy bằng cả bàn chân, không khóa gối ở cuối.",
+  "exNameDeadlift": "Deadlift",
+  "exHowDeadlift": "Lưng thẳng, tạ sát chân, đứng lên bằng hông và đùi. Học kỹ thuật với tạ nhẹ trước.",
+  "exNameShoulderPress": "Đẩy vai",
+  "exHowShoulderPress": "Đẩy tạ từ ngang vai lên trên đầu, siết bụng, không ưỡn lưng.",
+  "exNameBicepsCurl": "Cuốn tạ tay trước",
+  "exHowBicepsCurl": "Khuỷu tay giữ sát người, nâng tạ lên rồi hạ chậm.",
+  "exNameBadminton": "Cầu lông",
+  "exHowBadminton": "Khởi động cổ chân, gối, vai trước khi chơi.",
+  "exNameFootball": "Đá bóng",
+  "exHowFootball": "Khởi động kỹ, uống nước trong lúc nghỉ.",
+  "exNameBasketball": "Bóng rổ",
+  "exHowBasketball": "Khởi động cổ chân và gối, tiếp đất mềm khi bật nhảy.",
+  "exNameYoga": "Yoga nhẹ",
+  "exHowYoga": "Giữ mỗi tư thế trong khả năng, thở chậm, không ép người.",
+  "planTitle": "Lịch tập",
+  "planIntro": "Trả lời vài câu để Nori gợi ý lịch hợp với bạn.",
+  "planCreate": "Tạo lịch tập",
+  "planEdit": "Đổi câu trả lời",
+  "planRest": "Hôm nay là ngày nghỉ theo lịch. Vẫn muốn tập thì lấy buổi kế tiếp.",
+  "planNext": "Buổi kế tiếp: {value}",
+  "@planNext": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "planToday": "Hôm nay: {value}",
+  "@planToday": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "planUseToday": "Đưa vào kế hoạch hôm nay",
+  "planBlocked": "Vì sức khỏe của bạn, Nori không tự lên lịch. Bạn hỏi bác sĩ xem tập thế nào là phù hợp rồi hãy bắt đầu.",
+  "focusLower": "Chân và mông",
+  "focusUpper": "Thân trên",
+  "focusCore": "Bụng và lưng",
+  "focusFull": "Toàn thân",
+  "todayPlanTitle": "Kế hoạch hôm nay",
+  "todayPlanEmpty": "Chưa có bài nào. Chọn từ lịch gợi ý hoặc thư viện.",
+  "todayPlanClear": "Xóa cả kế hoạch",
+  "todayPlanClearQuestion": "Xóa toàn bộ kế hoạch hôm nay?",
+  "todayPlanRemove": "Bỏ khỏi kế hoạch",
+  "startSession": "Bắt đầu tập",
+  "setsReps": "{value} hiệp × {reps} lần",
+  "@setsReps": {
+    "placeholders": {
+      "value": { "type": "String" },
+      "reps": { "type": "String" }
+    }
+  },
+  "setsSeconds": "{value} hiệp × {reps} giây",
+  "@setsSeconds": {
+    "placeholders": {
+      "value": { "type": "String" },
+      "reps": { "type": "String" }
+    }
+  },
+  "minutesPlanned": "{value} phút",
+  "@minutesPlanned": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "library": "Thư viện bài tập",
+  "libraryAll": "Tất cả",
+  "libraryFavourites": "Yêu thích",
+  "libraryEmpty": "Chưa có bài nào ở mục này.",
+  "librarySample": "Danh sách mẫu có sẵn trong app.",
+  "kindCardio": "Chạy, đạp xe, bơi",
+  "kindBodyweight": "Không cần tạ",
+  "kindGym": "Tạ và máy",
+  "kindSport": "Thể thao, yoga",
+  "favouriteAdd": "Thêm vào yêu thích",
+  "favouriteRemove": "Bỏ yêu thích",
+  "addToToday": "Thêm vào kế hoạch hôm nay",
+  "addedToToday": "Đã thêm vào kế hoạch hôm nay",
+  "exerciseGroups": "Nhóm cơ chính: {value}",
+  "@exerciseGroups": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "exerciseStrains": "Tạo lực lên: {value}",
+  "@exerciseStrains": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "exerciseStop": "Nếu thấy đau, chóng mặt hoặc khó thở bất thường thì dừng lại.",
+  "prefsTitle": "Bạn tập thế nào?",
+  "prefsExperience": "Bạn đã tập tới đâu?",
+  "expNew": "Mới bắt đầu",
+  "expSometimes": "Thỉnh thoảng",
+  "expRegular": "Đều đặn",
+  "prefsDays": "Một tuần tập mấy ngày?",
+  "daysValue": "{value} ngày",
+  "@daysValue": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "prefsPlace": "Bạn tập được ở đâu? (chọn được nhiều)",
+  "placeHome": "Ở nhà",
+  "placeGym": "Phòng gym",
+  "placeOutdoor": "Ngoài trời",
+  "prefsSore": "Chỗ đang đau cần tránh (nếu có)",
+  "soreKnee": "Gối",
+  "soreBack": "Lưng",
+  "soreShoulder": "Vai",
+  "soreWrist": "Cổ tay",
+  "prefsSafety": "Bạn có bệnh tim, huyết áp cao, đang mang thai, hoặc từng đau ngực, choáng khi vận động không?",
+  "yes": "Có",
+  "no": "Không",
+  "prefsPrivacy": "Các câu trả lời này chỉ lưu trên máy của bạn.",
+  "sessionTitle": "Đang tập",
+  "sessionSet": "Hiệp {value}",
+  "@sessionSet": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "sessionDone": "Xong",
+  "sessionRest": "Nghỉ {value} giây",
+  "@sessionRest": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "sessionSkipRest": "Bỏ qua",
+  "sessionFinish": "Kết thúc buổi tập",
+  "sessionNothing": "Bạn đánh dấu ít nhất một hiệp đã tập nhé.",
+  "sessionLeave": "Bỏ buổi tập này? Những gì đã đánh dấu sẽ không được lưu.",
+  "sessionLeaveAction": "Bỏ buổi tập",
+  "sessionSaveTitle": "Lưu buổi tập",
+  "sessionEstimate": "Calo được ước tính từ bài tập, thời gian và cân nặng của bạn.",
+  "sessionNoWeight": "Chưa có cân nặng nên buổi tập được lưu không kèm calo.",
+  "energyLoseMeaning": "Ăn ít hơn mức bạn đốt.",
+  "energyMaintainMeaning": "Ăn ngang mức bạn đốt, không nhằm giảm hay tăng cân.",
+  "energyCurrent": "Mốc ăn bạn đang đặt: {value} kcal mỗi ngày.",
+  "@energyCurrent": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "adviceEnough": "Bạn ngủ đủ 7 giờ, mức người lớn được khuyên mỗi đêm.",
+  "adviceShortTonight": "Ít hơn 7 giờ, mức người lớn được khuyên ngủ mỗi đêm. Tối nay thử đi ngủ sớm hơn 30 phút.",
+  "adviceShort": "Ít hơn 7 giờ, mức người lớn được khuyên ngủ mỗi đêm.",
+  "adviceLighter": "Nếu hôm nay có tập, tab Tập sẽ gợi ý bản nhẹ hơn.",
+  "adviceTalk": "Mấy ngày gần đây bạn ghi là không vui. Nói chuyện với người bạn tin cậy hoặc người có chuyên môn có thể giúp.",
+  "checksTitle": "7 ngày qua",
+  "checksLegend": "Cột là giờ ngủ, vạch ngang là 7 giờ, khuôn mặt là tâm trạng.",
+  "checksCompare": "Sau đêm ngủ đủ 7 giờ, tâm trạng bạn ghi trung bình {enough}/5; sau đêm ngủ ít hơn là {short}/5.",
+  "@checksCompare": {
+    "placeholders": {
+      "enough": { "type": "String" },
+      "short": { "type": "String" }
+    }
+  },
+  "focusCardio": "Chạy, đạp xe",
+  "likeWalk": "Đi bộ",
+  "likeRun": "Chạy bộ",
+  "likeCycle": "Đạp xe",
+  "likeSwim": "Bơi",
+  "likeCardio": "Nhảy dây, leo cầu thang, máy cardio",
+  "likeBodyweight": "Hít đất, squat (không cần tạ)",
+  "likeWeights": "Tạ và máy tập",
+  "likeSport": "Thể thao, yoga",
+  "prefsLikes": "Bạn thích tập gì? (bỏ trống là tập đủ loại)",
+  "prefsPlaceMissing": "Chọn ít nhất một nơi.",
+  "libraryCount": "Xem tất cả {count} bài tập",
+  "@libraryCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "planTired": "Đêm qua bạn ngủ ít hoặc không ngon, nên đây là bản nhẹ hơn.",
+  "planShowFull": "Xem bản đầy đủ",
+  "planShowLight": "Xem bản nhẹ",
+  "planLightNote": "Bản nhẹ: ít hiệp và ít phút hơn.",
+  "exNameIntervalRun": "Chạy biến tốc",
+  "exHowIntervalRun": "Chạy nhanh 1 phút rồi chạy chậm 2 phút, lặp lại. Khởi động trước 5 phút.",
+  "exNameBike": "Đạp xe tại chỗ",
+  "exHowBike": "Chỉnh yên ngang hông, đạp đều, tăng lực cản từ từ. Cần có xe đạp tập.",
+  "exNameWallPushUp": "Hít đất dựa tường",
+  "exHowWallPushUp": "Đứng cách tường một sải tay, chống tay ngang vai, hạ ngực vào tường rồi đẩy ra. Dễ nhất trong các kiểu hít đất.",
+  "exNameDiamondPushUp": "Hít đất kim cương",
+  "exHowDiamondPushUp": "Hai bàn tay chụm thành hình thoi dưới ngực, khuỷu sát thân, hạ xuống rồi đẩy lên.",
+  "exNameBurpee": "Burpee",
+  "exHowBurpee": "Ngồi xổm chống tay, bật chân ra sau, hạ ngực, đẩy lên, thu chân về rồi bật nhảy.",
+  "exNameClimber": "Leo núi tại chỗ",
+  "exHowClimber": "Ở tư thế chống đẩy, lần lượt kéo từng gối về phía ngực, giữ hông thấp.",
+  "exNameJumpingJack": "Nhảy dang tay chân",
+  "exHowJumpingJack": "Nhảy dang chân đồng thời đưa tay lên đầu, rồi nhảy khép lại.",
+  "exNamePullUp": "Hít xà đơn",
+  "exHowPullUp": "Treo người trên xà, siết lưng và kéo cằm qua xà, hạ xuống có kiểm soát.",
+  "exNameElliptical": "Máy chạy elip",
+  "exHowElliptical": "Đứng thẳng, đạp đều theo vòng elip, phối hợp tay. Ít dằn gối.",
+  "exNameRower": "Máy chèo thuyền",
+  "exHowRower": "Đạp chân trước, ngả lưng nhẹ rồi kéo tay về; trả về theo thứ tự ngược lại.",
+  "exNameRunWalk": "Chạy xen kẽ đi bộ",
+  "exHowRunWalk": "Chạy chậm 1 phút rồi đi bộ 2 phút, lặp lại. Hợp với người mới tập chạy."
 }
