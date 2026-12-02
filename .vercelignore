@@ -1,0 +1,12 @@
+# What `vercel deploy` must not upload. Only the API and the packages it uses
+# are needed.
+
+# Secrets: the production values are set in the Vercel dashboard.
+.env
+.env.*
+!.env.example
+
+apps/mobile
+.claude
+.agents
+*.log

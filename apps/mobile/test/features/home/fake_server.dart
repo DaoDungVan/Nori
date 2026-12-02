@@ -7,11 +7,37 @@ import 'package:http/testing.dart';
 class FakeServer {
   final meals = <Map<String, Object?>>[];
   final exercises = <Map<String, Object?>>[];
+  final moods = <Map<String, Object?>>[];
+  final sleeps = <Map<String, Object?>>[];
   Map<String, Object?>? goal;
+
+  /// Null stands for someone who has not entered measurements yet.
+  Map<String, Object?>? profile = {
+    'heightCm': 170,
+    'weightKg': 65,
+    'birthYear': 2004,
+    'sex': 'male',
+    'activityLevel': 'mostly_sitting',
+    'estimate': estimate,
+  };
+
+  static const estimate = <String, Object?>{
+    'restingKcal': 1608,
+    'dailyBurnKcal': 1929,
+    'loseTargetKcal': 1430,
+    'maintainTargetKcal': 1930,
+    'limit': null,
+  };
+
+  /// What a new profile is answered with.
+  Map<String, Object?> nextEstimate = estimate;
   final requests = <http.Request>[];
 
   /// When set, every request is answered with this status.
   int? failWith;
+
+  /// Routes that answer with a server error.
+  final failing = <String>{};
 
   late final client = MockClient(handle);
 
@@ -21,9 +47,16 @@ class FakeServer {
     if (status != null) return _json({}, status);
 
     final [_, resource, ...rest] = request.url.pathSegments;
+    if (failing.contains(resource)) return _json({}, 500);
     if (resource == 'nutrition-goal') return _goal(request);
+    if (resource == 'body-profile') return _profile(request);
 
-    final records = resource == 'meals' ? meals : exercises;
+    final records = switch (resource) {
+      'meals' => meals,
+      'moods' => moods,
+      'sleeps' => sleeps,
+      _ => exercises,
+    };
     switch (request.method) {
       case 'POST':
         final record = {..._body(request), 'id': 'new-${records.length}'};
@@ -49,7 +82,11 @@ class FakeServer {
     final to = DateTime.parse(query['to']!);
     bool inside(Map<String, Object?> record) {
       final time = DateTime.parse(
-        (record['eatenAt'] ?? record['performedAt'])! as String,
+        (record['eatenAt'] ??
+                record['performedAt'] ??
+                record['loggedAt'] ??
+                record['wokeAt'])!
+            as String,
       );
       return !time.isBefore(from) && time.isBefore(to);
     }
@@ -64,6 +101,18 @@ class FakeServer {
       };
     }
     final current = goal;
+    return current == null ? _json({}, 404) : _json(current);
+  }
+
+  http.Response _profile(http.Request request) {
+    if (request.method == 'DELETE') {
+      profile = null;
+      return http.Response('', 204);
+    }
+    if (request.method == 'PUT') {
+      profile = {..._body(request), 'estimate': nextEstimate};
+    }
+    final current = profile;
     return current == null ? _json({}, 404) : _json(current);
   }
 

@@ -3,31 +3,31 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
 import '../../../../theme/leaf_colors.dart';
+import '../../../nutrition/over_target.dart';
 import 'leaf_scene.dart';
-import 'leaf_shape.dart';
-import 'water_painting.dart';
+import 'nori_gauge_painter.dart';
 
-/// A small leaf holding water. Tap or swipe it and the water answers.
-class MiniLeaf extends StatefulWidget {
-  const MiniLeaf({
+/// Nori holding water: the level is the number. Tap or swipe and it answers.
+class NoriGauge extends StatefulWidget {
+  const NoriGauge({
     required this.level,
-    required this.tone,
-    this.onTap,
+    this.mood = OverLevel.none,
+    this.height = 200,
     super.key,
   });
 
-  static const height = 92.0;
-
   /// 0 is empty, 1 is full.
   final double level;
-  final LeafTone tone;
-  final VoidCallback? onTap;
+
+  /// How far over the day is; changes the face.
+  final OverLevel mood;
+  final double height;
 
   @override
-  State<MiniLeaf> createState() => _MiniLeafState();
+  State<NoriGauge> createState() => _NoriGaugeState();
 }
 
-class _MiniLeafState extends State<MiniLeaf>
+class _NoriGaugeState extends State<NoriGauge>
     with SingleTickerProviderStateMixin {
   late final _scene = LeafScene(targetLevel: widget.level);
   late final Ticker _ticker = createTicker(_onTick);
@@ -53,7 +53,7 @@ class _MiniLeafState extends State<MiniLeaf>
   }
 
   @override
-  void didUpdateWidget(MiniLeaf old) {
+  void didUpdateWidget(NoriGauge old) {
     super.didUpdateWidget(old);
     _scene.retarget(widget.level);
     if (_still) _scene.settle();
@@ -73,15 +73,14 @@ class _MiniLeafState extends State<MiniLeaf>
 
   @override
   Widget build(BuildContext context) {
-    final width =
-        MiniLeaf.height * LeafShape.stage.width / LeafShape.stage.height;
+    final width = NoriGaugePainter.widthFor(widget.height);
+    final theme = Theme.of(context);
 
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTapUp: (details) {
         HapticFeedback.lightImpact();
         _touch(details.localPosition.dx / width, 22);
-        widget.onTap?.call();
       },
       // Horizontal only, so that the page still scrolls vertically.
       onHorizontalDragUpdate: (details) => _touch(
@@ -90,49 +89,16 @@ class _MiniLeafState extends State<MiniLeaf>
       ),
       child: RepaintBoundary(
         child: CustomPaint(
-          size: Size(width, MiniLeaf.height),
-          painter: _LeafPainter(
+          size: Size(width, widget.height),
+          painter: NoriGaugePainter(
             scene: _scene,
-            tone: widget.tone,
+            tone: LeafColors.of(context).remaining,
             outline: LeafColors.of(context).outline,
+            dark: theme.brightness == Brightness.dark,
+            mood: widget.mood,
           ),
         ),
       ),
     );
   }
-}
-
-class _LeafPainter extends CustomPainter {
-  _LeafPainter({required this.scene, required this.tone, required this.outline})
-    : super(repaint: scene);
-
-  final LeafScene scene;
-  final LeafTone tone;
-  final Color outline;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    const stage = LeafShape.stage;
-    canvas
-      ..scale(size.width / stage.width, size.height / stage.height)
-      ..translate(-stage.left, -stage.top)
-      ..save()
-      ..clipPath(LeafShape.path)
-      ..drawPath(LeafShape.path, Paint()..color = tone.empty);
-    if (scene.level > 0.004) WaterPainting(scene, tone).paint(canvas);
-    canvas
-      ..restore()
-      ..drawPath(
-        LeafShape.path,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeJoin = StrokeJoin.round
-          ..strokeWidth = 30
-          ..color = outline,
-      );
-  }
-
-  @override
-  bool shouldRepaint(_LeafPainter old) =>
-      old.scene != scene || old.tone != tone || old.outline != outline;
 }

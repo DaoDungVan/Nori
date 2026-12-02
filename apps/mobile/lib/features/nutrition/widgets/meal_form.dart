@@ -8,12 +8,15 @@ import '../meal_labels.dart';
 import '../models/meal.dart';
 
 class MealForm extends StatefulWidget {
-  const MealForm({required this.day, this.meal, super.key});
+  const MealForm({required this.day, this.meal, this.initialType, super.key});
 
   final DayController day;
 
   /// The meal being changed. Null adds a new one.
   final Meal? meal;
+
+  /// Preselected for a new meal; null picks by the time of day.
+  final MealType? initialType;
 
   @override
   State<MealForm> createState() => _MealFormState();
@@ -24,14 +27,10 @@ class _MealFormState extends State<MealForm> {
   late final _calories = TextEditingController(
     text: widget.meal?.caloriesKcal.toString(),
   );
-  late MealType _type = widget.meal?.mealType ?? _typeAt(DateTime.now().hour);
-
-  static MealType _typeAt(int hour) => switch (hour) {
-    >= 4 && < 10 => MealType.breakfast,
-    >= 10 && < 14 => MealType.lunch,
-    >= 17 && < 21 => MealType.dinner,
-    _ => MealType.snack,
-  };
+  late MealType _type =
+      widget.meal?.mealType ??
+      widget.initialType ??
+      mealTypeAt(DateTime.now().hour);
 
   @override
   void dispose() {

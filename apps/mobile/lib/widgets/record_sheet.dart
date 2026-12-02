@@ -25,18 +25,21 @@ enum _Choice { edit, delete }
 
 /// Shows a record, then edits or deletes it if the user asks.
 Future<void> showRecordSheet(BuildContext context, DayRecord record) async {
+  // The row may be rebuilt elsewhere while the sheet is open, for example when
+  // the window is resized or turned, so what follows hangs on the navigator.
+  final navigator = Navigator.of(context);
   final choice = await showModalBottomSheet<_Choice>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
     builder: (context) => _Details(record: record),
   );
-  if (choice == null || !context.mounted) return;
+  if (choice == null || !navigator.mounted) return;
   switch (choice) {
     case _Choice.edit:
-      await showFormSheet(context, record.form);
+      await showFormSheet(navigator.context, record.form);
     case _Choice.delete:
-      await confirmDelete(context, record.name, record.delete);
+      await confirmDelete(navigator.context, record.name, record.delete);
   }
 }
 

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../api/api_client.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/mascot/nori_greeting.dart';
+import '../body/body_gate.dart';
 import '../home/home_page.dart';
 import 'auth_api.dart';
 import 'auth_page.dart';
@@ -99,15 +100,16 @@ class _AuthGateState extends State<AuthGate> {
     if (session == null) {
       return AuthPage(api: widget.api, onSignedIn: _signedIn);
     }
-    return HomePage(
+    final api = ApiClient(
+      token: session.token,
+      client: widget.api.client,
+      baseUrl: widget.api.baseUrl,
+    );
+    return BodyGate(
       key: ValueKey(session.token),
-      name: session.name,
-      api: ApiClient(
-        token: session.token,
-        client: widget.api.client,
-        baseUrl: widget.api.baseUrl,
-      ),
+      api: api,
       onSignOut: _signOut,
+      child: HomePage(name: session.name, api: api, onSignOut: _signOut),
     );
   }
 }

@@ -50,6 +50,7 @@ abstract final class AppTheme {
     ColorScheme scheme, {
     required LeafColors leaf,
   }) => ThemeData(
+    fontFamily: 'BeVietnamPro',
     colorScheme: scheme,
     extensions: [leaf],
     scaffoldBackgroundColor: scheme.surface,

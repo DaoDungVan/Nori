@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../widgets/mascot/nori_mascot.dart';
+import '../../widgets/motion/switching.dart';
 import 'auth_api.dart';
 import 'widgets/auth_form.dart';
 
@@ -36,22 +37,19 @@ class _AuthPageState extends State<AuthPage> {
                 children: [
                   Center(child: NoriMascot(label: l10n.mascotLabel, size: 150)),
                   const SizedBox(height: 8),
-                  Text(
+                  FadingText(
                     _signingUp ? l10n.signUpTitle : l10n.signInTitle,
                     style: theme.textTheme.headlineSmall?.copyWith(
                       fontWeight: FontWeight.w700,
                     ),
-                    textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 4),
-                  Text(
+                  FadingText(
                     _signingUp ? l10n.signUpSubtitle : l10n.signInSubtitle,
                     style: theme.textTheme.bodyMedium,
-                    textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 24),
                   AuthForm(
-                    key: ValueKey(_signingUp),
                     api: widget.api,
                     signingUp: _signingUp,
                     onSignedIn: widget.onSignedIn,

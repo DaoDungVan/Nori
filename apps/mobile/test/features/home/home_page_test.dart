@@ -77,9 +77,9 @@ void main() {
     final server = FakeServer();
     await _open(tester, server);
 
-    expect(find.bySemanticsLabel('0 kcal đã nạp'), findsOneWidget);
+    expect(find.bySemanticsLabel('Đã ăn: 0'), findsOneWidget);
     expect(find.text('Đặt mục tiêu calo'), findsOneWidget);
-    expect(find.text('Chưa có ghi nhận nào'), findsOneWidget);
+    expect(find.text('Chưa ghi'), findsNWidgets(4));
     expect(server.requests.map((r) => r.headers['authorization']).toSet(), {
       'Bearer token-1',
     });
@@ -90,7 +90,7 @@ void main() {
   ) async {
     final server = FakeServer()..goal = {'dailyCalorieTargetKcal': 1600};
     await _open(tester, server);
-    expect(find.bySemanticsLabel('1.600 kcal còn lại'), findsOneWidget);
+    expect(find.bySemanticsLabel('1.600 kcal còn ăn được'), findsOneWidget);
 
     await _addMeal(tester);
     await _fill(tester, 'Món ăn', 'Phở bò');
@@ -99,11 +99,8 @@ void main() {
 
     expect(_lastBody(server, 'POST')['name'], 'Phở bò');
     expect(find.text('Phở bò'), findsOneWidget);
-    expect(find.bySemanticsLabel('1.180 kcal còn lại'), findsOneWidget);
-    expect(
-      find.text('Mục tiêu 1.600 − đã ăn 420 = còn 1.180 kcal (ước tính)'),
-      findsOneWidget,
-    );
+    expect(find.bySemanticsLabel('1.180 kcal còn ăn được'), findsOneWidget);
+    expect(find.bySemanticsLabel('Đã ăn: 420'), findsOneWidget);
 
     // A tap only shows the record; deleting is chosen there, then confirmed.
     await _tap(tester, find.text('Phở bò'));
@@ -114,7 +111,7 @@ void main() {
     await _tap(tester, find.widgetWithText(FilledButton, 'Xóa'));
 
     expect(server.meals, isEmpty);
-    expect(find.bySemanticsLabel('1.600 kcal còn lại'), findsOneWidget);
+    expect(find.bySemanticsLabel('1.600 kcal còn ăn được'), findsOneWidget);
   });
 
   testWidgets('a meal can be changed and keeps its time', (tester) async {
@@ -136,7 +133,7 @@ void main() {
     expect(body['name'], 'Bún chả');
     expect(body['mealType'], 'lunch');
     expect(body['eatenAt'], eatenAt.toUtc().toIso8601String());
-    expect(find.bySemanticsLabel('950 kcal còn lại'), findsOneWidget);
+    expect(find.bySemanticsLabel('950 kcal còn ăn được'), findsOneWidget);
   });
 
   testWidgets('a workout can be changed and keeps its muscles', (tester) async {
@@ -172,10 +169,8 @@ void main() {
     await _open(tester, server);
 
     expect(find.bySemanticsLabel('300 kcal vượt mục tiêu'), findsOneWidget);
-    expect(
-      find.text('Mục tiêu 1.200 − đã ăn 1.500 = vượt 300 kcal (ước tính)'),
-      findsOneWidget,
-    );
+    expect(find.bySemanticsLabel('Không ăn quá: 1.200'), findsOneWidget);
+    expect(find.bySemanticsLabel('Đã ăn: 1.500'), findsOneWidget);
   });
 
   testWidgets('shows what a workout adds to the target', (tester) async {
@@ -194,12 +189,8 @@ void main() {
       });
     await _open(tester, server);
 
-    expect(
-      find.text(
-        'Mục tiêu 1.600 + tập 200 − đã ăn 600 = còn 1.200 kcal (ước tính)',
-      ),
-      findsOneWidget,
-    );
+    expect(find.bySemanticsLabel('Tập đốt thêm: +200'), findsOneWidget);
+    expect(find.bySemanticsLabel('1.200 kcal còn ăn được'), findsOneWidget);
   });
 
   testWidgets('a target needs the confirmation and the safe minimum', (
@@ -221,7 +212,7 @@ void main() {
     await _tap(tester, find.text('Lưu'));
 
     expect(_lastBody(server, 'PUT')['eligibilityConfirmed'], isTrue);
-    expect(find.bySemanticsLabel('1.600 kcal còn lại'), findsOneWidget);
+    expect(find.bySemanticsLabel('1.600 kcal còn ăn được'), findsOneWidget);
   });
 
   testWidgets('a workout lights the picked muscles on the training tab', (
@@ -245,7 +236,6 @@ void main() {
     expect(find.text('20 phút'), findsWidgets);
 
     await _tap(tester, find.byTooltip('Hôm nay'));
-    expect(find.bySemanticsLabel('2/7 nhóm cơ'), findsOneWidget);
     expect(find.text('Hôm nay bạn tập ngực và tay'), findsOneWidget);
     expect(find.text('Hít đất'), findsOneWidget);
 
@@ -322,7 +312,7 @@ void main() {
     server.failWith = null;
     await _tap(tester, find.text('Thử lại'));
 
-    expect(find.text('Chưa có ghi nhận nào'), findsOneWidget);
+    expect(find.text('Chưa ghi'), findsNWidgets(4));
   });
 
   testWidgets('a rejected token signs out', (tester) async {
@@ -395,6 +385,6 @@ void main() {
     expect(find.text('Chè'), findsOneWidget);
 
     await _tap(tester, find.byTooltip('Ngày sau'));
-    expect(find.text('Chưa có ghi nhận nào'), findsOneWidget);
+    expect(find.text('Chưa ghi'), findsNWidgets(4));
   });
 }

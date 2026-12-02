@@ -7,6 +7,7 @@ import {
   integer,
   pgEnum,
   pgTable,
+  real,
   text,
   timestamp,
   uuid,
@@ -160,5 +161,67 @@ export const nutritionGoal = pgTable(
       'nutrition_goal_target_check',
       sql`${table.dailyCalorieTargetKcal} between 1200 and 6000`,
     ),
+  ],
+)
+
+export const sex = pgEnum('sex', ['female', 'male'])
+export const activityLevel = pgEnum('activity_level', [
+  'mostly_sitting',
+  'on_feet',
+  'physical_work',
+])
+
+/** Body measurements of a user, for energy estimates. */
+export const bodyProfile = pgTable(
+  'body_profile',
+  {
+    userId: ownerId().primaryKey(),
+    heightCm: integer('height_cm').notNull(),
+    weightKg: real('weight_kg').notNull(),
+    birthYear: integer('birth_year').notNull(),
+    sex: sex('sex').notNull(),
+    activityLevel: activityLevel('activity_level').notNull(),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (table) => [
+    check('body_profile_height_check', sql`${table.heightCm} between 100 and 250`),
+    check('body_profile_weight_check', sql`${table.weightKg} between 25 and 300`),
+  ],
+)
+
+export const moodLog = pgTable(
+  'mood_log',
+  {
+    id: id(),
+    userId: ownerId(),
+    /** 1 is very bad, 5 very good. */
+    mood: integer('mood').notNull(),
+    loggedAt: moment('logged_at').notNull(),
+    note: text('note'),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (table) => [
+    index('mood_log_user_time_idx').on(table.userId, table.loggedAt),
+    check('mood_log_mood_check', sql`${table.mood} between 1 and 5`),
+  ],
+)
+
+export const sleepLog = pgTable(
+  'sleep_log',
+  {
+    id: id(),
+    userId: ownerId(),
+    bedAt: moment('bed_at').notNull(),
+    wokeAt: moment('woke_at').notNull(),
+    quality: integer('quality').notNull(),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (table) => [
+    index('sleep_log_user_time_idx').on(table.userId, table.wokeAt),
+    check('sleep_log_quality_check', sql`${table.quality} between 1 and 5`),
+    check('sleep_log_order_check', sql`${table.wokeAt} > ${table.bedAt}`),
   ],
 )

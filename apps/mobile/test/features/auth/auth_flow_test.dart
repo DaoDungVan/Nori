@@ -154,6 +154,78 @@ void main() {
     expect(await _storage.read(), 'token-1');
   });
 
+  testWidgets('switching forms keeps what was typed, not the complaints', (
+    tester,
+  ) async {
+    await _open(tester, (request) async => _signedIn());
+    Future<void> switchForm() async {
+      await tester.ensureVisible(find.byType(TextButton));
+      await tester.tap(find.byType(TextButton));
+      await tester.pumpAndSettle();
+    }
+
+    await _fill(tester, 'Email', 'an@example.test');
+    await _fill(tester, 'Mật khẩu', 'ngắn');
+    await _tapButton(tester, 'Đăng nhập');
+    expect(find.text('Mật khẩu cần ít nhất 8 ký tự.'), findsOneWidget);
+
+    await switchForm();
+    expect(find.widgetWithText(TextFormField, 'Tên gọi'), findsOneWidget);
+    expect(find.text('an@example.test'), findsOneWidget);
+    expect(find.text('Mật khẩu cần ít nhất 8 ký tự.'), findsNothing);
+
+    await switchForm();
+    expect(find.widgetWithText(TextFormField, 'Tên gọi'), findsNothing);
+    expect(find.text('an@example.test'), findsOneWidget);
+  });
+
+  testWidgets('the raised name label is not cut off', (tester) async {
+    await _open(tester, (request) async => _signedIn());
+    await tester.ensureVisible(find.byType(TextButton));
+    await tester.tap(find.byType(TextButton));
+    await tester.pumpAndSettle();
+    final name = find.widgetWithText(TextFormField, 'Tên gọi');
+    await tester.tap(name);
+    await tester.pumpAndSettle();
+
+    // The sliding area clips whatever sticks out of it.
+    final clip = find.ancestor(of: name, matching: find.byType(ClipRect)).first;
+    expect(
+      tester.getTopLeft(find.text('Tên gọi')).dy,
+      greaterThanOrEqualTo(tester.getTopLeft(clip).dy),
+    );
+  });
+
+  testWidgets('the name field slides open instead of jumping', (tester) async {
+    await tester.pumpWidget(
+      NoriApp(
+        api: AuthApi(client: MockClient((request) async => _signedIn())),
+        storage: _storage,
+      ),
+    );
+    // Past the greeting; the mascot never stops, so settling is not possible.
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pump();
+    final email = find.widgetWithText(TextFormField, 'Email');
+    final password = find.widgetWithText(TextFormField, 'Mật khẩu');
+    double gap() =>
+        tester.getTopLeft(password).dy - tester.getTopLeft(email).dy;
+    double top() => tester.getTopLeft(email).dy;
+    final before = top();
+
+    await tester.ensureVisible(find.byType(TextButton));
+    await tester.tap(find.byType(TextButton));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 140));
+    final between = top();
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(between, isNot(before));
+    expect(between, isNot(top()));
+    expect(gap(), greaterThan(0));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('does not call the server with an invalid form', (tester) async {
     var calls = 0;
     await _open(tester, (request) async {

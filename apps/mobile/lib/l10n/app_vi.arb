@@ -10,7 +10,6 @@
   "previousDay": "Ngày trước",
   "nextDay": "Ngày sau",
   "add": "Thêm",
-  "muscleStat": "nhóm cơ",
   "noGoalCaption": "chưa đặt mục tiêu",
   "insightToday": "Hôm nay bạn tập {groups}",
   "@insightToday": {
@@ -51,42 +50,10 @@
   "themeLight": "Sáng",
   "themeDark": "Tối",
   "themeSystem": "Theo hệ thống",
-  "todayEmptyTitle": "Chưa có ghi nhận nào",
-  "todayEmptyBody": "Bấm nút + để thêm bữa ăn hoặc buổi tập.",
-  "kcalLeft": "kcal còn lại",
+  "kcalLeft": "kcal còn ăn được",
   "kcalOver": "kcal vượt mục tiêu",
-  "kcalEaten": "kcal đã nạp",
   "estimateNote": "Số calo là ước tính.",
   "kcalNotEntered": "Chưa nhập calo",
-  "budgetGoal": "Mục tiêu {target}",
-  "@budgetGoal": {
-    "placeholders": {
-      "target": { "type": "String" }
-    }
-  },
-  "budgetWithWorkout": "Mục tiêu {target} + tập {burned}",
-  "@budgetWithWorkout": {
-    "placeholders": {
-      "target": { "type": "String" },
-      "burned": { "type": "String" }
-    }
-  },
-  "sumLeft": "{budget} − đã ăn {eaten} = còn {left} kcal (ước tính)",
-  "@sumLeft": {
-    "placeholders": {
-      "budget": { "type": "String" },
-      "eaten": { "type": "String" },
-      "left": { "type": "String" }
-    }
-  },
-  "sumOver": "{budget} − đã ăn {eaten} = vượt {over} kcal (ước tính)",
-  "@sumOver": {
-    "placeholders": {
-      "budget": { "type": "String" },
-      "eaten": { "type": "String" },
-      "over": { "type": "String" }
-    }
-  },
   "setGoal": "Đặt mục tiêu calo",
   "addMeal": "Bữa ăn",
   "addWorkout": "Buổi tập",
@@ -158,9 +125,9 @@
   "bodyNote": "Hình minh họa theo nhóm cơ bạn chọn.",
   "workoutEmpty": "Chưa có buổi tập nào trong ngày này.",
   "signInTitle": "Chào mừng bạn trở lại",
-  "signInSubtitle": "Đăng nhập để tiếp tục cùng Nori.",
+  "signInSubtitle": "Hôm nay bạn ăn gì, tập gì rồi?",
   "signUpTitle": "Mình là Nori",
-  "signUpSubtitle": "Tạo tài khoản để lưu nhật ký của riêng bạn.",
+  "signUpSubtitle": "Theo dõi bữa ăn, buổi tập và calo mỗi ngày.",
   "nameLabel": "Tên gọi",
   "emailLabel": "Email",
   "passwordLabel": "Mật khẩu",
@@ -186,5 +153,167 @@
   "errorTooManyAttempts": "Bạn thử quá nhiều lần. Đợi một chút rồi thử lại.",
   "errorNetwork": "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.",
   "errorServer": "Máy chủ đang gặp lỗi. Thử lại sau.",
-  "retry": "Thử lại"
+  "retry": "Thử lại",
+  "greetingName": "Chào {name}",
+  "@greetingName": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "mealsTitle": "Bữa ăn",
+  "trainingTitle": "Tập luyện",
+  "statTarget": "Không ăn quá",
+  "statEaten": "Đã ăn",
+  "statBurned": "Tập đốt thêm",
+  "notLogged": "Chưa ghi",
+  "weekTitle": "7 ngày qua",
+  "weekUnit": "Đã ăn (kcal)",
+  "weekAverage": "Trung bình {count} ngày trước đã ghi: {value} kcal",
+  "@weekAverage": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "value": { "type": "String" }
+    }
+  },
+  "weekEmpty": "Chưa ghi ngày nào trước đó.",
+  "weekTarget": "Vạch ngang: không ăn quá {value} kcal",
+  "@weekTarget": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "weekNoData": "chưa ghi",
+  "frequentTitle": "Món bạn hay ăn",
+  "frequentCount": "đã ghi {count} lần",
+  "@frequentCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "addedMeal": "Đã thêm {name}",
+  "@addedMeal": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "sumGoal": "{target} được ăn tối đa",
+  "@sumGoal": {
+    "placeholders": {
+      "target": { "type": "String" }
+    }
+  },
+  "sumGoalWithWorkout": "{target} được ăn tối đa + {burned} tập",
+  "@sumGoalWithWorkout": {
+    "placeholders": {
+      "target": { "type": "String" },
+      "burned": { "type": "String" }
+    }
+  },
+  "sumLine": "{budget} − {eaten} đã ăn = {result}",
+  "@sumLine": {
+    "placeholders": {
+      "budget": { "type": "String" },
+      "eaten": { "type": "String" },
+      "result": { "type": "String" }
+    }
+  },
+  "sumOverResult": "vượt {over}",
+  "@sumOverResult": {
+    "placeholders": {
+      "over": { "type": "String" }
+    }
+  },
+  "overSlightTitle": "Hơn mục tiêu một chút",
+  "overClearTitle": "Hơn mục tiêu khá nhiều",
+  "overHighTitle": "Hơn mục tiêu rất nhiều",
+  "overAmount": "Đã ăn hơn mục tiêu {over} kcal (ước tính).",
+  "@overAmount": {
+    "placeholders": {
+      "over": { "type": "String" }
+    }
+  },
+  "overClearAdvice": "Bạn xem lại các món đã ghi trong ngày nhé.",
+  "overHighAdvice": "Các bữa sau bạn cứ ăn như bình thường nhé. Nếu chuyện này hay lặp lại hoặc bạn thấy khó kiểm soát việc ăn, bạn có thể trao đổi với người có chuyên môn.",
+  "understood": "Đã hiểu",
+  "wellbeingTitle": "Tâm trạng và giấc ngủ",
+  "moodQuestionToday": "Hôm nay bạn thấy thế nào?",
+  "moodQuestionPast": "Hôm đó bạn thấy thế nào?",
+  "mood1": "Rất tệ",
+  "mood2": "Không vui",
+  "mood3": "Bình thường",
+  "mood4": "Vui",
+  "mood5": "Rất vui",
+  "moodRemove": "Xóa tâm trạng",
+  "moodRecord": "Tâm trạng: {mood}",
+  "@moodRecord": {
+    "placeholders": {
+      "mood": { "type": "String" }
+    }
+  },
+  "sleepTitle": "Giấc ngủ",
+  "sleepEmpty": "Chưa ghi giấc ngủ",
+  "sleepAdd": "Ghi giấc ngủ",
+  "sleepEdit": "Sửa",
+  "sleepBedLabel": "Giờ đi ngủ",
+  "sleepWakeLabel": "Giờ thức dậy",
+  "sleepQualityLabel": "Ngủ thế nào?",
+  "sleepSameTime": "Giờ đi ngủ và giờ thức dậy phải khác nhau.",
+  "sleepHours": "{hours} giờ",
+  "@sleepHours": {
+    "placeholders": {
+      "hours": { "type": "String" }
+    }
+  },
+  "sleepHoursMinutes": "{hours} giờ {minutes} phút",
+  "@sleepHoursMinutes": {
+    "placeholders": {
+      "hours": { "type": "String" },
+      "minutes": { "type": "String" }
+    }
+  },
+  "quality1": "Rất kém",
+  "quality2": "Kém",
+  "quality3": "Tạm được",
+  "quality4": "Ngon",
+  "quality5": "Rất ngon",
+  "bodyTitle": "Cho Nori biết về bạn",
+  "bodyIntro": "Để ước tính mỗi ngày bạn đốt bao nhiêu calo. Bạn sửa hoặc xóa được ở tab Hồ sơ.",
+  "bodyHeight": "Chiều cao (cm)",
+  "bodyWeight": "Cân nặng (kg)",
+  "bodyBirthYear": "Năm sinh",
+  "bodySex": "Giới tính (công thức tính cần)",
+  "bodyFemale": "Nữ",
+  "bodyMale": "Nam",
+  "bodyActivity": "Một ngày bình thường, chưa tính buổi tập",
+  "activityMostlySitting": "Ngồi là chính",
+  "activityOnFeet": "Đứng, đi lại nhiều",
+  "activityPhysicalWork": "Làm việc tay chân",
+  "bodyChooseOne": "Bạn chọn một mục nhé.",
+  "bodyCalculate": "Tính cho tôi",
+  "bodyTileTitle": "Chiều cao, cân nặng",
+  "bodyTileHint": "Ước tính calo bạn đốt mỗi ngày",
+  "bodyDelete": "Xóa số đo",
+  "energyTitle": "Mỗi ngày bạn đốt khoảng",
+  "energyResting": "Riêng lúc nghỉ khoảng {value} kcal. Buổi tập được cộng thêm khi bạn ghi.",
+  "@energyResting": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "energyChoose": "Bạn muốn gì?",
+  "energyLose": "Giảm cân",
+  "energyMaintain": "Giữ cân",
+  "energyUpTo": "Ăn tối đa {value} kcal mỗi ngày",
+  "@energyUpTo": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "energyUse": "Dùng mốc này",
+  "energyLater": "Để sau",
+  "energyEnter": "Vào app",
+  "energyBack": "Sửa số đo",
+  "energyUnderAge": "Công thức này dành cho người từ 18 tuổi, nên Nori không đặt mức calo cho bạn. Bạn vẫn ghi ăn, tập và ngủ như bình thường.",
+  "energyUnderweight": "Cân nặng đang thấp so với chiều cao, nên Nori không đề xuất giảm cân. Bạn có thể trao đổi với người có chuyên môn.",
+  "energyNote": "Đây là ước tính, không phải tư vấn y khoa."
 }

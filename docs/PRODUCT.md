@@ -46,6 +46,13 @@ Dashboard và check-in nhanh; bốn nhật ký (sửa, xóa được); lịch s�
 - Server không nhận mục tiêu dưới **1200 kcal/ngày**: cận dưới của khoảng khuyến nghị trong [hướng dẫn AHA/ACC/TOS 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC5819889/). Hằng số ở `packages/shared/src/nutrition.ts`.
 - Đặt mục tiêu phải kèm xác nhận (đủ 18 tuổi, không mang thai, không rối loạn ăn uống). Chỉ lưu thời điểm xác nhận, không lưu các tình trạng này.
 
+## Ước tính calo theo cơ thể
+
+- Người dùng mới nhập chiều cao, cân nặng, năm sinh, giới tính và mức vận động thường ngày trước khi vào app. Chỉ dùng để ước tính; sửa và xóa được ở Hồ sơ.
+- Server tính (`apps/api/src/server/body/energy.ts`): lúc nghỉ theo Mifflin-St Jeor 1990; nhân hệ số vận động 1,2 / 1,375 / 1,55 (lựa chọn gần đúng, chưa tính buổi tập vì app cộng riêng); giảm cân là bớt 500 kcal theo hướng dẫn AHA/ACC/TOS 2013, không dưới 1200.
+- Dưới 18 tuổi: không đưa con số nào. Thiếu cân (BMI dưới 18,5): không đề xuất giảm.
+- Không chọn sẵn mục tiêu cho người dùng; đặt mục tiêu vẫn phải xác nhận.
+
 ## AI
 
 - Lớp hỗ trợ, không phải trung tâm.
@@ -66,9 +73,13 @@ Giao diện tiếng Việt, sẵn cấu trúc thêm tiếng Anh. Linh vật là 
 
 - Đăng nhập bằng **Better Auth** chạy trong `apps/api`: email + mật khẩu, và Google (bật khi đã cấu hình OAuth client). App gửi bearer token.
 - Database là **PostgreSQL trên Neon**. Không dữ liệu giả.
-- Đã có ở server: tài khoản, bữa ăn, buổi tập, mục tiêu calo. Giấc ngủ và tâm trạng làm sau.
+- Đã có ở server: tài khoản, bữa ăn, buổi tập, mục tiêu calo, tâm trạng, giấc ngủ, số đo cơ thể. Ghi chú và thẻ của tâm trạng chưa có trên app.
 - Chưa có: xác minh email, quên mật khẩu, xóa tài khoản.
 
 ## Chưa chốt
 
-Nhà cung cấp AI, nơi deploy API, thiết kế cuối.
+Nhà cung cấp AI, thiết kế cuối.
+
+## Deploy
+
+API chạy trên Vercel (gói Hobby, chỉ dùng phi thương mại), vùng Singapore, cùng vùng với Neon.

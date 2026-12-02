@@ -4,10 +4,9 @@ import 'package:nori/api/api_client.dart';
 import 'package:nori/features/exercise/models/exercise.dart';
 import 'package:nori/features/exercise/widgets/body_figure.dart';
 import 'package:nori/features/home/home_page.dart';
-import 'package:nori/features/home/widgets/leaf/mini_leaf.dart';
+import 'package:nori/features/home/widgets/leaf/nori_gauge.dart';
 import 'package:nori/l10n/app_localizations.dart';
 import 'package:nori/theme/app_theme.dart';
-import 'package:nori/theme/leaf_colors.dart';
 
 import 'fake_server.dart';
 
@@ -28,24 +27,13 @@ Future<void> _frames(WidgetTester tester) async {
 }
 
 void main() {
-  testWidgets('a leaf keeps drawing while it is touched', (tester) async {
-    var taps = 0;
-    await _pump(
-      tester,
-      Center(
-        child: MiniLeaf(
-          level: 0.7,
-          tone: LeafColors.light.remaining,
-          onTap: () => taps++,
-        ),
-      ),
-    );
+  testWidgets('Nori keeps drawing while it is touched', (tester) async {
+    await _pump(tester, const Center(child: NoriGauge(level: 0.7)));
     await _frames(tester);
-    await tester.tap(find.byType(MiniLeaf));
-    await tester.drag(find.byType(MiniLeaf), const Offset(40, 0));
+    await tester.tap(find.byType(NoriGauge));
+    await tester.drag(find.byType(NoriGauge), const Offset(40, 0));
     await _frames(tester);
 
-    expect(taps, 1);
     expect(tester.takeException(), isNull);
     expect(tester.hasRunningAnimations, isTrue);
   });
@@ -78,7 +66,7 @@ void main() {
     );
     await _frames(tester);
 
-    final leaf = tester.state(find.byType(MiniLeaf).first);
+    final leaf = tester.state(find.byType(NoriGauge));
     double width(String tab) => tester.getSize(find.byTooltip(tab)).width;
     expect(width('Tập'), width('Hôm nay'));
     expect(width('Hồ sơ'), width('Hôm nay'));
@@ -88,7 +76,7 @@ void main() {
       await _frames(tester);
       expect(tester.takeException(), isNull);
     }
-    // The leaves did not fill up again from nothing.
-    expect(tester.state(find.byType(MiniLeaf).first), same(leaf));
+    // Nori did not fill up again from nothing.
+    expect(tester.state(find.byType(NoriGauge)), same(leaf));
   });
 }

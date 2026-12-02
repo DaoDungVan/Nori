@@ -198,27 +198,38 @@ File `.env` không bao giờ được commit. Muốn dùng PostgreSQL trên máy
 | `/api/meals`, `/api/meals/{id}`         | xem theo khoảng thời gian `from`, `to`; thêm, sửa, xóa bữa ăn |
 | `/api/exercises`, `/api/exercises/{id}` | tương tự cho buổi tập                                         |
 | `/api/nutrition-goal`                   | xem, đặt, xóa mục tiêu calo mỗi ngày                          |
+| `/api/body-profile`                     | xem, đặt, xóa số đo cơ thể; trả kèm ước tính calo             |
+| `/api/moods`, `/api/moods/{id}`         | tương tự cho tâm trạng (mức 1–5)                              |
+| `/api/sleeps`, `/api/sleeps/{id}`       | tương tự cho giấc ngủ, lọc theo giờ thức dậy                  |
 
 Trừ `/api/auth` và `/api/health`, mọi đường dẫn cần `Authorization: Bearer <token>`; mỗi người chỉ thấy dữ liệu của mình.
 
+### Deploy API lên Vercel
+
+Project Vercel đặt Root Directory là `apps/api`, vùng hàm cùng vùng với database. Biến `DATABASE_URL`, `BETTER_AUTH_SECRET` (riêng cho production) và `BETTER_AUTH_URL` đặt trên Vercel, không đưa vào repo. `.vercelignore` giữ file `.env` không bị tải lên.
+
+```bash
+bun run db:migrate          # khi có migration mới
+bunx vercel deploy --prod   # chạy ở thư mục gốc, sau khi `bunx vercel link`
+```
+
+Chỉ deploy khi chủ repo đồng ý.
+
 ### App
 
-```bash
-cd apps/mobile
-flutter doctor
-flutter pub get
-flutter run
-```
+Chạy `flutter doctor` một lần để kiểm tra máy. Sau đó, từ thư mục gốc, mỗi phần chạy ở một terminal:
 
-Mở máy ảo hoặc cắm điện thoại trước khi `flutter run`, và chạy `bun run dev:api` để đăng nhập được. Máy ảo Android mặc định gọi `http://10.0.2.2:4000`; điện thoại thật cần `flutter run --dart-define=API_URL=http://<IP máy tính>:4000`.
+| Lệnh                     | Chạy gì                                    |
+| ------------------------ | ------------------------------------------ |
+| `bun run dev:api`        | server (cần để đăng nhập được)             |
+| `bun run dev:app`        | app trên máy ảo hoặc điện thoại Android    |
+| `bun run dev:app:chrome` | xem thử app trong Chrome, không cần máy ảo |
 
-Chạy trên Chrome: đặt `WEB_ORIGINS=http://localhost:5000` trong `.env`, khởi động lại API, rồi:
+`dev:app`: mở máy ảo hoặc cắm điện thoại trước. Máy ảo Android mặc định gọi `http://10.0.2.2:4000`; điện thoại thật cần `bun run dev:app --dart-define=API_URL=http://<IP máy tính>:4000`.
 
-```bash
-flutter run -d chrome --web-port 5000 --dart-define=API_URL=http://localhost:4000
-```
+`dev:app:chrome`: đặt `WEB_ORIGINS=http://localhost:5000` trong `.env` rồi mới chạy `dev:api`. Đây vẫn là app, **không phải web**. Thêm `--release` khi muốn xem độ mượt thật (không có hot reload).
 
-Thêm `--release` khi muốn xem độ mượt thật (không có hot reload).
+Web (`apps/web`) chưa dựng nên chưa có lệnh `dev:web`.
 
 ## Kiểm tra chất lượng
 
