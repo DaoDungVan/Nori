@@ -2,18 +2,49 @@
 
 Nori giúp người dùng cá nhân ghi lại dữ liệu hằng ngày, hiểu thói quen của mình và cải thiện từng bước nhỏ. Đây là sản phẩm wellness, không phải công cụ y tế.
 
+## Trọng tâm
+
+App mobile là sản phẩm chính, đề tài là sức khỏe. Trọng tâm: **vận động** và **chế độ ăn (thâm hụt calo)**. Giấc ngủ và tâm trạng là phụ.
+
 ## Bốn mảng
 
-| Mảng      | Người dùng ghi                                                 |
-| --------- | -------------------------------------------------------------- |
-| Tâm trạng | cảm xúc, thời điểm, ghi chú, thẻ tùy chọn                      |
-| Ăn uống   | bữa ăn; không xây hệ thống tính calo phức tạp khi chưa yêu cầu |
-| Giấc ngủ  | giờ ngủ, giờ dậy, chất lượng                                   |
-| Vận động  | loại, thời lượng, ghi chú                                      |
+| Mảng             | Người dùng ghi                                     |
+| ---------------- | -------------------------------------------------- |
+| Vận động (chính) | loại, thời lượng, ghi chú; xem động tác và nhóm cơ |
+| Ăn uống (chính)  | bữa ăn, calo nạp so với mục tiêu thâm hụt          |
+| Giấc ngủ (phụ)   | giờ ngủ, giờ dậy, chất lượng                       |
+| Tâm trạng (phụ)  | cảm xúc, thời điểm, ghi chú, thẻ tùy chọn          |
+
+## Nền tảng và vai trò
+
+| Nơi       | Ai         | Việc                                                |
+| --------- | ---------- | --------------------------------------------------- |
+| App       | người dùng | theo dõi sức khỏe (chính)                           |
+| Web (sau) | người dùng | xem dữ liệu của mình nếu muốn dùng trên trình duyệt |
+| Web (sau) | quản trị   | quản trị hệ thống và nội dung                       |
+
+Đề xuất, chờ chủ repo duyệt: quản trị không đọc dữ liệu sức khỏe cá nhân của người dùng.
+
+## Chuyển động và 3D
+
+- Linh vật lá chuyển động, tạo cảm giác thân thiện.
+- Mô hình cơ thể người chuyển động, làm nổi nhóm cơ theo bài tập. Mục đích minh họa, không phải tư vấn y khoa.
+- App: animation sẵn có của Flutter và `flutter_animate`; linh vật vẽ bằng code (`lib/widgets/mascot/`); mô hình 3D chọn giữa `flutter_scene` và `model_viewer_plus` sau khi thử trên máy thật. Web dùng GSAP và Three.js.
+- Tôn trọng cài đặt giảm chuyển động; hiệu ứng không được chặn thao tác.
+- Mô hình 3D và animation phải có giấy phép cho phép dùng, ghi nguồn trong repo.
 
 ## MVP đề xuất
 
 Dashboard và check-in nhanh; bốn nhật ký (sửa, xóa được); lịch sử và xu hướng theo ngày, tuần; gợi ý AI dựa trên dữ liệu đã nhập. Ưu tiên một luồng chạy thật hơn nhiều màn hình trưng bày.
+
+## Thâm hụt calo — giới hạn an toàn
+
+- Calo tiêu hao và nạp vào đều là ước tính, phải ghi rõ.
+- Không gợi ý mức ăn quá thấp, không khuyến khích nhịn ăn hay giảm cân nhanh. Ngưỡng cụ thể lấy từ nguồn uy tín khi triển khai và ghi nguồn.
+- Không áp mục tiêu thâm hụt cho trẻ em, phụ nữ mang thai hoặc người có rối loạn ăn uống; khuyên hỏi người có chuyên môn.
+- Ngôn ngữ không phán xét khi vượt mục tiêu.
+- Server không nhận mục tiêu dưới **1200 kcal/ngày**: cận dưới của khoảng khuyến nghị trong [hướng dẫn AHA/ACC/TOS 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC5819889/). Hằng số ở `packages/shared/src/nutrition.ts`.
+- Đặt mục tiêu phải kèm xác nhận (đủ 18 tuổi, không mang thai, không rối loạn ăn uống). Chỉ lưu thời điểm xác nhận, không lưu các tình trạng này.
 
 ## AI
 
@@ -29,8 +60,15 @@ Chỉ hỏi dữ liệu thật sự cần. Dữ liệu tách theo tài khoản �
 
 ## Ngôn ngữ và giao diện
 
-Giao diện tiếng Việt, sẵn cấu trúc thêm tiếng Anh. Bộ màu theo logo (chủ repo sẽ gửi); hiện dùng màu tạm.
+Giao diện tiếng Việt, sẵn cấu trúc thêm tiếng Anh. Linh vật là chiếc lá (`apps/mobile/assets/images/nori-logo.png`). Bộ màu lấy từ logo: mint `#76B9A2`, teal `#218C78`, ink `#00282C`, khai báo ở `apps/mobile/lib/theme/app_colors.dart`.
+
+## Tài khoản và dữ liệu
+
+- Đăng nhập bằng **Better Auth** chạy trong `apps/api`: email + mật khẩu, và Google (bật khi đã cấu hình OAuth client). App gửi bearer token.
+- Database là **PostgreSQL trên Neon**. Không dữ liệu giả.
+- Đã có ở server: tài khoản, bữa ăn, buổi tập, mục tiêu calo. Giấc ngủ và tâm trạng làm sau.
+- Chưa có: xác minh email, quên mật khẩu, xóa tài khoản.
 
 ## Chưa chốt
 
-Cách đăng nhập (lab chương 11 dùng Google), nhà cung cấp AI, hosting, thiết kế cuối.
+Nhà cung cấp AI, nơi deploy API, thiết kế cuối.

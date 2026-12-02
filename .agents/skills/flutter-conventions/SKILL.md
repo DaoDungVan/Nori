@@ -11,7 +11,7 @@ Read `apps/mobile/AGENTS.md` first; it holds the hard rules. This file shows how
 
 ```
 lib/features/favourites/
-  models/dish.dart
+  models/exercise.dart
   storage/favourites_storage.dart
   widgets/favourite_button.dart
   favourites_page.dart
@@ -23,7 +23,7 @@ Create only the folders a feature needs.
 
 ```dart
 class FavouritesStorage {
-  static const _key = 'favourite_dish_ids';
+  static const _key = 'favourite_exercise_ids';
 
   Future<Set<int>> load() async {
     final prefs = await SharedPreferences.getInstance();

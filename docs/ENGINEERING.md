@@ -4,13 +4,14 @@ Nguồn sự thật cho coding standards và quality gates. Quy trình ở [`CON
 
 ## Stack đã chốt
 
-| Phần      | Công nghệ                                   |
-| --------- | ------------------------------------------- |
-| Mobile    | Flutter                                     |
-| API       | Next.js route handlers, TypeScript          |
-| Web (sau) | Next.js, TypeScript                         |
-| Database  | PostgreSQL, Drizzle ORM                     |
-| Tooling   | Bun workspaces, Biome, lefthook, commitlint |
+| Phần         | Công nghệ                                     |
+| ------------ | --------------------------------------------- |
+| Mobile       | Flutter                                       |
+| API          | Next.js route handlers, TypeScript            |
+| Web (sau)    | Next.js, TypeScript, GSAP, Three.js           |
+| Hiệu ứng app | Flutter, flutter_animate; 3D chọn sau khi thử |
+| Database     | PostgreSQL, Drizzle ORM                       |
+| Tooling      | Bun workspaces, Biome, lefthook, commitlint   |
 
 Deploy dự kiến: Render (chương 0 của khóa học). Chưa cấu hình. Đăng nhập, AI provider chưa chốt.
 
