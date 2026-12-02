@@ -4,11 +4,15 @@ Nguồn hướng thiết kế cho các skill `antislop*`. Chủ repo chọn ngà
 
 Dial: ENERGY 3 / RHYTHM 2 / MOTION 3
 
+## Lần đầu vào app
+
+Người chưa có số đo gặp màn "Cho Nori biết về bạn" trước: nhập số đo, xem mỗi ngày đốt khoảng bao nhiêu, rồi chọn giảm cân hoặc giữ cân (hoặc để sau). Nếu không hỏi được server thì vào thẳng app, không khóa người dùng ở ngoài.
+
 ## Ba tab
 
 - **Hôm nay:** lời chào và thanh chọn ngày; một Nori lớn chứa nước (mực nước là calo còn lại) cạnh một con số thật to, dưới đó là ba ô "mục tiêu, đã ăn, đã tập" để thấy con số từ đâu ra; thẻ tâm trạng và giấc ngủ (năm mặt Nori, chạm một lần là ghi tâm trạng; giấc ngủ ghi giờ đi ngủ, giờ dậy, ngủ ngon hay không, tính cho ngày thức dậy); thẻ bữa ăn chia theo sáng, trưa, tối, phụ, bữa chưa ghi hiện "Chưa ghi" và nút thêm đúng bữa đó; thẻ tập luyện và một câu tóm tắt buổi tập; biểu đồ 7 ngày (ngày không ghi để trống, không tính là 0); "Món bạn hay ăn" (tên đã ghi từ 2 lần trong 30 ngày) thêm lại bằng một chạm. Chạm một dòng để xem chi tiết, từ đó mới sửa hoặc xóa (xóa luôn hỏi lại). Danh sách buổi tập ở tab Tập dùng đúng kiểu dòng này.
 - **Tập:** cùng nền và token màu với các tab khác; hình người phẳng 2D, mặt trước và mặt sau cạnh nhau, nhóm cơ đã tập phát sáng (chủ repo đã thử bản 3D và bỏ ngày 2026-12-02).
-- **Hồ sơ:** linh vật, mục tiêu calo, chọn giao diện, đăng xuất.
+- **Hồ sơ:** linh vật, chiều cao và cân nặng, mục tiêu calo, chọn giao diện, đăng xuất.
 
 Thanh tab là một khối nổi gồm ba tab rộng bằng nhau, đều có tên; mảng màu trượt tới tab đang chọn. nút "+" tròn bên cạnh để thêm bữa ăn hoặc buổi tập vào ngày đang xem.
 

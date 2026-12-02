@@ -198,10 +198,22 @@ File `.env` không bao giờ được commit. Muốn dùng PostgreSQL trên máy
 | `/api/meals`, `/api/meals/{id}`         | xem theo khoảng thời gian `from`, `to`; thêm, sửa, xóa bữa ăn |
 | `/api/exercises`, `/api/exercises/{id}` | tương tự cho buổi tập                                         |
 | `/api/nutrition-goal`                   | xem, đặt, xóa mục tiêu calo mỗi ngày                          |
+| `/api/body-profile`                     | xem, đặt, xóa số đo cơ thể; trả kèm ước tính calo             |
 | `/api/moods`, `/api/moods/{id}`         | tương tự cho tâm trạng (mức 1–5)                              |
 | `/api/sleeps`, `/api/sleeps/{id}`       | tương tự cho giấc ngủ, lọc theo giờ thức dậy                  |
 
 Trừ `/api/auth` và `/api/health`, mọi đường dẫn cần `Authorization: Bearer <token>`; mỗi người chỉ thấy dữ liệu của mình.
+
+### Deploy API lên Vercel
+
+Project Vercel đặt Root Directory là `apps/api`, vùng hàm cùng vùng với database. Biến `DATABASE_URL`, `BETTER_AUTH_SECRET` (riêng cho production) và `BETTER_AUTH_URL` đặt trên Vercel, không đưa vào repo. `.vercelignore` giữ file `.env` không bị tải lên.
+
+```bash
+bun run db:migrate          # khi có migration mới
+bunx vercel deploy --prod   # chạy ở thư mục gốc, sau khi `bunx vercel link`
+```
+
+Chỉ deploy khi chủ repo đồng ý.
 
 ### App
 
