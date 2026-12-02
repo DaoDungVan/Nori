@@ -1,3 +1,4 @@
+export * from './body'
 export * from './common'
 export * from './exercise'
 export { type Health, healthSchema } from './health'

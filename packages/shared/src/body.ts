@@ -1,0 +1,38 @@
+import { z } from 'zod'
+
+export const sexSchema = z.enum(['female', 'male'])
+
+/** Daily life without workouts, which are logged and added on their own. */
+export const activityLevelSchema = z.enum(['mostly_sitting', 'on_feet', 'physical_work'])
+
+export const bodyProfileInputSchema = z.strictObject({
+  heightCm: z.int().min(100).max(250),
+  weightKg: z.number().min(25).max(300),
+  birthYear: z
+    .int()
+    .min(1900)
+    .refine((year) => year <= new Date().getFullYear(), 'Not in the future'),
+  /** Used only by the resting energy formula. */
+  sex: sexSchema,
+  activityLevel: activityLevelSchema,
+})
+
+/** All estimates. A null number is one that must not be offered. */
+export const energyEstimateSchema = z.object({
+  restingKcal: z.int().nullable(),
+  dailyBurnKcal: z.int().nullable(),
+  loseTargetKcal: z.int().nullable(),
+  maintainTargetKcal: z.int().nullable(),
+  limit: z.enum(['under_age', 'underweight']).nullable(),
+})
+
+export const bodyProfileSchema = z.object({
+  ...bodyProfileInputSchema.shape,
+  estimate: energyEstimateSchema,
+})
+
+export type Sex = z.infer<typeof sexSchema>
+export type ActivityLevel = z.infer<typeof activityLevelSchema>
+export type BodyProfileInput = z.infer<typeof bodyProfileInputSchema>
+export type EnergyEstimate = z.infer<typeof energyEstimateSchema>
+export type BodyProfile = z.infer<typeof bodyProfileSchema>
