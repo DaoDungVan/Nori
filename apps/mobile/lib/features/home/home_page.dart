@@ -12,6 +12,7 @@ import '../exercise/workout_view.dart';
 import '../nutrition/over_target.dart';
 import '../nutrition/widgets/meal_form.dart';
 import '../profile/profile_view.dart';
+import '../training/training_controller.dart';
 import '../wellbeing/wellbeing_controller.dart';
 import 'day_controller.dart';
 import 'today_view.dart';
@@ -28,12 +29,14 @@ class HomePage extends StatefulWidget {
     required this.name,
     required this.api,
     required this.onSignOut,
+    this.userId = '',
     super.key,
   });
 
   final String name;
   final ApiClient api;
   final VoidCallback onSignOut;
+  final String userId;
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -42,6 +45,7 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   late final _day = DayController(widget.api, onUnauthorized: _signOut);
   late final WellbeingController _wellbeing;
+  late final _training = TrainingController(widget.userId)..load();
   int _tab = 0;
 
   /// How far over today was when last seen; null until it has loaded.
@@ -87,6 +91,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _training.dispose();
     _wellbeing.dispose();
     _day.dispose();
     super.dispose();
@@ -154,7 +159,12 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                       wellbeing: _wellbeing,
                       onShowBody: () => _select(1),
                     ),
-                    WorkoutView(day: _day),
+                    WorkoutView(
+                      day: _day,
+                      training: _training,
+                      api: widget.api,
+                      wellbeing: _wellbeing,
+                    ),
                     Align(
                       alignment: Alignment.topCenter,
                       child: ConstrainedBox(

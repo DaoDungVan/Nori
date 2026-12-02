@@ -9,9 +9,12 @@ import 'body_shapes.dart';
 
 /// Front and back of the body. Lit muscles breathe slowly.
 class BodyFigure extends StatefulWidget {
-  const BodyFigure({required this.trained, super.key});
+  const BodyFigure({required this.trained, this.caption, super.key});
 
   final Set<MuscleGroup> trained;
+
+  /// Replaces the line about what was trained today.
+  final String? caption;
 
   @override
   State<BodyFigure> createState() => _BodyFigureState();
@@ -108,9 +111,10 @@ class _BodyFigureState extends State<BodyFigure>
         ),
         const SizedBox(height: 12),
         Text(
-          groups.isEmpty
-              ? l10n.trainedNone
-              : l10n.trainedToday(groups.join(', ')),
+          widget.caption ??
+              (groups.isEmpty
+                  ? l10n.trainedNone
+                  : l10n.trainedToday(groups.join(', '))),
           textAlign: TextAlign.center,
         ),
         Text(

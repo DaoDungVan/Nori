@@ -1147,7 +1147,7 @@ abstract class AppLocalizations {
   /// No description provided for @energyMaintain.
   ///
   /// In vi, this message translates to:
-  /// **'Giữ cân'**
+  /// **'Giữ nguyên cân nặng'**
   String get energyMaintain;
 
   /// No description provided for @energyUpTo.
@@ -1197,6 +1197,1056 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đây là ước tính, không phải tư vấn y khoa.'**
   String get energyNote;
+
+  /// No description provided for @exNameWalk.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đi bộ nhanh'**
+  String get exNameWalk;
+
+  /// No description provided for @exHowWalk.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đi nhanh hơn bình thường, vẫn nói chuyện được. Vai thả lỏng, tay đánh tự nhiên.'**
+  String get exHowWalk;
+
+  /// No description provided for @exNameRun.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạy bộ'**
+  String get exNameRun;
+
+  /// No description provided for @exHowRun.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạy chậm, đáp chân nhẹ ngay dưới người. Hụt hơi thì chuyển sang đi bộ rồi chạy tiếp.'**
+  String get exHowRun;
+
+  /// No description provided for @exNameCycle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đạp xe ngoài trời'**
+  String get exNameCycle;
+
+  /// No description provided for @exHowCycle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉnh yên để gối còn hơi cong khi bàn đạp ở thấp nhất. Đạp đều, không gồng vai.'**
+  String get exHowCycle;
+
+  /// No description provided for @exNameSwim.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bơi'**
+  String get exNameSwim;
+
+  /// No description provided for @exHowSwim.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bơi đều với kiểu bạn quen, nghỉ ở thành bể khi cần. Chỉ bơi ở nơi an toàn.'**
+  String get exHowSwim;
+
+  /// No description provided for @exNameMarch.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đi bộ tại chỗ'**
+  String get exNameMarch;
+
+  /// No description provided for @exHowMarch.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nâng gối vừa phải, đánh tay theo nhịp. Giữ lưng thẳng.'**
+  String get exHowMarch;
+
+  /// No description provided for @exNameJumpRope.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhảy dây'**
+  String get exNameJumpRope;
+
+  /// No description provided for @exHowJumpRope.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhảy thấp, quay dây bằng cổ tay, tiếp đất bằng nửa trước bàn chân.'**
+  String get exHowJumpRope;
+
+  /// No description provided for @exNameStairs.
+  ///
+  /// In vi, this message translates to:
+  /// **'Leo cầu thang'**
+  String get exNameStairs;
+
+  /// No description provided for @exHowStairs.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bước cả bàn chân lên bậc, vịn tay nếu cần, đi xuống chậm.'**
+  String get exHowStairs;
+
+  /// No description provided for @exNamePushUp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hít đất'**
+  String get exNamePushUp;
+
+  /// No description provided for @exHowPushUp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tay rộng hơn vai một chút, thân thẳng từ đầu đến gót. Hạ ngực gần sàn rồi đẩy lên.'**
+  String get exHowPushUp;
+
+  /// No description provided for @exNameKneePushUp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hít đất quỳ gối'**
+  String get exNameKneePushUp;
+
+  /// No description provided for @exHowKneePushUp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Như hít đất nhưng đầu gối chạm sàn, hông không đẩy cao.'**
+  String get exHowKneePushUp;
+
+  /// No description provided for @exNameSquat.
+  ///
+  /// In vi, this message translates to:
+  /// **'Squat'**
+  String get exNameSquat;
+
+  /// No description provided for @exHowSquat.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chân rộng bằng vai, đẩy hông ra sau như ngồi xuống ghế, gối đi theo hướng mũi chân.'**
+  String get exHowSquat;
+
+  /// No description provided for @exNameGluteBridge.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cầu mông'**
+  String get exNameGluteBridge;
+
+  /// No description provided for @exHowGluteBridge.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nằm ngửa, co gối, đẩy hông lên đến khi vai, hông, gối thẳng hàng rồi hạ chậm.'**
+  String get exHowGluteBridge;
+
+  /// No description provided for @exNamePlank.
+  ///
+  /// In vi, this message translates to:
+  /// **'Plank'**
+  String get exNamePlank;
+
+  /// No description provided for @exHowPlank.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chống khuỷu tay dưới vai, siết bụng và mông, không võng lưng. Thở đều.'**
+  String get exHowPlank;
+
+  /// No description provided for @exNameLunge.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lunge (chùng chân)'**
+  String get exNameLunge;
+
+  /// No description provided for @exHowLunge.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bước một chân lên, hạ gối sau gần sàn, thân thẳng. Đổi chân.'**
+  String get exHowLunge;
+
+  /// No description provided for @exNameCrunch.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gập bụng'**
+  String get exNameCrunch;
+
+  /// No description provided for @exHowCrunch.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nằm co gối, nâng vai khỏi sàn bằng cơ bụng, không kéo cổ bằng tay.'**
+  String get exHowCrunch;
+
+  /// No description provided for @exNameBirdDog.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chim chó (bird dog)'**
+  String get exNameBirdDog;
+
+  /// No description provided for @exHowBirdDog.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quỳ chống tay, duỗi tay này cùng chân kia, giữ hông không xoay. Đổi bên.'**
+  String get exHowBirdDog;
+
+  /// No description provided for @exNameSuperman.
+  ///
+  /// In vi, this message translates to:
+  /// **'Superman'**
+  String get exNameSuperman;
+
+  /// No description provided for @exHowSuperman.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nằm sấp, nâng nhẹ ngực và chân khỏi sàn, giữ một nhịp rồi hạ.'**
+  String get exHowSuperman;
+
+  /// No description provided for @exNameChairDip.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chống đẩy sau với ghế'**
+  String get exNameChairDip;
+
+  /// No description provided for @exHowChairDip.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chống tay lên mép ghế chắc chắn, hạ người bằng khuỷu tay rồi đẩy lên.'**
+  String get exHowChairDip;
+
+  /// No description provided for @exNameBenchPress.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đẩy ngực'**
+  String get exNameBenchPress;
+
+  /// No description provided for @exHowBenchPress.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nằm trên ghế, hạ tạ về giữa ngực có kiểm soát rồi đẩy lên. Mới tập thì nhờ người đỡ.'**
+  String get exHowBenchPress;
+
+  /// No description provided for @exNameLatPulldown.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kéo xô'**
+  String get exNameLatPulldown;
+
+  /// No description provided for @exHowLatPulldown.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kéo thanh xuống trước ngực, kéo bằng lưng, không ngả người quá nhiều.'**
+  String get exHowLatPulldown;
+
+  /// No description provided for @exNameSeatedRow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chèo cáp ngồi'**
+  String get exNameSeatedRow;
+
+  /// No description provided for @exHowSeatedRow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngồi thẳng lưng, kéo tay cầm về bụng, ép hai bả vai lại.'**
+  String get exHowSeatedRow;
+
+  /// No description provided for @exNameLegPress.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đạp đùi'**
+  String get exNameLegPress;
+
+  /// No description provided for @exHowLegPress.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưng và hông áp ghế, đẩy bằng cả bàn chân, không khóa gối ở cuối.'**
+  String get exHowLegPress;
+
+  /// No description provided for @exNameDeadlift.
+  ///
+  /// In vi, this message translates to:
+  /// **'Deadlift'**
+  String get exNameDeadlift;
+
+  /// No description provided for @exHowDeadlift.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưng thẳng, tạ sát chân, đứng lên bằng hông và đùi. Học kỹ thuật với tạ nhẹ trước.'**
+  String get exHowDeadlift;
+
+  /// No description provided for @exNameShoulderPress.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đẩy vai'**
+  String get exNameShoulderPress;
+
+  /// No description provided for @exHowShoulderPress.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đẩy tạ từ ngang vai lên trên đầu, siết bụng, không ưỡn lưng.'**
+  String get exHowShoulderPress;
+
+  /// No description provided for @exNameBicepsCurl.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cuốn tạ tay trước'**
+  String get exNameBicepsCurl;
+
+  /// No description provided for @exHowBicepsCurl.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khuỷu tay giữ sát người, nâng tạ lên rồi hạ chậm.'**
+  String get exHowBicepsCurl;
+
+  /// No description provided for @exNameBadminton.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cầu lông'**
+  String get exNameBadminton;
+
+  /// No description provided for @exHowBadminton.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khởi động cổ chân, gối, vai trước khi chơi.'**
+  String get exHowBadminton;
+
+  /// No description provided for @exNameFootball.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đá bóng'**
+  String get exNameFootball;
+
+  /// No description provided for @exHowFootball.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khởi động kỹ, uống nước trong lúc nghỉ.'**
+  String get exHowFootball;
+
+  /// No description provided for @exNameBasketball.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bóng rổ'**
+  String get exNameBasketball;
+
+  /// No description provided for @exHowBasketball.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khởi động cổ chân và gối, tiếp đất mềm khi bật nhảy.'**
+  String get exHowBasketball;
+
+  /// No description provided for @exNameYoga.
+  ///
+  /// In vi, this message translates to:
+  /// **'Yoga nhẹ'**
+  String get exNameYoga;
+
+  /// No description provided for @exHowYoga.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ mỗi tư thế trong khả năng, thở chậm, không ép người.'**
+  String get exHowYoga;
+
+  /// No description provided for @planTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lịch tập'**
+  String get planTitle;
+
+  /// No description provided for @planIntro.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trả lời vài câu để Nori gợi ý lịch hợp với bạn.'**
+  String get planIntro;
+
+  /// No description provided for @planCreate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo lịch tập'**
+  String get planCreate;
+
+  /// No description provided for @planEdit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đổi câu trả lời'**
+  String get planEdit;
+
+  /// No description provided for @planRest.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hôm nay là ngày nghỉ theo lịch. Vẫn muốn tập thì lấy buổi kế tiếp.'**
+  String get planRest;
+
+  /// No description provided for @planNext.
+  ///
+  /// In vi, this message translates to:
+  /// **'Buổi kế tiếp: {value}'**
+  String planNext(String value);
+
+  /// No description provided for @planToday.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hôm nay: {value}'**
+  String planToday(String value);
+
+  /// No description provided for @planUseToday.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đưa vào kế hoạch hôm nay'**
+  String get planUseToday;
+
+  /// No description provided for @planBlocked.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vì sức khỏe của bạn, Nori không tự lên lịch. Bạn hỏi bác sĩ xem tập thế nào là phù hợp rồi hãy bắt đầu.'**
+  String get planBlocked;
+
+  /// No description provided for @focusLower.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chân và mông'**
+  String get focusLower;
+
+  /// No description provided for @focusUpper.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thân trên'**
+  String get focusUpper;
+
+  /// No description provided for @focusCore.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bụng và lưng'**
+  String get focusCore;
+
+  /// No description provided for @focusFull.
+  ///
+  /// In vi, this message translates to:
+  /// **'Toàn thân'**
+  String get focusFull;
+
+  /// No description provided for @todayPlanTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kế hoạch hôm nay'**
+  String get todayPlanTitle;
+
+  /// No description provided for @todayPlanEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có bài nào. Chọn từ lịch gợi ý hoặc thư viện.'**
+  String get todayPlanEmpty;
+
+  /// No description provided for @todayPlanClear.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa cả kế hoạch'**
+  String get todayPlanClear;
+
+  /// No description provided for @todayPlanClearQuestion.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa toàn bộ kế hoạch hôm nay?'**
+  String get todayPlanClearQuestion;
+
+  /// No description provided for @todayPlanRemove.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bỏ khỏi kế hoạch'**
+  String get todayPlanRemove;
+
+  /// No description provided for @startSession.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bắt đầu tập'**
+  String get startSession;
+
+  /// No description provided for @setsReps.
+  ///
+  /// In vi, this message translates to:
+  /// **'{value} hiệp × {reps} lần'**
+  String setsReps(String value, String reps);
+
+  /// No description provided for @setsSeconds.
+  ///
+  /// In vi, this message translates to:
+  /// **'{value} hiệp × {reps} giây'**
+  String setsSeconds(String value, String reps);
+
+  /// No description provided for @minutesPlanned.
+  ///
+  /// In vi, this message translates to:
+  /// **'{value} phút'**
+  String minutesPlanned(String value);
+
+  /// No description provided for @library.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thư viện bài tập'**
+  String get library;
+
+  /// No description provided for @libraryAll.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tất cả'**
+  String get libraryAll;
+
+  /// No description provided for @libraryFavourites.
+  ///
+  /// In vi, this message translates to:
+  /// **'Yêu thích'**
+  String get libraryFavourites;
+
+  /// No description provided for @libraryEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có bài nào ở mục này.'**
+  String get libraryEmpty;
+
+  /// No description provided for @librarySample.
+  ///
+  /// In vi, this message translates to:
+  /// **'Danh sách mẫu có sẵn trong app.'**
+  String get librarySample;
+
+  /// No description provided for @kindCardio.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạy, đạp xe, bơi'**
+  String get kindCardio;
+
+  /// No description provided for @kindBodyweight.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không cần tạ'**
+  String get kindBodyweight;
+
+  /// No description provided for @kindGym.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạ và máy'**
+  String get kindGym;
+
+  /// No description provided for @kindSport.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thể thao, yoga'**
+  String get kindSport;
+
+  /// No description provided for @favouriteAdd.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thêm vào yêu thích'**
+  String get favouriteAdd;
+
+  /// No description provided for @favouriteRemove.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bỏ yêu thích'**
+  String get favouriteRemove;
+
+  /// No description provided for @addToToday.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thêm vào kế hoạch hôm nay'**
+  String get addToToday;
+
+  /// No description provided for @addedToToday.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã thêm vào kế hoạch hôm nay'**
+  String get addedToToday;
+
+  /// No description provided for @exerciseGroups.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhóm cơ chính: {value}'**
+  String exerciseGroups(String value);
+
+  /// No description provided for @exerciseStrains.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo lực lên: {value}'**
+  String exerciseStrains(String value);
+
+  /// No description provided for @exerciseStop.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nếu thấy đau, chóng mặt hoặc khó thở bất thường thì dừng lại.'**
+  String get exerciseStop;
+
+  /// No description provided for @prefsTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn tập thế nào?'**
+  String get prefsTitle;
+
+  /// No description provided for @prefsExperience.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đã tập tới đâu?'**
+  String get prefsExperience;
+
+  /// No description provided for @expNew.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mới bắt đầu'**
+  String get expNew;
+
+  /// No description provided for @expSometimes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thỉnh thoảng'**
+  String get expSometimes;
+
+  /// No description provided for @expRegular.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đều đặn'**
+  String get expRegular;
+
+  /// No description provided for @prefsDays.
+  ///
+  /// In vi, this message translates to:
+  /// **'Một tuần tập mấy ngày?'**
+  String get prefsDays;
+
+  /// No description provided for @daysValue.
+  ///
+  /// In vi, this message translates to:
+  /// **'{value} ngày'**
+  String daysValue(String value);
+
+  /// No description provided for @prefsPlace.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn tập được ở đâu? (chọn được nhiều)'**
+  String get prefsPlace;
+
+  /// No description provided for @placeHome.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ở nhà'**
+  String get placeHome;
+
+  /// No description provided for @placeGym.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phòng gym'**
+  String get placeGym;
+
+  /// No description provided for @placeOutdoor.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoài trời'**
+  String get placeOutdoor;
+
+  /// No description provided for @prefsSore.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỗ đang đau cần tránh (nếu có)'**
+  String get prefsSore;
+
+  /// No description provided for @soreKnee.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gối'**
+  String get soreKnee;
+
+  /// No description provided for @soreBack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưng'**
+  String get soreBack;
+
+  /// No description provided for @soreShoulder.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vai'**
+  String get soreShoulder;
+
+  /// No description provided for @soreWrist.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cổ tay'**
+  String get soreWrist;
+
+  /// No description provided for @prefsSafety.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn có bệnh tim, huyết áp cao, đang mang thai, hoặc từng đau ngực, choáng khi vận động không?'**
+  String get prefsSafety;
+
+  /// No description provided for @yes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có'**
+  String get yes;
+
+  /// No description provided for @no.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không'**
+  String get no;
+
+  /// No description provided for @prefsPrivacy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Các câu trả lời này chỉ lưu trên máy của bạn.'**
+  String get prefsPrivacy;
+
+  /// No description provided for @sessionTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang tập'**
+  String get sessionTitle;
+
+  /// No description provided for @sessionSet.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hiệp {value}'**
+  String sessionSet(String value);
+
+  /// No description provided for @sessionDone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xong'**
+  String get sessionDone;
+
+  /// No description provided for @sessionRest.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghỉ {value} giây'**
+  String sessionRest(String value);
+
+  /// No description provided for @sessionSkipRest.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bỏ qua'**
+  String get sessionSkipRest;
+
+  /// No description provided for @sessionFinish.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kết thúc buổi tập'**
+  String get sessionFinish;
+
+  /// No description provided for @sessionNothing.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đánh dấu ít nhất một hiệp đã tập nhé.'**
+  String get sessionNothing;
+
+  /// No description provided for @sessionLeave.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bỏ buổi tập này? Những gì đã đánh dấu sẽ không được lưu.'**
+  String get sessionLeave;
+
+  /// No description provided for @sessionLeaveAction.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bỏ buổi tập'**
+  String get sessionLeaveAction;
+
+  /// No description provided for @sessionSaveTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưu buổi tập'**
+  String get sessionSaveTitle;
+
+  /// No description provided for @sessionEstimate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Calo được ước tính từ bài tập, thời gian và cân nặng của bạn.'**
+  String get sessionEstimate;
+
+  /// No description provided for @sessionNoWeight.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có cân nặng nên buổi tập được lưu không kèm calo.'**
+  String get sessionNoWeight;
+
+  /// No description provided for @energyLoseMeaning.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ăn ít hơn mức bạn đốt.'**
+  String get energyLoseMeaning;
+
+  /// No description provided for @energyMaintainMeaning.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ăn ngang mức bạn đốt, không nhằm giảm hay tăng cân.'**
+  String get energyMaintainMeaning;
+
+  /// No description provided for @energyCurrent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mốc ăn bạn đang đặt: {value} kcal mỗi ngày.'**
+  String energyCurrent(String value);
+
+  /// No description provided for @adviceEnough.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn ngủ đủ 7 giờ, mức người lớn được khuyên mỗi đêm.'**
+  String get adviceEnough;
+
+  /// No description provided for @adviceShortTonight.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ít hơn 7 giờ, mức người lớn được khuyên ngủ mỗi đêm. Tối nay thử đi ngủ sớm hơn 30 phút.'**
+  String get adviceShortTonight;
+
+  /// No description provided for @adviceShort.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ít hơn 7 giờ, mức người lớn được khuyên ngủ mỗi đêm.'**
+  String get adviceShort;
+
+  /// No description provided for @adviceLighter.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nếu hôm nay có tập, tab Tập sẽ gợi ý bản nhẹ hơn.'**
+  String get adviceLighter;
+
+  /// No description provided for @adviceTalk.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mấy ngày gần đây bạn ghi là không vui. Nói chuyện với người bạn tin cậy hoặc người có chuyên môn có thể giúp.'**
+  String get adviceTalk;
+
+  /// No description provided for @checksTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'7 ngày qua'**
+  String get checksTitle;
+
+  /// No description provided for @checksLegend.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cột là giờ ngủ, vạch ngang là 7 giờ, khuôn mặt là tâm trạng.'**
+  String get checksLegend;
+
+  /// No description provided for @checksCompare.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sau đêm ngủ đủ 7 giờ, tâm trạng bạn ghi trung bình {enough}/5; sau đêm ngủ ít hơn là {short}/5.'**
+  String checksCompare(String enough, String short);
+
+  /// No description provided for @focusCardio.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạy, đạp xe'**
+  String get focusCardio;
+
+  /// No description provided for @likeWalk.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đi bộ'**
+  String get likeWalk;
+
+  /// No description provided for @likeRun.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạy bộ'**
+  String get likeRun;
+
+  /// No description provided for @likeCycle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đạp xe'**
+  String get likeCycle;
+
+  /// No description provided for @likeSwim.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bơi'**
+  String get likeSwim;
+
+  /// No description provided for @likeCardio.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhảy dây, leo cầu thang, máy cardio'**
+  String get likeCardio;
+
+  /// No description provided for @likeBodyweight.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hít đất, squat (không cần tạ)'**
+  String get likeBodyweight;
+
+  /// No description provided for @likeWeights.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạ và máy tập'**
+  String get likeWeights;
+
+  /// No description provided for @likeSport.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thể thao, yoga'**
+  String get likeSport;
+
+  /// No description provided for @prefsLikes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn thích tập gì? (bỏ trống là tập đủ loại)'**
+  String get prefsLikes;
+
+  /// No description provided for @prefsPlaceMissing.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn ít nhất một nơi.'**
+  String get prefsPlaceMissing;
+
+  /// No description provided for @libraryCount.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem tất cả {count} bài tập'**
+  String libraryCount(int count);
+
+  /// No description provided for @planTired.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đêm qua bạn ngủ ít hoặc không ngon, nên đây là bản nhẹ hơn.'**
+  String get planTired;
+
+  /// No description provided for @planShowFull.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem bản đầy đủ'**
+  String get planShowFull;
+
+  /// No description provided for @planShowLight.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem bản nhẹ'**
+  String get planShowLight;
+
+  /// No description provided for @planLightNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản nhẹ: ít hiệp và ít phút hơn.'**
+  String get planLightNote;
+
+  /// No description provided for @exNameIntervalRun.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạy biến tốc'**
+  String get exNameIntervalRun;
+
+  /// No description provided for @exHowIntervalRun.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạy nhanh 1 phút rồi chạy chậm 2 phút, lặp lại. Khởi động trước 5 phút.'**
+  String get exHowIntervalRun;
+
+  /// No description provided for @exNameBike.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đạp xe tại chỗ'**
+  String get exNameBike;
+
+  /// No description provided for @exHowBike.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉnh yên ngang hông, đạp đều, tăng lực cản từ từ. Cần có xe đạp tập.'**
+  String get exHowBike;
+
+  /// No description provided for @exNameWallPushUp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hít đất dựa tường'**
+  String get exNameWallPushUp;
+
+  /// No description provided for @exHowWallPushUp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đứng cách tường một sải tay, chống tay ngang vai, hạ ngực vào tường rồi đẩy ra. Dễ nhất trong các kiểu hít đất.'**
+  String get exHowWallPushUp;
+
+  /// No description provided for @exNameDiamondPushUp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hít đất kim cương'**
+  String get exNameDiamondPushUp;
+
+  /// No description provided for @exHowDiamondPushUp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hai bàn tay chụm thành hình thoi dưới ngực, khuỷu sát thân, hạ xuống rồi đẩy lên.'**
+  String get exHowDiamondPushUp;
+
+  /// No description provided for @exNameBurpee.
+  ///
+  /// In vi, this message translates to:
+  /// **'Burpee'**
+  String get exNameBurpee;
+
+  /// No description provided for @exHowBurpee.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngồi xổm chống tay, bật chân ra sau, hạ ngực, đẩy lên, thu chân về rồi bật nhảy.'**
+  String get exHowBurpee;
+
+  /// No description provided for @exNameClimber.
+  ///
+  /// In vi, this message translates to:
+  /// **'Leo núi tại chỗ'**
+  String get exNameClimber;
+
+  /// No description provided for @exHowClimber.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ở tư thế chống đẩy, lần lượt kéo từng gối về phía ngực, giữ hông thấp.'**
+  String get exHowClimber;
+
+  /// No description provided for @exNameJumpingJack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhảy dang tay chân'**
+  String get exNameJumpingJack;
+
+  /// No description provided for @exHowJumpingJack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhảy dang chân đồng thời đưa tay lên đầu, rồi nhảy khép lại.'**
+  String get exHowJumpingJack;
+
+  /// No description provided for @exNamePullUp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hít xà đơn'**
+  String get exNamePullUp;
+
+  /// No description provided for @exHowPullUp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Treo người trên xà, siết lưng và kéo cằm qua xà, hạ xuống có kiểm soát.'**
+  String get exHowPullUp;
+
+  /// No description provided for @exNameElliptical.
+  ///
+  /// In vi, this message translates to:
+  /// **'Máy chạy elip'**
+  String get exNameElliptical;
+
+  /// No description provided for @exHowElliptical.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đứng thẳng, đạp đều theo vòng elip, phối hợp tay. Ít dằn gối.'**
+  String get exHowElliptical;
+
+  /// No description provided for @exNameRower.
+  ///
+  /// In vi, this message translates to:
+  /// **'Máy chèo thuyền'**
+  String get exNameRower;
+
+  /// No description provided for @exHowRower.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đạp chân trước, ngả lưng nhẹ rồi kéo tay về; trả về theo thứ tự ngược lại.'**
+  String get exHowRower;
+
+  /// No description provided for @exNameRunWalk.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạy xen kẽ đi bộ'**
+  String get exNameRunWalk;
+
+  /// No description provided for @exHowRunWalk.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạy chậm 1 phút rồi đi bộ 2 phút, lặp lại. Hợp với người mới tập chạy.'**
+  String get exHowRunWalk;
 }
 
 class _AppLocalizationsDelegate

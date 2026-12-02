@@ -129,7 +129,9 @@ scripts/             verify, kiểm tra ranh giới, hook
 - [x] Monorepo, rule, hook, CI, bảo vệ nhánh `main`
 - [x] API kiểm tra tình trạng (`/api/health`, `/api/health/db`)
 - [x] App Flutter: màn Hôm nay (ba lá, xem lại ngày cũ), màn Tập (hình cơ 2D), hồ sơ, giao diện sáng / tối / theo hệ thống
-- [ ] Giới thiệu lần đầu, bài tập và thói quen yêu thích, kế hoạch hôm nay (lưu trên máy)
+- [x] Thư viện bài tập, yêu thích, lịch tập theo thể trạng và môn thích, kế hoạch hôm nay và màn tập (lưu trên máy)
+- [x] Gợi ý sau khi ghi giấc ngủ, tâm trạng: lời nhắc, biểu đồ 7 ngày, buổi tập nhẹ hơn sau đêm ngủ ít
+- [ ] Giới thiệu lần đầu, thói quen yêu thích
 - [x] Linh vật chuyển động (chớp mắt, vẫy tay, nhảy khi chạm)
 - [x] Hình cơ 2D vẽ bằng code, nhóm cơ đã tập phát sáng
 - [ ] Bốn nhật ký và trang chính
@@ -214,6 +216,16 @@ bunx vercel deploy --prod   # chạy ở thư mục gốc, sau khi `bunx vercel 
 ```
 
 Chỉ deploy khi chủ repo đồng ý.
+
+### Bản iPhone qua Codemagic và TestFlight
+
+Không cần máy Mac. `codemagic.yaml` ở thư mục gốc build file iOS và tải lên TestFlight cho người thử nội bộ, chạy bằng tay trong Codemagic.
+
+- Trong Codemagic: thêm key App Store Connect ở Developer Portal với tên `Nori`; tạo nhóm biến `nori_ios` gồm `CERTIFICATE_PRIVATE_KEY` và `API_URL`, đánh dấu cả hai là bí mật.
+- Trong App Store Connect: tạo app với Bundle ID `com.daodungvan.nori`.
+- Không đưa file `.p8`, khóa chứng chỉ hay địa chỉ server vào repo.
+
+Chưa build lần nào.
 
 ### App
 

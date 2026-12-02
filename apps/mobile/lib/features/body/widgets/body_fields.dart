@@ -3,11 +3,11 @@ import 'package:flutter/services.dart';
 
 import '../../../api/api_client.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../widgets/choice_field.dart';
 import '../../../widgets/confirm_dialog.dart';
 import '../../../widgets/display_text.dart';
 import '../../../widgets/number_field.dart';
 import '../models/body_profile.dart';
-import 'choice_field.dart';
 
 /// The form for height, weight, birth year, sex and daily activity.
 class BodyFields extends StatefulWidget {

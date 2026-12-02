@@ -11,15 +11,15 @@ Khóa: `course.trongpham.vn` — "Lập Trình Flutter 2026 — Cross-Platform M
 | Giỏ hàng: danh sách JSON, thêm trùng cộng dồn, xóa       | kế hoạch hôm nay (số lần)        |
 | Cài đặt: xóa giỏ, xem lại onboarding                     | xóa kế hoạch, xem lại giới thiệu |
 
-Trạng thái: **chưa triển khai**.
+Trạng thái: **làm một phần** — còn onboarding 3 trang.
 
 ### Tiêu chí đạt
 
 - [ ] Onboarding 3 trang lần đầu; mở lại app vào thẳng trang chính
-- [ ] Thả tim giữ nguyên sau khi tắt app
-- [ ] Kế hoạch hôm nay giữ sau khi tắt app; thêm trùng thì cộng số lần
-- [ ] Xóa từng mục và xóa cả kế hoạch
-- [ ] Mỗi tính năng một lớp Storage; UI không gọi `shared_preferences`
+- [x] Thả tim giữ nguyên sau khi tắt app
+- [x] Kế hoạch hôm nay giữ sau khi tắt app; thêm trùng thì cộng số lần
+- [x] Xóa từng mục và xóa cả kế hoạch
+- [x] Mỗi tính năng một lớp Storage; UI không gọi `shared_preferences`
 
 Giai đoạn này dùng danh sách bài tập và thói quen mẫu trong app, đánh dấu rõ là dữ liệu mẫu.
 

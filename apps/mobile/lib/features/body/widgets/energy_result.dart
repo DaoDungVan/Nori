@@ -13,10 +13,14 @@ class EnergyResult extends StatefulWidget {
     required this.onUse,
     required this.onLater,
     required this.onBack,
+    this.current,
     super.key,
   });
 
   final EnergyEstimate estimate;
+
+  /// The daily target saved now, or null when none is.
+  final int? current;
   final Future<void> Function(int kcal) onUse;
   final VoidCallback onLater;
   final VoidCallback onBack;
@@ -58,7 +62,7 @@ class _EnergyResultState extends State<EnergyResult> {
     }
   }
 
-  Widget _option(String title, int kcal) {
+  Widget _option(String title, String meaning, int kcal) {
     final l10n = AppLocalizations.of(context);
     final picked = _target == kcal;
     return SoftCard(
@@ -68,7 +72,7 @@ class _EnergyResultState extends State<EnergyResult> {
           picked ? Icons.radio_button_checked : Icons.radio_button_off,
         ),
         title: Text(title),
-        subtitle: Text(l10n.energyUpTo(formatNumber(kcal))),
+        subtitle: Text('${l10n.energyUpTo(formatNumber(kcal))}\n$meaning'),
         onTap: () => setState(() => _target = kcal),
       ),
     );
@@ -111,8 +115,12 @@ class _EnergyResultState extends State<EnergyResult> {
           if (estimate.limit == EnergyLimit.underweight)
             Text(l10n.energyUnderweight),
           Text(l10n.energyChoose, style: theme.textTheme.titleMedium),
-          if (lose != null) _option(l10n.energyLose, lose),
-          if (maintain != null) _option(l10n.energyMaintain, maintain),
+          if (widget.current case final current?)
+            Text(l10n.energyCurrent(formatNumber(current))),
+          if (lose != null)
+            _option(l10n.energyLose, l10n.energyLoseMeaning, lose),
+          if (maintain != null)
+            _option(l10n.energyMaintain, l10n.energyMaintainMeaning, maintain),
           CheckboxListTile(
             value: _confirmed,
             onChanged: (value) => setState(() => _confirmed = value ?? false),

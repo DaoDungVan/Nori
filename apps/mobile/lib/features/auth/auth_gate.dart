@@ -109,7 +109,12 @@ class _AuthGateState extends State<AuthGate> {
       key: ValueKey(session.token),
       api: api,
       onSignOut: _signOut,
-      child: HomePage(name: session.name, api: api, onSignOut: _signOut),
+      child: HomePage(
+        name: session.name,
+        userId: session.userId,
+        api: api,
+        onSignOut: _signOut,
+      ),
     );
   }
 }

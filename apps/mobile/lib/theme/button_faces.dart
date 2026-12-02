@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 
+/// The bundled font. Text styles set on a component replace the theme's, so
+/// they have to name it again.
+const appFont = 'BeVietnamPro';
+
 /// A flat pill that shrinks a little while the finger is down.
 ButtonStyle flatButtonStyle({
   required Color fill,
@@ -21,7 +25,7 @@ ButtonStyle flatButtonStyle({
     foregroundColor: WidgetStateProperty.resolveWith(content),
     iconColor: WidgetStateProperty.resolveWith(content),
     textStyle: const WidgetStatePropertyAll(
-      TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+      TextStyle(fontFamily: appFont, fontSize: 15, fontWeight: FontWeight.w700),
     ),
     backgroundBuilder: (context, states, child) {
       final pressed = states.contains(WidgetState.pressed);

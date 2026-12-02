@@ -590,7 +590,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get energyLose => 'Giảm cân';
 
   @override
-  String get energyMaintain => 'Giữ cân';
+  String get energyMaintain => 'Giữ nguyên cân nặng';
 
   @override
   String energyUpTo(String value) {
@@ -619,4 +619,608 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get energyNote => 'Đây là ước tính, không phải tư vấn y khoa.';
+
+  @override
+  String get exNameWalk => 'Đi bộ nhanh';
+
+  @override
+  String get exHowWalk =>
+      'Đi nhanh hơn bình thường, vẫn nói chuyện được. Vai thả lỏng, tay đánh tự nhiên.';
+
+  @override
+  String get exNameRun => 'Chạy bộ';
+
+  @override
+  String get exHowRun =>
+      'Chạy chậm, đáp chân nhẹ ngay dưới người. Hụt hơi thì chuyển sang đi bộ rồi chạy tiếp.';
+
+  @override
+  String get exNameCycle => 'Đạp xe ngoài trời';
+
+  @override
+  String get exHowCycle =>
+      'Chỉnh yên để gối còn hơi cong khi bàn đạp ở thấp nhất. Đạp đều, không gồng vai.';
+
+  @override
+  String get exNameSwim => 'Bơi';
+
+  @override
+  String get exHowSwim =>
+      'Bơi đều với kiểu bạn quen, nghỉ ở thành bể khi cần. Chỉ bơi ở nơi an toàn.';
+
+  @override
+  String get exNameMarch => 'Đi bộ tại chỗ';
+
+  @override
+  String get exHowMarch =>
+      'Nâng gối vừa phải, đánh tay theo nhịp. Giữ lưng thẳng.';
+
+  @override
+  String get exNameJumpRope => 'Nhảy dây';
+
+  @override
+  String get exHowJumpRope =>
+      'Nhảy thấp, quay dây bằng cổ tay, tiếp đất bằng nửa trước bàn chân.';
+
+  @override
+  String get exNameStairs => 'Leo cầu thang';
+
+  @override
+  String get exHowStairs =>
+      'Bước cả bàn chân lên bậc, vịn tay nếu cần, đi xuống chậm.';
+
+  @override
+  String get exNamePushUp => 'Hít đất';
+
+  @override
+  String get exHowPushUp =>
+      'Tay rộng hơn vai một chút, thân thẳng từ đầu đến gót. Hạ ngực gần sàn rồi đẩy lên.';
+
+  @override
+  String get exNameKneePushUp => 'Hít đất quỳ gối';
+
+  @override
+  String get exHowKneePushUp =>
+      'Như hít đất nhưng đầu gối chạm sàn, hông không đẩy cao.';
+
+  @override
+  String get exNameSquat => 'Squat';
+
+  @override
+  String get exHowSquat =>
+      'Chân rộng bằng vai, đẩy hông ra sau như ngồi xuống ghế, gối đi theo hướng mũi chân.';
+
+  @override
+  String get exNameGluteBridge => 'Cầu mông';
+
+  @override
+  String get exHowGluteBridge =>
+      'Nằm ngửa, co gối, đẩy hông lên đến khi vai, hông, gối thẳng hàng rồi hạ chậm.';
+
+  @override
+  String get exNamePlank => 'Plank';
+
+  @override
+  String get exHowPlank =>
+      'Chống khuỷu tay dưới vai, siết bụng và mông, không võng lưng. Thở đều.';
+
+  @override
+  String get exNameLunge => 'Lunge (chùng chân)';
+
+  @override
+  String get exHowLunge =>
+      'Bước một chân lên, hạ gối sau gần sàn, thân thẳng. Đổi chân.';
+
+  @override
+  String get exNameCrunch => 'Gập bụng';
+
+  @override
+  String get exHowCrunch =>
+      'Nằm co gối, nâng vai khỏi sàn bằng cơ bụng, không kéo cổ bằng tay.';
+
+  @override
+  String get exNameBirdDog => 'Chim chó (bird dog)';
+
+  @override
+  String get exHowBirdDog =>
+      'Quỳ chống tay, duỗi tay này cùng chân kia, giữ hông không xoay. Đổi bên.';
+
+  @override
+  String get exNameSuperman => 'Superman';
+
+  @override
+  String get exHowSuperman =>
+      'Nằm sấp, nâng nhẹ ngực và chân khỏi sàn, giữ một nhịp rồi hạ.';
+
+  @override
+  String get exNameChairDip => 'Chống đẩy sau với ghế';
+
+  @override
+  String get exHowChairDip =>
+      'Chống tay lên mép ghế chắc chắn, hạ người bằng khuỷu tay rồi đẩy lên.';
+
+  @override
+  String get exNameBenchPress => 'Đẩy ngực';
+
+  @override
+  String get exHowBenchPress =>
+      'Nằm trên ghế, hạ tạ về giữa ngực có kiểm soát rồi đẩy lên. Mới tập thì nhờ người đỡ.';
+
+  @override
+  String get exNameLatPulldown => 'Kéo xô';
+
+  @override
+  String get exHowLatPulldown =>
+      'Kéo thanh xuống trước ngực, kéo bằng lưng, không ngả người quá nhiều.';
+
+  @override
+  String get exNameSeatedRow => 'Chèo cáp ngồi';
+
+  @override
+  String get exHowSeatedRow =>
+      'Ngồi thẳng lưng, kéo tay cầm về bụng, ép hai bả vai lại.';
+
+  @override
+  String get exNameLegPress => 'Đạp đùi';
+
+  @override
+  String get exHowLegPress =>
+      'Lưng và hông áp ghế, đẩy bằng cả bàn chân, không khóa gối ở cuối.';
+
+  @override
+  String get exNameDeadlift => 'Deadlift';
+
+  @override
+  String get exHowDeadlift =>
+      'Lưng thẳng, tạ sát chân, đứng lên bằng hông và đùi. Học kỹ thuật với tạ nhẹ trước.';
+
+  @override
+  String get exNameShoulderPress => 'Đẩy vai';
+
+  @override
+  String get exHowShoulderPress =>
+      'Đẩy tạ từ ngang vai lên trên đầu, siết bụng, không ưỡn lưng.';
+
+  @override
+  String get exNameBicepsCurl => 'Cuốn tạ tay trước';
+
+  @override
+  String get exHowBicepsCurl =>
+      'Khuỷu tay giữ sát người, nâng tạ lên rồi hạ chậm.';
+
+  @override
+  String get exNameBadminton => 'Cầu lông';
+
+  @override
+  String get exHowBadminton => 'Khởi động cổ chân, gối, vai trước khi chơi.';
+
+  @override
+  String get exNameFootball => 'Đá bóng';
+
+  @override
+  String get exHowFootball => 'Khởi động kỹ, uống nước trong lúc nghỉ.';
+
+  @override
+  String get exNameBasketball => 'Bóng rổ';
+
+  @override
+  String get exHowBasketball =>
+      'Khởi động cổ chân và gối, tiếp đất mềm khi bật nhảy.';
+
+  @override
+  String get exNameYoga => 'Yoga nhẹ';
+
+  @override
+  String get exHowYoga =>
+      'Giữ mỗi tư thế trong khả năng, thở chậm, không ép người.';
+
+  @override
+  String get planTitle => 'Lịch tập';
+
+  @override
+  String get planIntro => 'Trả lời vài câu để Nori gợi ý lịch hợp với bạn.';
+
+  @override
+  String get planCreate => 'Tạo lịch tập';
+
+  @override
+  String get planEdit => 'Đổi câu trả lời';
+
+  @override
+  String get planRest =>
+      'Hôm nay là ngày nghỉ theo lịch. Vẫn muốn tập thì lấy buổi kế tiếp.';
+
+  @override
+  String planNext(String value) {
+    return 'Buổi kế tiếp: $value';
+  }
+
+  @override
+  String planToday(String value) {
+    return 'Hôm nay: $value';
+  }
+
+  @override
+  String get planUseToday => 'Đưa vào kế hoạch hôm nay';
+
+  @override
+  String get planBlocked =>
+      'Vì sức khỏe của bạn, Nori không tự lên lịch. Bạn hỏi bác sĩ xem tập thế nào là phù hợp rồi hãy bắt đầu.';
+
+  @override
+  String get focusLower => 'Chân và mông';
+
+  @override
+  String get focusUpper => 'Thân trên';
+
+  @override
+  String get focusCore => 'Bụng và lưng';
+
+  @override
+  String get focusFull => 'Toàn thân';
+
+  @override
+  String get todayPlanTitle => 'Kế hoạch hôm nay';
+
+  @override
+  String get todayPlanEmpty =>
+      'Chưa có bài nào. Chọn từ lịch gợi ý hoặc thư viện.';
+
+  @override
+  String get todayPlanClear => 'Xóa cả kế hoạch';
+
+  @override
+  String get todayPlanClearQuestion => 'Xóa toàn bộ kế hoạch hôm nay?';
+
+  @override
+  String get todayPlanRemove => 'Bỏ khỏi kế hoạch';
+
+  @override
+  String get startSession => 'Bắt đầu tập';
+
+  @override
+  String setsReps(String value, String reps) {
+    return '$value hiệp × $reps lần';
+  }
+
+  @override
+  String setsSeconds(String value, String reps) {
+    return '$value hiệp × $reps giây';
+  }
+
+  @override
+  String minutesPlanned(String value) {
+    return '$value phút';
+  }
+
+  @override
+  String get library => 'Thư viện bài tập';
+
+  @override
+  String get libraryAll => 'Tất cả';
+
+  @override
+  String get libraryFavourites => 'Yêu thích';
+
+  @override
+  String get libraryEmpty => 'Chưa có bài nào ở mục này.';
+
+  @override
+  String get librarySample => 'Danh sách mẫu có sẵn trong app.';
+
+  @override
+  String get kindCardio => 'Chạy, đạp xe, bơi';
+
+  @override
+  String get kindBodyweight => 'Không cần tạ';
+
+  @override
+  String get kindGym => 'Tạ và máy';
+
+  @override
+  String get kindSport => 'Thể thao, yoga';
+
+  @override
+  String get favouriteAdd => 'Thêm vào yêu thích';
+
+  @override
+  String get favouriteRemove => 'Bỏ yêu thích';
+
+  @override
+  String get addToToday => 'Thêm vào kế hoạch hôm nay';
+
+  @override
+  String get addedToToday => 'Đã thêm vào kế hoạch hôm nay';
+
+  @override
+  String exerciseGroups(String value) {
+    return 'Nhóm cơ chính: $value';
+  }
+
+  @override
+  String exerciseStrains(String value) {
+    return 'Tạo lực lên: $value';
+  }
+
+  @override
+  String get exerciseStop =>
+      'Nếu thấy đau, chóng mặt hoặc khó thở bất thường thì dừng lại.';
+
+  @override
+  String get prefsTitle => 'Bạn tập thế nào?';
+
+  @override
+  String get prefsExperience => 'Bạn đã tập tới đâu?';
+
+  @override
+  String get expNew => 'Mới bắt đầu';
+
+  @override
+  String get expSometimes => 'Thỉnh thoảng';
+
+  @override
+  String get expRegular => 'Đều đặn';
+
+  @override
+  String get prefsDays => 'Một tuần tập mấy ngày?';
+
+  @override
+  String daysValue(String value) {
+    return '$value ngày';
+  }
+
+  @override
+  String get prefsPlace => 'Bạn tập được ở đâu? (chọn được nhiều)';
+
+  @override
+  String get placeHome => 'Ở nhà';
+
+  @override
+  String get placeGym => 'Phòng gym';
+
+  @override
+  String get placeOutdoor => 'Ngoài trời';
+
+  @override
+  String get prefsSore => 'Chỗ đang đau cần tránh (nếu có)';
+
+  @override
+  String get soreKnee => 'Gối';
+
+  @override
+  String get soreBack => 'Lưng';
+
+  @override
+  String get soreShoulder => 'Vai';
+
+  @override
+  String get soreWrist => 'Cổ tay';
+
+  @override
+  String get prefsSafety =>
+      'Bạn có bệnh tim, huyết áp cao, đang mang thai, hoặc từng đau ngực, choáng khi vận động không?';
+
+  @override
+  String get yes => 'Có';
+
+  @override
+  String get no => 'Không';
+
+  @override
+  String get prefsPrivacy => 'Các câu trả lời này chỉ lưu trên máy của bạn.';
+
+  @override
+  String get sessionTitle => 'Đang tập';
+
+  @override
+  String sessionSet(String value) {
+    return 'Hiệp $value';
+  }
+
+  @override
+  String get sessionDone => 'Xong';
+
+  @override
+  String sessionRest(String value) {
+    return 'Nghỉ $value giây';
+  }
+
+  @override
+  String get sessionSkipRest => 'Bỏ qua';
+
+  @override
+  String get sessionFinish => 'Kết thúc buổi tập';
+
+  @override
+  String get sessionNothing => 'Bạn đánh dấu ít nhất một hiệp đã tập nhé.';
+
+  @override
+  String get sessionLeave =>
+      'Bỏ buổi tập này? Những gì đã đánh dấu sẽ không được lưu.';
+
+  @override
+  String get sessionLeaveAction => 'Bỏ buổi tập';
+
+  @override
+  String get sessionSaveTitle => 'Lưu buổi tập';
+
+  @override
+  String get sessionEstimate =>
+      'Calo được ước tính từ bài tập, thời gian và cân nặng của bạn.';
+
+  @override
+  String get sessionNoWeight =>
+      'Chưa có cân nặng nên buổi tập được lưu không kèm calo.';
+
+  @override
+  String get energyLoseMeaning => 'Ăn ít hơn mức bạn đốt.';
+
+  @override
+  String get energyMaintainMeaning =>
+      'Ăn ngang mức bạn đốt, không nhằm giảm hay tăng cân.';
+
+  @override
+  String energyCurrent(String value) {
+    return 'Mốc ăn bạn đang đặt: $value kcal mỗi ngày.';
+  }
+
+  @override
+  String get adviceEnough =>
+      'Bạn ngủ đủ 7 giờ, mức người lớn được khuyên mỗi đêm.';
+
+  @override
+  String get adviceShortTonight =>
+      'Ít hơn 7 giờ, mức người lớn được khuyên ngủ mỗi đêm. Tối nay thử đi ngủ sớm hơn 30 phút.';
+
+  @override
+  String get adviceShort =>
+      'Ít hơn 7 giờ, mức người lớn được khuyên ngủ mỗi đêm.';
+
+  @override
+  String get adviceLighter =>
+      'Nếu hôm nay có tập, tab Tập sẽ gợi ý bản nhẹ hơn.';
+
+  @override
+  String get adviceTalk =>
+      'Mấy ngày gần đây bạn ghi là không vui. Nói chuyện với người bạn tin cậy hoặc người có chuyên môn có thể giúp.';
+
+  @override
+  String get checksTitle => '7 ngày qua';
+
+  @override
+  String get checksLegend =>
+      'Cột là giờ ngủ, vạch ngang là 7 giờ, khuôn mặt là tâm trạng.';
+
+  @override
+  String checksCompare(String enough, String short) {
+    return 'Sau đêm ngủ đủ 7 giờ, tâm trạng bạn ghi trung bình $enough/5; sau đêm ngủ ít hơn là $short/5.';
+  }
+
+  @override
+  String get focusCardio => 'Chạy, đạp xe';
+
+  @override
+  String get likeWalk => 'Đi bộ';
+
+  @override
+  String get likeRun => 'Chạy bộ';
+
+  @override
+  String get likeCycle => 'Đạp xe';
+
+  @override
+  String get likeSwim => 'Bơi';
+
+  @override
+  String get likeCardio => 'Nhảy dây, leo cầu thang, máy cardio';
+
+  @override
+  String get likeBodyweight => 'Hít đất, squat (không cần tạ)';
+
+  @override
+  String get likeWeights => 'Tạ và máy tập';
+
+  @override
+  String get likeSport => 'Thể thao, yoga';
+
+  @override
+  String get prefsLikes => 'Bạn thích tập gì? (bỏ trống là tập đủ loại)';
+
+  @override
+  String get prefsPlaceMissing => 'Chọn ít nhất một nơi.';
+
+  @override
+  String libraryCount(int count) {
+    return 'Xem tất cả $count bài tập';
+  }
+
+  @override
+  String get planTired =>
+      'Đêm qua bạn ngủ ít hoặc không ngon, nên đây là bản nhẹ hơn.';
+
+  @override
+  String get planShowFull => 'Xem bản đầy đủ';
+
+  @override
+  String get planShowLight => 'Xem bản nhẹ';
+
+  @override
+  String get planLightNote => 'Bản nhẹ: ít hiệp và ít phút hơn.';
+
+  @override
+  String get exNameIntervalRun => 'Chạy biến tốc';
+
+  @override
+  String get exHowIntervalRun =>
+      'Chạy nhanh 1 phút rồi chạy chậm 2 phút, lặp lại. Khởi động trước 5 phút.';
+
+  @override
+  String get exNameBike => 'Đạp xe tại chỗ';
+
+  @override
+  String get exHowBike =>
+      'Chỉnh yên ngang hông, đạp đều, tăng lực cản từ từ. Cần có xe đạp tập.';
+
+  @override
+  String get exNameWallPushUp => 'Hít đất dựa tường';
+
+  @override
+  String get exHowWallPushUp =>
+      'Đứng cách tường một sải tay, chống tay ngang vai, hạ ngực vào tường rồi đẩy ra. Dễ nhất trong các kiểu hít đất.';
+
+  @override
+  String get exNameDiamondPushUp => 'Hít đất kim cương';
+
+  @override
+  String get exHowDiamondPushUp =>
+      'Hai bàn tay chụm thành hình thoi dưới ngực, khuỷu sát thân, hạ xuống rồi đẩy lên.';
+
+  @override
+  String get exNameBurpee => 'Burpee';
+
+  @override
+  String get exHowBurpee =>
+      'Ngồi xổm chống tay, bật chân ra sau, hạ ngực, đẩy lên, thu chân về rồi bật nhảy.';
+
+  @override
+  String get exNameClimber => 'Leo núi tại chỗ';
+
+  @override
+  String get exHowClimber =>
+      'Ở tư thế chống đẩy, lần lượt kéo từng gối về phía ngực, giữ hông thấp.';
+
+  @override
+  String get exNameJumpingJack => 'Nhảy dang tay chân';
+
+  @override
+  String get exHowJumpingJack =>
+      'Nhảy dang chân đồng thời đưa tay lên đầu, rồi nhảy khép lại.';
+
+  @override
+  String get exNamePullUp => 'Hít xà đơn';
+
+  @override
+  String get exHowPullUp =>
+      'Treo người trên xà, siết lưng và kéo cằm qua xà, hạ xuống có kiểm soát.';
+
+  @override
+  String get exNameElliptical => 'Máy chạy elip';
+
+  @override
+  String get exHowElliptical =>
+      'Đứng thẳng, đạp đều theo vòng elip, phối hợp tay. Ít dằn gối.';
+
+  @override
+  String get exNameRower => 'Máy chèo thuyền';
+
+  @override
+  String get exHowRower =>
+      'Đạp chân trước, ngả lưng nhẹ rồi kéo tay về; trả về theo thứ tự ngược lại.';
+
+  @override
+  String get exNameRunWalk => 'Chạy xen kẽ đi bộ';
+
+  @override
+  String get exHowRunWalk =>
+      'Chạy chậm 1 phút rồi đi bộ 2 phút, lặp lại. Hợp với người mới tập chạy.';
 }

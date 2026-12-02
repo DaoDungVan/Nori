@@ -6,6 +6,7 @@ import 'package:nori/api/api_client.dart';
 import 'package:nori/features/home/home_page.dart';
 import 'package:nori/l10n/app_localizations.dart';
 import 'package:nori/theme/app_theme.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fake_server.dart';
 
@@ -73,6 +74,9 @@ Map<String, Object?> _lastBody(FakeServer server, String method) =>
         as Map<String, Object?>;
 
 void main() {
+  // The training tab reads what is stored on the device.
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
   testWidgets('shows an empty day with a way to start', (tester) async {
     final server = FakeServer();
     await _open(tester, server);

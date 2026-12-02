@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../api/api_client.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/display_text.dart';
 import '../../widgets/form_sheet.dart';
@@ -9,13 +10,27 @@ import '../../widgets/screen_header.dart';
 import '../home/day_controller.dart';
 import '../home/widgets/day_records.dart';
 import '../home/widgets/day_scroll.dart';
+import '../training/training_controller.dart';
+import '../training/widgets/plan_card.dart';
+import '../training/widgets/training_card.dart';
+import '../wellbeing/advice.dart';
+import '../wellbeing/wellbeing_controller.dart';
 import 'widgets/body_figure.dart';
 import 'widgets/exercise_form.dart';
 
 class WorkoutView extends StatelessWidget {
-  const WorkoutView({required this.day, super.key});
+  const WorkoutView({
+    required this.day,
+    required this.training,
+    required this.api,
+    required this.wellbeing,
+    super.key,
+  });
 
   final DayController day;
+  final TrainingController training;
+  final ApiClient api;
+  final WellbeingController wellbeing;
 
   @override
   Widget build(BuildContext context) {
@@ -29,6 +44,16 @@ class WorkoutView extends StatelessWidget {
         title: l10n.tabWorkout,
       ),
       children: [
+        ListenableBuilder(
+          listenable: wellbeing,
+          builder: (context, _) => TrainingCard(
+            training: training,
+            tired: day.isToday && isTired(wellbeing.sleep),
+          ),
+        ),
+        const SizedBox(height: 12),
+        PlanCard(training: training, day: day, api: api),
+        const SizedBox(height: 24),
         CountingNumber(
           value: day.activeMinutes,
           format: l10n.minutesValue,

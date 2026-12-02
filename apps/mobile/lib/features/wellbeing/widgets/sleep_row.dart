@@ -7,7 +7,7 @@ import '../wellbeing_controller.dart';
 import 'run_change.dart';
 import 'sleep_form.dart';
 
-String _length(AppLocalizations l10n, Duration length) {
+String sleepLength(AppLocalizations l10n, Duration length) {
   final hours = '${length.inHours}';
   final minutes = length.inMinutes % 60;
   return minutes == 0
@@ -52,7 +52,7 @@ class SleepRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          '${_length(l10n, sleep.length)} · '
+          '${sleepLength(l10n, sleep.length)} · '
           '${qualityLabel(l10n, sleep.quality)}',
           style: theme.textTheme.titleSmall,
         ),
