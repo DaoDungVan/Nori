@@ -100,6 +100,12 @@ abstract class AppLocalizations {
   /// **'Nori'**
   String get appTitle;
 
+  /// No description provided for @mascotLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Linh vật lá của Nori'**
+  String get mascotLabel;
+
   /// No description provided for @homeEmptyTitle.
   ///
   /// In vi, this message translates to:

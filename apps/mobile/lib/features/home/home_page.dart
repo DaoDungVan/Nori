@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../../widgets/mascot/nori_mascot.dart';
 
 /// Empty state of the dashboard. Entry points are added with their features,
 /// so that nothing on screen looks tappable without doing anything.
@@ -21,6 +22,8 @@ class HomePage extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
+                NoriMascot(label: l10n.mascotLabel),
+                const SizedBox(height: 16),
                 Text(
                   l10n.homeEmptyTitle,
                   style: textTheme.titleLarge,
