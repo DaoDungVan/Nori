@@ -1,0 +1,55 @@
+# Builds the iPhone app and uploads it to TestFlight for internal testers.
+# Started by hand in Codemagic. No secrets and no server address belong here.
+#
+# Set up in Codemagic:
+# - Developer Portal integration named "Nori" (App Store Connect API key).
+# - Environment variable group "nori_ios", both marked secret:
+#     CERTIFICATE_PRIVATE_KEY  RSA private key for the signing certificate
+#     API_URL                  address of the API, without a trailing slash
+workflows:
+  ios-testflight:
+    name: iOS TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    working_directory: apps/mobile
+    integrations:
+      app_store_connect: Nori
+    environment:
+      groups:
+        - nori_ios
+      vars:
+        BUNDLE_ID: com.daodungvan.nori
+      flutter: 3.47.9
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Check the API address
+        script: |
+          # Without it the app would call the Android emulator's address.
+          case "$API_URL" in
+            https://*) ;;
+            *) echo "API_URL must be set to an https address"; exit 1 ;;
+          esac
+      - name: Get packages
+        script: flutter pub get
+      - name: Fetch signing files
+        script: |
+          keychain initialize
+          app-store-connect fetch-signing-files "$BUNDLE_ID" \
+            --type IOS_APP_STORE \
+            --create
+          keychain add-certificates
+          xcode-project use-profiles \
+            --custom-export-options='{"testFlightInternalTestingOnly": true}'
+      - name: Build the app
+        script: |
+          flutter build ipa --release \
+            --build-number="$PROJECT_BUILD_NUMBER" \
+            --dart-define=API_URL="$API_URL" \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      # Relative to the repository, not to working_directory.
+      - apps/mobile/build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
