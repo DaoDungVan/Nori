@@ -50,7 +50,7 @@ abstract final class AppTheme {
     ColorScheme scheme, {
     required LeafColors leaf,
   }) => ThemeData(
-    fontFamily: 'BeVietnamPro',
+    fontFamily: appFont,
     colorScheme: scheme,
     extensions: [leaf],
     scaffoldBackgroundColor: scheme.surface,
@@ -85,6 +85,7 @@ abstract final class AppTheme {
             : scheme.surfaceContainerHigh,
       ),
       labelStyle: TextStyle(
+        fontFamily: appFont,
         color: WidgetStateColor.resolveWith(
           (states) => states.contains(WidgetState.selected)
               ? scheme.onPrimaryContainer
