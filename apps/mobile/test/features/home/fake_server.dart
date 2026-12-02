@@ -10,6 +10,27 @@ class FakeServer {
   final moods = <Map<String, Object?>>[];
   final sleeps = <Map<String, Object?>>[];
   Map<String, Object?>? goal;
+
+  /// Null stands for someone who has not entered measurements yet.
+  Map<String, Object?>? profile = {
+    'heightCm': 170,
+    'weightKg': 65,
+    'birthYear': 2004,
+    'sex': 'male',
+    'activityLevel': 'mostly_sitting',
+    'estimate': estimate,
+  };
+
+  static const estimate = <String, Object?>{
+    'restingKcal': 1608,
+    'dailyBurnKcal': 1929,
+    'loseTargetKcal': 1430,
+    'maintainTargetKcal': 1930,
+    'limit': null,
+  };
+
+  /// What a new profile is answered with.
+  Map<String, Object?> nextEstimate = estimate;
   final requests = <http.Request>[];
 
   /// When set, every request is answered with this status.
@@ -28,6 +49,7 @@ class FakeServer {
     final [_, resource, ...rest] = request.url.pathSegments;
     if (failing.contains(resource)) return _json({}, 500);
     if (resource == 'nutrition-goal') return _goal(request);
+    if (resource == 'body-profile') return _profile(request);
 
     final records = switch (resource) {
       'meals' => meals,
@@ -79,6 +101,18 @@ class FakeServer {
       };
     }
     final current = goal;
+    return current == null ? _json({}, 404) : _json(current);
+  }
+
+  http.Response _profile(http.Request request) {
+    if (request.method == 'DELETE') {
+      profile = null;
+      return http.Response('', 204);
+    }
+    if (request.method == 'PUT') {
+      profile = {..._body(request), 'estimate': nextEstimate};
+    }
+    final current = profile;
     return current == null ? _json({}, 404) : _json(current);
   }
 

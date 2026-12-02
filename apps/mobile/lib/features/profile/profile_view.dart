@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../api/api_client.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/confirm_dialog.dart';
 import '../../widgets/display_text.dart';
@@ -7,6 +8,7 @@ import '../../widgets/form_sheet.dart';
 import '../../widgets/mascot/nori_mascot.dart';
 import '../../widgets/screen_header.dart';
 import '../../widgets/soft_card.dart';
+import '../body/widgets/body_tile.dart';
 import '../home/day_controller.dart';
 import '../nutrition/widgets/goal_form.dart';
 import '../settings/theme_controller.dart';
@@ -16,12 +18,14 @@ import '../settings/theme_picker.dart';
 class ProfileView extends StatelessWidget {
   const ProfileView({
     required this.name,
+    required this.api,
     required this.day,
     required this.onSignOut,
     super.key,
   });
 
   final String name;
+  final ApiClient api;
   final DayController day;
   final VoidCallback onSignOut;
 
@@ -63,6 +67,8 @@ class ProfileView extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 20),
+            BodyTile(api: api, onChanged: day.load),
+            const SizedBox(height: 8),
             SoftCard(
               child: ListTile(
                 title: Text(l10n.goalTitle),

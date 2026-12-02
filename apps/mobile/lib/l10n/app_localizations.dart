@@ -1017,6 +1017,186 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Rất ngon'**
   String get quality5;
+
+  /// No description provided for @bodyTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cho Nori biết về bạn'**
+  String get bodyTitle;
+
+  /// No description provided for @bodyIntro.
+  ///
+  /// In vi, this message translates to:
+  /// **'Để ước tính mỗi ngày bạn đốt bao nhiêu calo. Bạn sửa hoặc xóa được ở tab Hồ sơ.'**
+  String get bodyIntro;
+
+  /// No description provided for @bodyHeight.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chiều cao (cm)'**
+  String get bodyHeight;
+
+  /// No description provided for @bodyWeight.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cân nặng (kg)'**
+  String get bodyWeight;
+
+  /// No description provided for @bodyBirthYear.
+  ///
+  /// In vi, this message translates to:
+  /// **'Năm sinh'**
+  String get bodyBirthYear;
+
+  /// No description provided for @bodySex.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giới tính (công thức tính cần)'**
+  String get bodySex;
+
+  /// No description provided for @bodyFemale.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nữ'**
+  String get bodyFemale;
+
+  /// No description provided for @bodyMale.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nam'**
+  String get bodyMale;
+
+  /// No description provided for @bodyActivity.
+  ///
+  /// In vi, this message translates to:
+  /// **'Một ngày bình thường, chưa tính buổi tập'**
+  String get bodyActivity;
+
+  /// No description provided for @activityMostlySitting.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngồi là chính'**
+  String get activityMostlySitting;
+
+  /// No description provided for @activityOnFeet.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đứng, đi lại nhiều'**
+  String get activityOnFeet;
+
+  /// No description provided for @activityPhysicalWork.
+  ///
+  /// In vi, this message translates to:
+  /// **'Làm việc tay chân'**
+  String get activityPhysicalWork;
+
+  /// No description provided for @bodyChooseOne.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn chọn một mục nhé.'**
+  String get bodyChooseOne;
+
+  /// No description provided for @bodyCalculate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tính cho tôi'**
+  String get bodyCalculate;
+
+  /// No description provided for @bodyTileTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chiều cao, cân nặng'**
+  String get bodyTileTitle;
+
+  /// No description provided for @bodyTileHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ước tính calo bạn đốt mỗi ngày'**
+  String get bodyTileHint;
+
+  /// No description provided for @bodyDelete.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa số đo'**
+  String get bodyDelete;
+
+  /// No description provided for @energyTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mỗi ngày bạn đốt khoảng'**
+  String get energyTitle;
+
+  /// No description provided for @energyResting.
+  ///
+  /// In vi, this message translates to:
+  /// **'Riêng lúc nghỉ khoảng {value} kcal. Buổi tập được cộng thêm khi bạn ghi.'**
+  String energyResting(String value);
+
+  /// No description provided for @energyChoose.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn muốn gì?'**
+  String get energyChoose;
+
+  /// No description provided for @energyLose.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giảm cân'**
+  String get energyLose;
+
+  /// No description provided for @energyMaintain.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ cân'**
+  String get energyMaintain;
+
+  /// No description provided for @energyUpTo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ăn tối đa {value} kcal mỗi ngày'**
+  String energyUpTo(String value);
+
+  /// No description provided for @energyUse.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dùng mốc này'**
+  String get energyUse;
+
+  /// No description provided for @energyLater.
+  ///
+  /// In vi, this message translates to:
+  /// **'Để sau'**
+  String get energyLater;
+
+  /// No description provided for @energyEnter.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vào app'**
+  String get energyEnter;
+
+  /// No description provided for @energyBack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sửa số đo'**
+  String get energyBack;
+
+  /// No description provided for @energyUnderAge.
+  ///
+  /// In vi, this message translates to:
+  /// **'Công thức này dành cho người từ 18 tuổi, nên Nori không đặt mức calo cho bạn. Bạn vẫn ghi ăn, tập và ngủ như bình thường.'**
+  String get energyUnderAge;
+
+  /// No description provided for @energyUnderweight.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cân nặng đang thấp so với chiều cao, nên Nori không đề xuất giảm cân. Bạn có thể trao đổi với người có chuyên môn.'**
+  String get energyUnderweight;
+
+  /// No description provided for @energyNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đây là ước tính, không phải tư vấn y khoa.'**
+  String get energyNote;
 }
 
 class _AppLocalizationsDelegate

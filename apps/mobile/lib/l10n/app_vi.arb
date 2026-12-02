@@ -275,5 +275,45 @@
   "quality2": "Kém",
   "quality3": "Tạm được",
   "quality4": "Ngon",
-  "quality5": "Rất ngon"
+  "quality5": "Rất ngon",
+  "bodyTitle": "Cho Nori biết về bạn",
+  "bodyIntro": "Để ước tính mỗi ngày bạn đốt bao nhiêu calo. Bạn sửa hoặc xóa được ở tab Hồ sơ.",
+  "bodyHeight": "Chiều cao (cm)",
+  "bodyWeight": "Cân nặng (kg)",
+  "bodyBirthYear": "Năm sinh",
+  "bodySex": "Giới tính (công thức tính cần)",
+  "bodyFemale": "Nữ",
+  "bodyMale": "Nam",
+  "bodyActivity": "Một ngày bình thường, chưa tính buổi tập",
+  "activityMostlySitting": "Ngồi là chính",
+  "activityOnFeet": "Đứng, đi lại nhiều",
+  "activityPhysicalWork": "Làm việc tay chân",
+  "bodyChooseOne": "Bạn chọn một mục nhé.",
+  "bodyCalculate": "Tính cho tôi",
+  "bodyTileTitle": "Chiều cao, cân nặng",
+  "bodyTileHint": "Ước tính calo bạn đốt mỗi ngày",
+  "bodyDelete": "Xóa số đo",
+  "energyTitle": "Mỗi ngày bạn đốt khoảng",
+  "energyResting": "Riêng lúc nghỉ khoảng {value} kcal. Buổi tập được cộng thêm khi bạn ghi.",
+  "@energyResting": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "energyChoose": "Bạn muốn gì?",
+  "energyLose": "Giảm cân",
+  "energyMaintain": "Giữ cân",
+  "energyUpTo": "Ăn tối đa {value} kcal mỗi ngày",
+  "@energyUpTo": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "energyUse": "Dùng mốc này",
+  "energyLater": "Để sau",
+  "energyEnter": "Vào app",
+  "energyBack": "Sửa số đo",
+  "energyUnderAge": "Công thức này dành cho người từ 18 tuổi, nên Nori không đặt mức calo cho bạn. Bạn vẫn ghi ăn, tập và ngủ như bình thường.",
+  "energyUnderweight": "Cân nặng đang thấp so với chiều cao, nên Nori không đề xuất giảm cân. Bạn có thể trao đổi với người có chuyên môn.",
+  "energyNote": "Đây là ước tính, không phải tư vấn y khoa."
 }

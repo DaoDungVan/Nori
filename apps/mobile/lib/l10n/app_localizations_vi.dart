@@ -522,4 +522,101 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get quality5 => 'Rất ngon';
+
+  @override
+  String get bodyTitle => 'Cho Nori biết về bạn';
+
+  @override
+  String get bodyIntro =>
+      'Để ước tính mỗi ngày bạn đốt bao nhiêu calo. Bạn sửa hoặc xóa được ở tab Hồ sơ.';
+
+  @override
+  String get bodyHeight => 'Chiều cao (cm)';
+
+  @override
+  String get bodyWeight => 'Cân nặng (kg)';
+
+  @override
+  String get bodyBirthYear => 'Năm sinh';
+
+  @override
+  String get bodySex => 'Giới tính (công thức tính cần)';
+
+  @override
+  String get bodyFemale => 'Nữ';
+
+  @override
+  String get bodyMale => 'Nam';
+
+  @override
+  String get bodyActivity => 'Một ngày bình thường, chưa tính buổi tập';
+
+  @override
+  String get activityMostlySitting => 'Ngồi là chính';
+
+  @override
+  String get activityOnFeet => 'Đứng, đi lại nhiều';
+
+  @override
+  String get activityPhysicalWork => 'Làm việc tay chân';
+
+  @override
+  String get bodyChooseOne => 'Bạn chọn một mục nhé.';
+
+  @override
+  String get bodyCalculate => 'Tính cho tôi';
+
+  @override
+  String get bodyTileTitle => 'Chiều cao, cân nặng';
+
+  @override
+  String get bodyTileHint => 'Ước tính calo bạn đốt mỗi ngày';
+
+  @override
+  String get bodyDelete => 'Xóa số đo';
+
+  @override
+  String get energyTitle => 'Mỗi ngày bạn đốt khoảng';
+
+  @override
+  String energyResting(String value) {
+    return 'Riêng lúc nghỉ khoảng $value kcal. Buổi tập được cộng thêm khi bạn ghi.';
+  }
+
+  @override
+  String get energyChoose => 'Bạn muốn gì?';
+
+  @override
+  String get energyLose => 'Giảm cân';
+
+  @override
+  String get energyMaintain => 'Giữ cân';
+
+  @override
+  String energyUpTo(String value) {
+    return 'Ăn tối đa $value kcal mỗi ngày';
+  }
+
+  @override
+  String get energyUse => 'Dùng mốc này';
+
+  @override
+  String get energyLater => 'Để sau';
+
+  @override
+  String get energyEnter => 'Vào app';
+
+  @override
+  String get energyBack => 'Sửa số đo';
+
+  @override
+  String get energyUnderAge =>
+      'Công thức này dành cho người từ 18 tuổi, nên Nori không đặt mức calo cho bạn. Bạn vẫn ghi ăn, tập và ngủ như bình thường.';
+
+  @override
+  String get energyUnderweight =>
+      'Cân nặng đang thấp so với chiều cao, nên Nori không đề xuất giảm cân. Bạn có thể trao đổi với người có chuyên môn.';
+
+  @override
+  String get energyNote => 'Đây là ước tính, không phải tư vấn y khoa.';
 }

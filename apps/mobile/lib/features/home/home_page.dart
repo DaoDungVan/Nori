@@ -163,6 +163,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                         ),
                         child: ProfileView(
                           name: widget.name,
+                          api: widget.api,
                           day: _day,
                           onSignOut: _signOut,
                         ),
