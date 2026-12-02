@@ -4,12 +4,12 @@ Khóa: `course.trongpham.vn` — "Lập Trình Flutter 2026 — Cross-Platform M
 
 ## Đã chọn: Lab 9 — Onboarding + Favourites + Cart
 
-| Trong lab                                                | Trong Nori      |
-| -------------------------------------------------------- | --------------- |
-| Onboarding 3 trang, chỉ hiện lần đầu (`onboarding_seen`) | giới thiệu Nori |
-| Yêu thích: `Set<int>` ID                                 | món ăn hay dùng |
-| Giỏ hàng: danh sách JSON, thêm trùng cộng dồn, xóa       | khay bữa ăn     |
-| Cài đặt: xóa giỏ, xem lại onboarding                     | tương tự        |
+| Trong lab                                                | Trong Nori                       |
+| -------------------------------------------------------- | -------------------------------- |
+| Onboarding 3 trang, chỉ hiện lần đầu (`onboarding_seen`) | giới thiệu Nori                  |
+| Yêu thích: `Set<int>` ID                                 | bài tập, thói quen yêu thích     |
+| Giỏ hàng: danh sách JSON, thêm trùng cộng dồn, xóa       | kế hoạch hôm nay (số lần)        |
+| Cài đặt: xóa giỏ, xem lại onboarding                     | xóa kế hoạch, xem lại giới thiệu |
 
 Trạng thái: **chưa triển khai**.
 
@@ -17,11 +17,11 @@ Trạng thái: **chưa triển khai**.
 
 - [ ] Onboarding 3 trang lần đầu; mở lại app vào thẳng trang chính
 - [ ] Thả tim giữ nguyên sau khi tắt app
-- [ ] Khay bữa ăn giữ sau khi tắt app; thêm trùng thì cộng số lượng
-- [ ] Xóa từng món và xóa cả khay
+- [ ] Kế hoạch hôm nay giữ sau khi tắt app; thêm trùng thì cộng số lần
+- [ ] Xóa từng mục và xóa cả kế hoạch
 - [ ] Mỗi tính năng một lớp Storage; UI không gọi `shared_preferences`
 
-Giai đoạn này dùng danh sách món mẫu trong app, đánh dấu rõ là dữ liệu mẫu.
+Giai đoạn này dùng danh sách bài tập và thói quen mẫu trong app, đánh dấu rõ là dữ liệu mẫu.
 
 ## Lab khác có thể dùng sau
 

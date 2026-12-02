@@ -13,6 +13,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get appTitle => 'Nori';
 
   @override
+  String get mascotLabel => 'Linh vật lá của Nori';
+
+  @override
   String get homeEmptyTitle => 'Chưa có ghi nhận nào';
 
   @override
