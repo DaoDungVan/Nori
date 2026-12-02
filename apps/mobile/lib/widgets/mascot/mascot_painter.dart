@@ -27,9 +27,11 @@ class MascotPainter extends CustomPainter {
     canvas.translate(-512, -810);
 
     _limb(canvas, const Offset(258, 640), 112, 88, -0.35);
-    _wavingArm(canvas);
+    if (!pose.raised) _wavingArm(canvas);
     _body(canvas);
     _face(canvas);
+    // Held up in front of the body, where it cannot be missed.
+    if (pose.raised) _raisedArm(canvas);
   }
 
   void _shadow(Canvas canvas) {
@@ -66,13 +68,30 @@ class MascotPainter extends CustomPainter {
 
   /// The right arm swings up around its shoulder.
   void _wavingArm(Canvas canvas) {
-    const shoulder = Offset(735, 640);
+    const shoulder = Offset(735, 600);
     canvas.save();
-    canvas.translate(shoulder.dx, shoulder.dy);
+    canvas.translate(shoulder.dx, shoulder.dy + 40);
     canvas.rotate(-pose.wave * math.pi / 3);
-    canvas.translate(-shoulder.dx, -shoulder.dy);
+    canvas.translate(-shoulder.dx, -shoulder.dy - 40);
     _limb(canvas, const Offset(766, 654), 112, 88, 0.35);
     canvas.restore();
+  }
+
+  /// An arm bent upwards with an open hand; the forearm swings at the elbow.
+  void _raisedArm(Canvas canvas) {
+    const shoulder = Offset(748, 640);
+    const elbow = Offset(850, 590);
+    final angle = -math.pi * 0.46 + pose.wave * math.pi / 8;
+    final hand = elbow + Offset.fromDirection(angle, 145);
+    final arm = Path()
+      ..moveTo(shoulder.dx, shoulder.dy)
+      ..quadraticBezierTo(822, 634, elbow.dx, elbow.dy)
+      ..lineTo(hand.dx, hand.dy);
+    canvas
+      ..drawPath(arm, _line(AppColors.ink, 78))
+      ..drawCircle(hand, 66, Paint()..color = AppColors.ink)
+      ..drawPath(arm, _line(AppColors.limb, 40))
+      ..drawCircle(hand, 47, Paint()..color = AppColors.limb);
   }
 
   void _body(Canvas canvas) {

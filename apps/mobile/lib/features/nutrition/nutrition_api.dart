@@ -1,0 +1,39 @@
+import '../../api/api_client.dart';
+import 'models/meal.dart';
+import 'models/nutrition_goal.dart';
+
+class NutritionApi {
+  const NutritionApi(this._client);
+
+  final ApiClient _client;
+
+  Future<List<Meal>> meals(DateTime from, DateTime to) async {
+    final body = await _client.get('meals', query: rangeQuery(from, to));
+    if (body case {'items': final List<Object?> items}) {
+      return [
+        for (final item in items) Meal.fromJson(item! as Map<String, Object?>),
+      ];
+    }
+    throw const ApiException(ApiError.server);
+  }
+
+  Future<void> addMeal(Meal meal) => _client.post('meals', meal.toInput());
+
+  Future<void> updateMeal(Meal meal) =>
+      _client.patch('meals/${meal.id}', meal.toInput());
+
+  Future<void> deleteMeal(String id) => _client.delete('meals/$id');
+
+  /// Null when the user has not set a target.
+  Future<NutritionGoal?> goal() async {
+    final body = await _client.get('nutrition-goal');
+    return body == null
+        ? null
+        : NutritionGoal.fromJson(body as Map<String, Object?>);
+  }
+
+  Future<void> setGoal(NutritionGoal goal) =>
+      _client.put('nutrition-goal', goal.toConfirmedInput());
+
+  Future<void> deleteGoal() => _client.delete('nutrition-goal');
+}

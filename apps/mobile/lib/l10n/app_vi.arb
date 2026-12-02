@@ -2,6 +2,189 @@
   "@@locale": "vi",
   "appTitle": "Nori",
   "mascotLabel": "Linh vật lá của Nori",
-  "homeEmptyTitle": "Chưa có ghi nhận nào",
-  "homeEmptyBody": "Các mục tâm trạng, ăn uống, giấc ngủ và vận động sẽ xuất hiện ở đây."
+  "hello": "Chào bạn!",
+  "tabToday": "Hôm nay",
+  "tabWorkout": "Tập",
+  "profileTitle": "Hồ sơ",
+  "yesterday": "Hôm qua",
+  "previousDay": "Ngày trước",
+  "nextDay": "Ngày sau",
+  "add": "Thêm",
+  "muscleStat": "nhóm cơ",
+  "noGoalCaption": "chưa đặt mục tiêu",
+  "insightToday": "Hôm nay bạn tập {groups}",
+  "@insightToday": {
+    "placeholders": {
+      "groups": { "type": "String" }
+    }
+  },
+  "insightPast": "Ngày này bạn tập {groups}",
+  "@insightPast": {
+    "placeholders": {
+      "groups": { "type": "String" }
+    }
+  },
+  "listAnd": "{first} và {last}",
+  "@listAnd": {
+    "placeholders": {
+      "first": { "type": "String" },
+      "last": { "type": "String" }
+    }
+  },
+  "seeBody": "Xem hình cơ",
+  "timelineTitle": "Trong ngày",
+  "edit": "Sửa",
+  "editMealTitle": "Sửa bữa ăn",
+  "editWorkoutTitle": "Sửa buổi tập",
+  "mealOfType": "Bữa {type}",
+  "@mealOfType": {
+    "placeholders": {
+      "type": { "type": "String" }
+    }
+  },
+  "detailCalories": "Calo (ước tính)",
+  "detailBurned": "Calo tiêu hao (ước tính)",
+  "detailDuration": "Thời lượng",
+  "detailMuscles": "Nhóm cơ",
+  "detailTime": "Giờ",
+  "themeTitle": "Giao diện",
+  "themeLight": "Sáng",
+  "themeDark": "Tối",
+  "themeSystem": "Theo hệ thống",
+  "todayEmptyTitle": "Chưa có ghi nhận nào",
+  "todayEmptyBody": "Bấm nút + để thêm bữa ăn hoặc buổi tập.",
+  "kcalLeft": "kcal còn lại",
+  "kcalOver": "kcal vượt mục tiêu",
+  "kcalEaten": "kcal đã nạp",
+  "estimateNote": "Số calo là ước tính.",
+  "kcalNotEntered": "Chưa nhập calo",
+  "budgetGoal": "Mục tiêu {target}",
+  "@budgetGoal": {
+    "placeholders": {
+      "target": { "type": "String" }
+    }
+  },
+  "budgetWithWorkout": "Mục tiêu {target} + tập {burned}",
+  "@budgetWithWorkout": {
+    "placeholders": {
+      "target": { "type": "String" },
+      "burned": { "type": "String" }
+    }
+  },
+  "sumLeft": "{budget} − đã ăn {eaten} = còn {left} kcal (ước tính)",
+  "@sumLeft": {
+    "placeholders": {
+      "budget": { "type": "String" },
+      "eaten": { "type": "String" },
+      "left": { "type": "String" }
+    }
+  },
+  "sumOver": "{budget} − đã ăn {eaten} = vượt {over} kcal (ước tính)",
+  "@sumOver": {
+    "placeholders": {
+      "budget": { "type": "String" },
+      "eaten": { "type": "String" },
+      "over": { "type": "String" }
+    }
+  },
+  "setGoal": "Đặt mục tiêu calo",
+  "addMeal": "Bữa ăn",
+  "addWorkout": "Buổi tập",
+  "workoutsTitle": "Buổi tập trong ngày",
+  "kcalValue": "{value} kcal",
+  "@kcalValue": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "minutesValue": "{value} phút",
+  "@minutesValue": {
+    "placeholders": {
+      "value": { "type": "int" }
+    }
+  },
+  "newMealTitle": "Thêm bữa ăn",
+  "mealNameLabel": "Món ăn",
+  "mealCaloriesLabel": "Calo (kcal, ước tính)",
+  "mealBreakfast": "Sáng",
+  "mealLunch": "Trưa",
+  "mealDinner": "Tối",
+  "mealSnack": "Phụ",
+  "newWorkoutTitle": "Thêm buổi tập",
+  "activityLabel": "Bài tập",
+  "durationLabel": "Thời lượng (phút)",
+  "burnedLabel": "Calo tiêu hao (ước tính, không bắt buộc)",
+  "muscleGroupsLabel": "Nhóm cơ đã tập",
+  "muscleChest": "Ngực",
+  "muscleBack": "Lưng",
+  "muscleShoulders": "Vai",
+  "muscleArms": "Tay",
+  "muscleCore": "Bụng",
+  "muscleGlutes": "Mông",
+  "muscleLegs": "Chân",
+  "goalTitle": "Mục tiêu calo mỗi ngày",
+  "goalFieldLabel": "Calo nạp (kcal)",
+  "goalConfirm": "Tôi đủ 18 tuổi, không mang thai và không có rối loạn ăn uống.",
+  "goalAdvice": "Nếu chưa chắc, hãy hỏi người có chuyên môn trước khi đặt mục tiêu.",
+  "goalConfirmRequired": "Cần xác nhận trước khi đặt mục tiêu.",
+  "goalRemove": "Bỏ mục tiêu",
+  "goalNone": "Chưa đặt",
+  "save": "Lưu",
+  "cancel": "Hủy",
+  "delete": "Xóa",
+  "deleteQuestion": "Xóa “{name}”?",
+  "@deleteQuestion": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "fieldRequired": "Không được để trống.",
+  "numberRange": "Nhập số từ {min} đến {max}.",
+  "@numberRange": {
+    "placeholders": {
+      "min": { "type": "int" },
+      "max": { "type": "int" }
+    }
+  },
+  "trainedToday": "Đã tập: {groups}",
+  "@trainedToday": {
+    "placeholders": {
+      "groups": { "type": "String" }
+    }
+  },
+  "trainedNone": "Chưa ghi nhóm cơ nào trong ngày này.",
+  "bodyFront": "Trước",
+  "bodyBack": "Sau",
+  "bodyNote": "Hình minh họa theo nhóm cơ bạn chọn.",
+  "workoutEmpty": "Chưa có buổi tập nào trong ngày này.",
+  "signInTitle": "Chào mừng bạn trở lại",
+  "signInSubtitle": "Đăng nhập để tiếp tục cùng Nori.",
+  "signUpTitle": "Mình là Nori",
+  "signUpSubtitle": "Tạo tài khoản để lưu nhật ký của riêng bạn.",
+  "nameLabel": "Tên gọi",
+  "emailLabel": "Email",
+  "passwordLabel": "Mật khẩu",
+  "showPassword": "Hiện mật khẩu",
+  "hidePassword": "Ẩn mật khẩu",
+  "signIn": "Đăng nhập",
+  "signUp": "Tạo tài khoản",
+  "signOut": "Đăng xuất",
+  "signOutQuestion": "Đăng xuất khỏi thiết bị này?",
+  "goToSignUp": "Chưa có tài khoản? Tạo mới",
+  "goToSignIn": "Đã có tài khoản? Đăng nhập",
+  "nameRequired": "Nhập tên gọi của bạn.",
+  "emailInvalid": "Email chưa đúng dạng.",
+  "passwordTooShort": "Mật khẩu cần ít nhất {length} ký tự.",
+  "@passwordTooShort": {
+    "placeholders": {
+      "length": { "type": "int" }
+    }
+  },
+  "errorWrongCredentials": "Email hoặc mật khẩu không đúng.",
+  "errorEmailTaken": "Email này đã có tài khoản. Hãy đăng nhập.",
+  "errorInvalidInput": "Thông tin chưa hợp lệ. Kiểm tra lại giúp Nori.",
+  "errorTooManyAttempts": "Bạn thử quá nhiều lần. Đợi một chút rồi thử lại.",
+  "errorNetwork": "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.",
+  "errorServer": "Máy chủ đang gặp lỗi. Thử lại sau.",
+  "retry": "Thử lại"
 }

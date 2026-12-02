@@ -38,6 +38,8 @@ dependencies:
     sdk: flutter
   intl: any
   shared_preferences: ^2.5.6
+  http: ^1.6.0
+  flutter_secure_storage: ^11.2.0
 
 dev_dependencies:
   flutter_test:
@@ -97,6 +99,11 @@ flutter:
   # see https://flutter.dev/to/font-from-package
 
 flutter_launcher_icons:
+  web:
+    generate: true
+    image_path: assets/images/nori-logo.png
+    background_color: "#F6F8F4"
+    theme_color: "#F6F8F4"
   android: true
   ios: true
   image_path: assets/images/nori-logo.png
