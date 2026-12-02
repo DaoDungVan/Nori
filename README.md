@@ -6,7 +6,7 @@
 
 > Nori là sản phẩm wellness. Nó **không** chẩn đoán bệnh, không đưa phác đồ điều trị và không thay thế bác sĩ.
 
-**Hiện trạng:** mới xong khung dự án. Chưa có tính năng nào cho người dùng cuối. Xem [Tiến độ](#tiến-độ).
+**Hiện trạng:** app đã đăng nhập, ghi bữa ăn, buổi tập, mục tiêu calo và lưu lên server. Chưa phát hành. Xem [Tiến độ](#tiến-độ).
 
 ## Mục lục
 
@@ -80,7 +80,7 @@ flowchart LR
   M --> L[("Lưu trên máy (sau)")]
 ```
 
-Đường nét đứt và mục ghi "sau" chưa được xây. Hiện app chưa gọi API.
+Đường nét đứt và mục ghi "sau" chưa được xây. App gọi API để đăng nhập, ghi và xóa bữa ăn, buổi tập, đặt mục tiêu calo.
 
 - App chỉ nói chuyện với server qua HTTP, không truy cập database.
 - Contract dữ liệu giữa client và server khai báo bằng zod ở `packages/shared`.
@@ -128,13 +128,14 @@ scripts/             verify, kiểm tra ranh giới, hook
 
 - [x] Monorepo, rule, hook, CI, bảo vệ nhánh `main`
 - [x] API kiểm tra tình trạng (`/api/health`, `/api/health/db`)
-- [x] App Flutter: trang chính ở trạng thái rỗng
+- [x] App Flutter: màn Hôm nay (ba lá, xem lại ngày cũ), màn Tập (hình cơ 2D), hồ sơ, giao diện sáng / tối / theo hệ thống
 - [ ] Giới thiệu lần đầu, bài tập và thói quen yêu thích, kế hoạch hôm nay (lưu trên máy)
 - [x] Linh vật chuyển động (chớp mắt, vẫy tay, nhảy khi chạm)
-- [ ] Mô hình nhóm cơ 3D
+- [x] Hình cơ 2D vẽ bằng code, nhóm cơ đã tập phát sáng
 - [ ] Bốn nhật ký và trang chính
-- [ ] Tài khoản, database, API có kiểm tra quyền sở hữu (server xong, đã chạy trên Neon; app chưa có màn đăng nhập)
-- [ ] Đồng bộ app với server, lịch sử và xu hướng
+- [x] Tài khoản, database trên Neon, API có kiểm tra quyền sở hữu
+- [ ] Sửa bản ghi trên app, đăng nhập Google, quên mật khẩu, xóa tài khoản
+- [ ] Lịch sử và xu hướng
 - [ ] Gợi ý AI
 - [ ] Web và deploy
 
@@ -209,7 +210,15 @@ flutter pub get
 flutter run
 ```
 
-Mở máy ảo hoặc cắm điện thoại trước khi `flutter run`. Khi app bắt đầu gọi API, máy ảo Android truy cập máy tính qua `10.0.2.2` thay cho `localhost`.
+Mở máy ảo hoặc cắm điện thoại trước khi `flutter run`, và chạy `bun run dev:api` để đăng nhập được. Máy ảo Android mặc định gọi `http://10.0.2.2:4000`; điện thoại thật cần `flutter run --dart-define=API_URL=http://<IP máy tính>:4000`.
+
+Chạy trên Chrome: đặt `WEB_ORIGINS=http://localhost:5000` trong `.env`, khởi động lại API, rồi:
+
+```bash
+flutter run -d chrome --web-port 5000 --dart-define=API_URL=http://localhost:4000
+```
+
+Thêm `--release` khi muốn xem độ mượt thật (không có hot reload).
 
 ## Kiểm tra chất lượng
 

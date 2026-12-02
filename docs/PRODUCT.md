@@ -8,12 +8,12 @@ App mobile là sản phẩm chính, đề tài là sức khỏe. Trọng tâm: *
 
 ## Bốn mảng
 
-| Mảng             | Người dùng ghi                                     |
-| ---------------- | -------------------------------------------------- |
-| Vận động (chính) | loại, thời lượng, ghi chú; xem động tác và nhóm cơ |
-| Ăn uống (chính)  | bữa ăn, calo nạp so với mục tiêu thâm hụt          |
-| Giấc ngủ (phụ)   | giờ ngủ, giờ dậy, chất lượng                       |
-| Tâm trạng (phụ)  | cảm xúc, thời điểm, ghi chú, thẻ tùy chọn          |
+| Mảng             | Người dùng ghi                                   |
+| ---------------- | ------------------------------------------------ |
+| Vận động (chính) | loại, thời lượng, nhóm cơ, ghi chú; xem động tác |
+| Ăn uống (chính)  | bữa ăn, calo nạp so với mục tiêu thâm hụt        |
+| Giấc ngủ (phụ)   | giờ ngủ, giờ dậy, chất lượng                     |
+| Tâm trạng (phụ)  | cảm xúc, thời điểm, ghi chú, thẻ tùy chọn        |
 
 ## Nền tảng và vai trò
 
@@ -25,13 +25,13 @@ App mobile là sản phẩm chính, đề tài là sức khỏe. Trọng tâm: *
 
 Đề xuất, chờ chủ repo duyệt: quản trị không đọc dữ liệu sức khỏe cá nhân của người dùng.
 
-## Chuyển động và 3D
+## Chuyển động và hình cơ
 
 - Linh vật lá chuyển động, tạo cảm giác thân thiện.
-- Mô hình cơ thể người chuyển động, làm nổi nhóm cơ theo bài tập. Mục đích minh họa, không phải tư vấn y khoa.
-- App: animation sẵn có của Flutter và `flutter_animate`; linh vật vẽ bằng code (`lib/widgets/mascot/`); mô hình 3D chọn giữa `flutter_scene` và `model_viewer_plus` sau khi thử trên máy thật. Web dùng GSAP và Three.js.
+- Hình cơ thể người 2D (mặt trước, mặt sau), làm nổi nhóm cơ theo bài tập. Mục đích minh họa, không phải tư vấn y khoa.
+- App: animation sẵn có của Flutter, `CustomPainter` và `Ticker`; linh vật vẽ bằng code (`lib/widgets/mascot/`); hình cơ 2D vẽ bằng code (`features/exercise/widgets/`); hướng thiết kế ở [`DESIGN.md`](DESIGN.md). Web dùng GSAP và Three.js.
 - Tôn trọng cài đặt giảm chuyển động; hiệu ứng không được chặn thao tác.
-- Mô hình 3D và animation phải có giấy phép cho phép dùng, ghi nguồn trong repo.
+- Hình, mô hình và animation lấy từ ngoài phải có giấy phép cho phép dùng, ghi nguồn trong repo.
 
 ## MVP đề xuất
 
