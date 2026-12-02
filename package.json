@@ -10,7 +10,8 @@
   "scripts": {
     "prepare": "if [ -d .git ]; then lefthook install; fi",
     "dev:api": "bun run --cwd apps/api dev",
-    "dev:mobile": "cd apps/mobile && flutter run",
+    "dev:app": "cd apps/mobile && flutter run",
+    "dev:app:chrome": "cd apps/mobile && flutter run -d chrome --web-port 5000 --dart-define=API_URL=http://localhost:4000",
     "build": "bun run --cwd apps/api build",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
