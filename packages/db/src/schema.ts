@@ -7,6 +7,7 @@ import {
   integer,
   pgEnum,
   pgTable,
+  real,
   text,
   timestamp,
   uuid,
@@ -160,6 +161,32 @@ export const nutritionGoal = pgTable(
       'nutrition_goal_target_check',
       sql`${table.dailyCalorieTargetKcal} between 1200 and 6000`,
     ),
+  ],
+)
+
+export const sex = pgEnum('sex', ['female', 'male'])
+export const activityLevel = pgEnum('activity_level', [
+  'mostly_sitting',
+  'on_feet',
+  'physical_work',
+])
+
+/** Body measurements of a user, for energy estimates. */
+export const bodyProfile = pgTable(
+  'body_profile',
+  {
+    userId: ownerId().primaryKey(),
+    heightCm: integer('height_cm').notNull(),
+    weightKg: real('weight_kg').notNull(),
+    birthYear: integer('birth_year').notNull(),
+    sex: sex('sex').notNull(),
+    activityLevel: activityLevel('activity_level').notNull(),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (table) => [
+    check('body_profile_height_check', sql`${table.heightCm} between 100 and 250`),
+    check('body_profile_weight_check', sql`${table.weightKg} between 25 and 300`),
   ],
 )
 
