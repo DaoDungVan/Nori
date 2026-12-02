@@ -2,6 +2,7 @@ import { drizzleAdapter } from '@better-auth/drizzle-adapter'
 import { account, getDb, session, user, verification } from '@nori/db'
 import { betterAuth } from 'better-auth'
 import { bearer } from 'better-auth/plugins'
+import { webOrigins } from './web-origins'
 
 function createAuth() {
   const secret = process.env.BETTER_AUTH_SECRET
@@ -15,6 +16,7 @@ function createAuth() {
     appName: 'Nori',
     secret,
     baseURL: process.env.BETTER_AUTH_URL ?? 'http://localhost:4000',
+    trustedOrigins: webOrigins(),
     database: drizzleAdapter(getDb(), {
       provider: 'pg',
       schema: { user, session, account, verification },

@@ -1,3 +1,6 @@
+/// Mirrors `muscleGroupSchema` in packages/shared.
+enum MuscleGroup { chest, back, shoulders, arms, core, glutes, legs }
+
 /// Mirrors `exerciseSchema` in packages/shared.
 class Exercise {
   const Exercise({
@@ -6,6 +9,7 @@ class Exercise {
     required this.durationMinutes,
     required this.performedAt,
     this.caloriesBurnedKcal,
+    this.muscleGroups = const [],
     this.note,
   });
 
@@ -15,6 +19,10 @@ class Exercise {
     durationMinutes: json['durationMinutes']! as int,
     caloriesBurnedKcal: json['caloriesBurnedKcal'] as int?,
     performedAt: DateTime.parse(json['performedAt']! as String),
+    muscleGroups: [
+      for (final name in json['muscleGroups']! as List<Object?>)
+        MuscleGroup.values.byName(name! as String),
+    ],
     note: json['note'] as String?,
   );
 
@@ -25,6 +33,9 @@ class Exercise {
   /// An optional estimate.
   final int? caloriesBurnedKcal;
   final DateTime performedAt;
+
+  /// Picked by the user; empty when none was picked.
+  final List<MuscleGroup> muscleGroups;
   final String? note;
 
   /// Body of a create or update request; the server assigns the id.
@@ -33,6 +44,7 @@ class Exercise {
     'durationMinutes': durationMinutes,
     'caloriesBurnedKcal': caloriesBurnedKcal,
     'performedAt': performedAt.toUtc().toIso8601String(),
+    'muscleGroups': [for (final group in muscleGroups) group.name],
     'note': note,
   };
 }

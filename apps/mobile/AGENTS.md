@@ -7,11 +7,14 @@ Rule chung ở `AGENTS.md` gốc. Ứng dụng này bắt buộc dùng Flutter; 
 | Đường dẫn | Nội dung |
 |---|---|
 | `lib/main.dart`, `lib/app.dart` | khởi động, `MaterialApp` |
-| `lib/theme/` | màu và theme — nơi duy nhất được viết `Color(0x…)` |
+| `lib/theme/` | màu và theme (sáng và tối; mọi tab dùng chung) — nơi duy nhất được viết `Color(0x…)` |
 | `assets/images/` | logo; đổi logo thì chạy lại `dart run flutter_launcher_icons` |
-| `lib/widgets/` | widget dùng chung (linh vật) |
+| `lib/widgets/` | widget dùng chung (linh vật, form, dòng bản ghi); hiệu ứng dùng lại ở `widgets/motion/` |
 | `lib/l10n/app_vi.arb` | mọi chuỗi giao diện |
 | `lib/features/<tính năng>/` | `models/`, `storage/`, `widgets/`, trang (tạo khi cần) |
+| `lib/api/` | địa chỉ API (`--dart-define=API_URL=…`) và client gọi dữ liệu |
+
+Token đăng nhập chỉ lưu bằng `flutter_secure_storage` (`features/auth/storage/`), không dùng `shared_preferences`. Lựa chọn giao diện (không bí mật) lưu bằng `shared_preferences` ở `features/settings/storage/`.
 
 ## Bắt buộc
 

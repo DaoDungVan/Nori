@@ -9,6 +9,7 @@ const toExercise = (row: Row): Exercise => ({
   durationMinutes: row.durationMinutes,
   caloriesBurnedKcal: row.caloriesBurnedKcal,
   performedAt: row.performedAt.toISOString(),
+  muscleGroups: row.muscleGroups,
   note: row.note,
 })
 

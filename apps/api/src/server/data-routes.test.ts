@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { useTestDb } from '@nori/db/testing'
 import { POST as authPost } from '../app/api/auth/[...all]/route'
-import { DELETE as removeExercise } from '../app/api/exercises/[id]/route'
+import { PATCH as editExercise, DELETE as removeExercise } from '../app/api/exercises/[id]/route'
 import { POST as addExercise, GET as exercises } from '../app/api/exercises/route'
 import { PATCH as editMeal, DELETE as removeMeal } from '../app/api/meals/[id]/route'
 import { POST as addMeal, GET as meals } from '../app/api/meals/route'
@@ -120,16 +120,43 @@ test('exercises are private to their owner', async () => {
       activity: 'Đi bộ',
       durationMinutes: 30,
       performedAt: '2026-12-01T06:00:00+07:00',
+      muscleGroups: ['legs', 'glutes'],
     }),
     undefined,
   )
   expect(created.status).toBe(201)
-  const { id } = (await created.json()) as { id: string }
+  const { id, muscleGroups } = (await created.json()) as { id: string; muscleGroups: string[] }
+  expect(muscleGroups).toEqual(['legs', 'glutes'])
 
   const other = await exercises(request(`/exercises?${RANGE}`, bob), undefined)
   expect(await other.json()).toEqual({ items: [] })
   const removed = await removeExercise(request(`/exercises/${id}`, bob, 'DELETE'), params(id))
   expect(removed.status).toBe(404)
+
+  const edit = (token: string) =>
+    editExercise(request(`/exercises/${id}`, token, 'PATCH', { durationMinutes: 45 }), params(id))
+  expect((await edit(bob)).status).toBe(404)
+  expect(await (await edit(alice)).json()).toMatchObject({
+    durationMinutes: 45,
+    muscleGroups: ['legs', 'glutes'],
+  })
+})
+
+test('muscle groups are optional and must be known and unique', async () => {
+  const add = (muscleGroups?: string[]) =>
+    addExercise(
+      request('/exercises', bob, 'POST', {
+        activity: 'Yoga',
+        durationMinutes: 20,
+        performedAt: '2026-12-01T07:00:00+07:00',
+        ...(muscleGroups && { muscleGroups }),
+      }),
+      undefined,
+    )
+
+  expect(await (await add()).json()).toMatchObject({ muscleGroups: [] })
+  expect((await add(['wings'])).status).toBe(400)
+  expect((await add(['legs', 'legs'])).status).toBe(400)
 })
 
 test('a calorie target has a safe lower bound and belongs to one user', async () => {

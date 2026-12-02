@@ -9,10 +9,13 @@ void main() {
       'durationMinutes': 30,
       'caloriesBurnedKcal': null,
       'performedAt': '2026-11-30T23:00:00.000Z',
+      'muscleGroups': ['legs', 'glutes'],
       'note': null,
     });
 
     expect(exercise.caloriesBurnedKcal, isNull);
+    expect(exercise.muscleGroups, [MuscleGroup.legs, MuscleGroup.glutes]);
+    expect(exercise.toInput()['muscleGroups'], ['legs', 'glutes']);
     expect(exercise.toInput()['performedAt'], '2026-11-30T23:00:00.000Z');
     expect(exercise.toInput().containsKey('id'), isFalse);
   });
