@@ -33,7 +33,7 @@ class MoodRow extends StatelessWidget {
           wellbeing.day.isToday
               ? l10n.moodQuestionToday
               : l10n.moodQuestionPast,
-          style: theme.textTheme.bodyMedium,
+          style: theme.textTheme.bodyLarge,
         ),
         // Kept close together on a wide screen.
         ConstrainedBox(
