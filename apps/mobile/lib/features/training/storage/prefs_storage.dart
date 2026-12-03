@@ -2,9 +2,10 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../sync/changes.dart';
 import '../models/training_prefs.dart';
 
-/// The training answers of one account. They never leave the device.
+/// The training answers of one account.
 class PrefsStorage {
   const PrefsStorage(this.userId);
 
@@ -22,5 +23,6 @@ class PrefsStorage {
   Future<void> write(TrainingPrefs prefs) async {
     final preferences = await SharedPreferences.getInstance();
     await preferences.setString(_key, jsonEncode(prefs.toJson()));
+    Changes.tell(Setting.trainingPrefs);
   }
 }

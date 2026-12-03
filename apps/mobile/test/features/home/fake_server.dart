@@ -9,6 +9,12 @@ class FakeServer {
   final exercises = <Map<String, Object?>>[];
   final moods = <Map<String, Object?>>[];
   final sleeps = <Map<String, Object?>>[];
+
+  /// Meal id to the picture sent for it.
+  final photos = <String, String>{};
+
+  /// What is kept for the account besides its records.
+  final settings = <String, Object?>{};
   Map<String, Object?>? goal;
 
   /// Null stands for someone who has not entered measurements yet.
@@ -56,6 +62,16 @@ class FakeServer {
     if (resource == 'nutrition-goal') return _goal(request);
     if (resource == 'body-profile') return _profile(request);
     if (resource == 'activity-level') return _json({'level': guessedLevel});
+    if (resource == 'settings') {
+      if (rest.isEmpty) return _json({'items': settings});
+      request.method == 'PUT'
+          ? settings[rest.single] = _body(request)
+          : settings.remove(rest.single);
+      return http.Response('', 204);
+    }
+    if (resource == 'meals' && rest.length == 2) {
+      return _photo(request, rest.first);
+    }
     if (resource == 'meal-estimate') {
       return _json(
         request.method == 'GET'
@@ -105,6 +121,23 @@ class FakeServer {
     }
 
     return records.where(inside).toList();
+  }
+
+  http.Response _photo(http.Request request, String mealId) {
+    final meal = meals.firstWhere((meal) => meal['id'] == mealId);
+    switch (request.method) {
+      case 'PUT':
+        photos[mealId] = _body(request)['image']! as String;
+        meal['hasPhoto'] = true;
+        return http.Response('', 204);
+      case 'DELETE':
+        photos.remove(mealId);
+        meal['hasPhoto'] = false;
+        return http.Response('', 204);
+      default:
+        final image = photos[mealId];
+        return image == null ? _json({}, 404) : _json({'image': image});
+    }
   }
 
   http.Response _goal(http.Request request) {

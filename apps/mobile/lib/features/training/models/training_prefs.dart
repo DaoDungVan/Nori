@@ -2,7 +2,7 @@ import 'catalog_exercise.dart';
 
 enum Experience { starting, sometimes, regular }
 
-/// What the schedule is built from. Kept on the device only.
+/// What the schedule is built from.
 class TrainingPrefs {
   const TrainingPrefs({
     required this.experience,

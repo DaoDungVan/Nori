@@ -67,7 +67,7 @@ class RecordRow extends StatelessWidget {
               builder: (context, row) => Row(
                 spacing: 12,
                 children: [
-                  RecordIcon(record: record),
+                  record.picture ?? RecordIcon(record: record),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

@@ -19,6 +19,9 @@ typedef DayRecord = ({
   List<(String, String)> details,
   Widget form,
   Future<void> Function() delete,
+
+  /// Stands in place of the icon, such as the photo of a meal.
+  Widget? picture,
 });
 
 enum _Choice { edit, delete }
@@ -108,7 +111,7 @@ class _Details extends StatelessWidget {
           Row(
             spacing: 12,
             children: [
-              RecordIcon(record: record),
+              record.picture ?? RecordIcon(record: record),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

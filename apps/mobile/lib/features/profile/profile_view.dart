@@ -11,8 +11,10 @@ import '../../widgets/soft_card.dart';
 import '../body/widgets/body_tile.dart';
 import '../home/day_controller.dart';
 import '../nutrition/widgets/goal_form.dart';
+import '../reminders/reminders_page.dart';
 import '../settings/theme_controller.dart';
 import '../settings/theme_picker.dart';
+import 'widgets/avatar_button.dart';
 
 /// The third tab: who is signed in, the calorie goal and signing out.
 class ProfileView extends StatelessWidget {
@@ -61,6 +63,11 @@ class ProfileView extends StatelessWidget {
             ScreenHeader(eyebrow: l10n.appTitle, title: l10n.profileTitle),
             const SizedBox(height: 16),
             Center(child: NoriMascot(label: l10n.mascotLabel, size: 140)),
+            const SizedBox(height: 8),
+            Center(
+              child: AvatarButton(userId: userId, name: name),
+            ),
+            const SizedBox(height: 8),
             Text(
               name,
               textAlign: TextAlign.center,
@@ -84,6 +91,19 @@ class ProfileView extends StatelessWidget {
                 trailing: const Icon(Icons.chevron_right),
                 enabled: day.loaded,
                 onTap: () => showFormSheet(context, GoalForm(day: day)),
+              ),
+            ),
+            const SizedBox(height: 8),
+            SoftCard(
+              child: ListTile(
+                title: Text(l10n.remindersTitle),
+                subtitle: Text(l10n.remindersEntry),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => RemindersPage(userId: userId),
+                  ),
+                ),
               ),
             ),
             if (error != null) ...[

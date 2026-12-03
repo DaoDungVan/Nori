@@ -28,12 +28,16 @@ class WellbeingController extends ChangeNotifier {
   Mood? mood;
   Sleep? sleep;
 
+  /// The latest night before the shown day, within its week.
+  Sleep? lastSleep;
+
   /// The seven days that end with the shown one.
   List<DayCheck> week = const [];
   bool loaded = false;
   ApiError? error;
 
   bool _recordingMood = false;
+  bool _repeatingNight = false;
   int _seenLoad = 0;
   int _latestLoad = 0;
   DateTime? _shown;
@@ -55,6 +59,7 @@ class WellbeingController extends ChangeNotifier {
       _shown = from;
       mood = null;
       sleep = null;
+      lastSleep = null;
       week = const [];
       loaded = false;
     }
@@ -69,6 +74,9 @@ class WellbeingController extends ChangeNotifier {
       if (load != _latestLoad) return;
       mood = moodOn(from, moods);
       sleep = sleepOn(from, sleeps);
+      lastSleep = sleeps
+          .where((one) => one.wokeAt.toLocal().isBefore(from))
+          .lastOrNull;
       week = weekChecks(from, moods, sleeps);
       loaded = true;
     } on ParallelWaitError<Object?, (AsyncError?, AsyncError?)> catch (failed) {
@@ -102,6 +110,28 @@ class WellbeingController extends ChangeNotifier {
   }
 
   Future<void> saveSleep(Sleep sleep) => _change(() => _api.saveSleep(sleep));
+
+  /// Records the shown day with the times of [lastSleep]; only how it was is
+  /// asked.
+  Future<void> repeatLastNight(int quality) async {
+    final last = lastSleep;
+    if (last == null || _repeatingNight) return;
+    _repeatingNight = true;
+    final bed = last.bedAt.toLocal();
+    final wake = last.wokeAt.toLocal();
+    try {
+      await saveSleep(
+        Sleep.onNight(
+          day.date,
+          bed: (bed.hour, bed.minute),
+          wake: (wake.hour, wake.minute),
+          quality: quality,
+        ),
+      );
+    } finally {
+      _repeatingNight = false;
+    }
+  }
 
   Future<void> deleteMood(String id) => _change(() => _api.deleteMood(id));
 

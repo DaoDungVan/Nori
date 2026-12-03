@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../widgets/motion/switching.dart';
 import '../auth_api.dart';
+import '../auth_messages.dart';
 
 class AuthForm extends StatefulWidget {
   const AuthForm({
@@ -84,15 +85,6 @@ class _AuthFormState extends State<AuthForm> {
     }
   }
 
-  String _message(AppLocalizations l10n, AuthError error) => switch (error) {
-    AuthError.wrongCredentials => l10n.errorWrongCredentials,
-    AuthError.emailTaken => l10n.errorEmailTaken,
-    AuthError.invalidInput => l10n.errorInvalidInput,
-    AuthError.tooManyAttempts => l10n.errorTooManyAttempts,
-    AuthError.network => l10n.errorNetwork,
-    AuthError.server => l10n.errorServer,
-  };
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -170,7 +162,7 @@ class _AuthFormState extends State<AuthForm> {
               Semantics(
                 liveRegion: true,
                 child: Text(
-                  _message(l10n, error),
+                  authErrorText(l10n, error),
                   style: TextStyle(color: colors.error),
                 ),
               ),

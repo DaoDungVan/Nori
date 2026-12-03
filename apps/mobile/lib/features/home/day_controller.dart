@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../../api/api_client.dart';
 import '../exercise/exercise_api.dart';
 import '../exercise/models/exercise.dart';
+import '../nutrition/meal_photos.dart';
 import '../nutrition/models/meal.dart';
 import '../nutrition/models/nutrition_goal.dart';
 import '../nutrition/nutrition_api.dart';
@@ -18,6 +19,7 @@ class DayController extends ChangeNotifier {
   final NutritionApi _nutrition;
   final ExerciseApi _exercises;
   final VoidCallback onUnauthorized;
+  late final photos = MealPhotos(client);
 
   List<Meal> meals = const [];
 
@@ -129,7 +131,12 @@ class DayController extends ChangeNotifier {
     if (error == ApiError.unauthorized) onUnauthorized();
   }
 
-  Future<void> addMeal(Meal meal) => _change(() => _nutrition.addMeal(meal));
+  /// The id of the new meal.
+  Future<String?> addMeal(Meal meal) async {
+    String? id;
+    await _change(() async => id = await _nutrition.addMeal(meal));
+    return id;
+  }
 
   Future<void> updateMeal(Meal meal) =>
       _change(() => _nutrition.updateMeal(meal));

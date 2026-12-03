@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../sync/changes.dart';
+
 /// The plan of one day: exercise id and how many times it was added.
 class DayPlan {
   const DayPlan({this.day = '', this.items = const {}, this.light = false});
@@ -53,5 +55,6 @@ class PlanStorage {
         ],
       }),
     );
+    Changes.tell(Setting.plan);
   }
 }

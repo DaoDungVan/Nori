@@ -1,6 +1,8 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Favourite exercises of one account on this device.
+import '../../sync/changes.dart';
+
+/// Favourite exercises of one account.
 class FavouritesStorage {
   const FavouritesStorage(this.userId);
 
@@ -17,5 +19,6 @@ class FavouritesStorage {
   Future<void> write(Set<int> ids) async {
     final preferences = await SharedPreferences.getInstance();
     await preferences.setStringList(_key, [for (final id in ids) '$id']);
+    Changes.tell(Setting.favourites);
   }
 }

@@ -6,18 +6,16 @@ import '../../../../api/api_client.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../widgets/breakpoints.dart';
 import '../../../../widgets/confirm_dialog.dart';
-import '../../../../widgets/form_sheet.dart';
+import '../../../../widgets/display_text.dart';
 import '../../../body/body_api.dart';
 import '../../../home/day_controller.dart';
-import '../../catalog/exercise_catalog.dart';
 import '../../models/catalog_exercise.dart';
-import '../../session_math.dart';
 import '../../session_record.dart';
 import '../../training_controller.dart';
 import '../training_labels.dart';
 import '../warning_text.dart';
-import 'finish_form.dart';
 import 'session_bar.dart';
+import 'session_plan.dart';
 import 'session_tile.dart';
 
 /// Doing today's plan: a timer, a rest countdown and a tick for every set.
@@ -40,15 +38,17 @@ class SessionPage extends StatefulWidget {
 class _SessionPageState extends State<SessionPage> {
   static const _restSeconds = 60;
 
-  late final List<(CatalogExercise, int)> _plan = [
-    for (final MapEntry(:key, :value) in widget.training.plan.entries)
-      if (exerciseById(key) case final exercise?) (exercise, value),
-  ];
-
-  /// As they were when the session began.
-  late final _prefs = widget.training.planPrefs;
+  late final _plan = SessionPlan(
+    widget.training.plan,
+    widget.training.planPrefs,
+  );
   final _done = <int, Set<int>>{};
   final _started = DateTime.now();
+
+  /// When the last part was ticked or the session was ended; the clock stands
+  /// still from then.
+  DateTime? _ended;
+  bool _saving = false;
   late final Timer _clock;
   int _rest = 0;
   double? _weightKg;
@@ -79,57 +79,61 @@ class _SessionPageState extends State<SessionPage> {
     super.dispose();
   }
 
-  /// The planned minutes of a timed exercise, or its sets with their rest.
-  int? _kcal(CatalogExercise exercise, int times) {
-    final weight = _weightKg;
-    if (weight == null) return null;
-    final minutes = exercise.inSets
-        ? plannedSets(_prefs, times) * minutesPerSet
-        : plannedMinutes(exercise, _prefs, times);
-    return estimateKcal([(exercise, 1)], weightKg: weight, minutes: minutes);
-  }
+  Duration get _elapsed => (_ended ?? DateTime.now()).difference(_started);
 
   bool get _anyDone => _done.values.any((parts) => parts.isNotEmpty);
 
   void _tick(CatalogExercise exercise, int part, bool ticked) => setState(() {
     final parts = _done.putIfAbsent(exercise.id, () => {});
     ticked ? parts.add(part) : parts.remove(part);
-    // A rest follows a set, not a timed exercise.
-    _rest = ticked && exercise.inSets ? _restSeconds : 0;
+    _ended = _plan.allDone(_done) ? DateTime.now() : null;
+    // A rest follows a set, not a timed exercise or the last one.
+    _rest = ticked && exercise.inSets && _ended == null ? _restSeconds : 0;
   });
 
+  /// Saves at once with the time on the clock; the record can be changed later.
   Future<void> _finish() async {
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
-    if (!_anyDone) {
-      messenger.showSnackBar(SnackBar(content: Text(l10n.sessionNothing)));
+    // The newest message replaces one still showing.
+    void say(String text) => messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(text)));
+    if (_saving || !_anyDone) {
+      if (!_saving) say(l10n.sessionNothing);
       return;
     }
-    var saved = false;
-    final elapsed = DateTime.now().difference(_started).inSeconds;
-    await showFormSheet(
-      context,
-      FinishForm(
-        minutes: (elapsed / 60).ceil().clamp(1, 1440),
-        hasWeight: _weightKg != null,
-        onSave: (minutes) async {
-          await widget.day.addWorkout(
-            sessionRecord(
-              l10n,
-              plan: _plan,
-              done: _done,
-              prefs: _prefs,
-              minutes: minutes,
-              weightKg: _weightKg,
-            ),
-          );
-          saved = true;
-        },
-      ),
-    );
-    if (!saved || !mounted) return;
+
+    setState(() {
+      _saving = true;
+      _ended ??= DateTime.now();
+      _rest = 0;
+    });
+    final minutes = (_elapsed.inSeconds / 60).ceil().clamp(1, 1440);
+    try {
+      await widget.day.addWorkout(
+        sessionRecord(
+          l10n,
+          plan: _plan.items,
+          done: _done,
+          prefs: _plan.prefs,
+          minutes: minutes,
+          weightKg: _weightKg,
+        ),
+      );
+    } on ApiException catch (exception) {
+      if (!mounted) return;
+      setState(() {
+        _saving = false;
+        if (!_plan.allDone(_done)) _ended = null;
+      });
+      say(apiErrorText(l10n, exception.error));
+      return;
+    }
     await widget.training.clearPlan();
+    if (!mounted) return;
+    say(l10n.sessionSaved(minutes));
     navigator.pop();
   }
 
@@ -148,10 +152,7 @@ class _SessionPageState extends State<SessionPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final elapsed = DateTime.now().difference(_started);
-    final clock =
-        '${'${elapsed.inMinutes}'.padLeft(2, '0')}:'
-        '${'${elapsed.inSeconds % 60}'.padLeft(2, '0')}';
+    final clock = clockLabel(_elapsed);
 
     return PopScope(
       canPop: !_anyDone,
@@ -166,14 +167,14 @@ class _SessionPageState extends State<SessionPage> {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
               children: [
-                for (final (exercise, times) in _plan)
+                for (final (exercise, times) in _plan.items)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 12),
                     child: SessionTile(
                       exercise: exercise,
-                      planned: plannedText(l10n, exercise, _prefs, times),
-                      kcal: _kcal(exercise, times),
-                      parts: exercise.inSets ? plannedSets(_prefs, times) : 1,
+                      planned: plannedText(l10n, exercise, _plan.prefs, times),
+                      kcal: _plan.kcal(exercise, times, _weightKg),
+                      parts: _plan.parts(exercise, times),
                       done: _done[exercise.id] ?? const {},
                       onChanged: (part, ticked) =>
                           _tick(exercise, part, ticked),

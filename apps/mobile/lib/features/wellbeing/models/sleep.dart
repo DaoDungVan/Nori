@@ -14,6 +14,27 @@ class Sleep {
     quality: json['quality']! as int,
   );
 
+  /// The night that ended on [day], from the two clock times. A bed time that
+  /// is not before waking was the evening before.
+  factory Sleep.onNight(
+    DateTime day, {
+    required (int, int) bed,
+    required (int, int) wake,
+    required int quality,
+    String id = '',
+  }) {
+    DateTime at(int offset, (int, int) time) =>
+        DateTime(day.year, day.month, day.day + offset, time.$1, time.$2);
+    final woke = at(0, wake);
+    final sameDay = at(0, bed);
+    return Sleep(
+      id: id,
+      bedAt: sameDay.isBefore(woke) ? sameDay : at(-1, bed),
+      wokeAt: woke,
+      quality: quality,
+    );
+  }
+
   final String id;
   final DateTime bedAt;
 

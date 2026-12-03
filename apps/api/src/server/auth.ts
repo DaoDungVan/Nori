@@ -25,7 +25,14 @@ function createAuth() {
     // Google sign-in is on only once an OAuth client has been configured.
     socialProviders:
       googleClientId && googleClientSecret
-        ? { google: { clientId: googleClientId, clientSecret: googleClientSecret } }
+        ? {
+            google: {
+              // The web client first; the iPhone client may follow after a comma,
+              // since a token can be issued to either.
+              clientId: googleClientId.split(',').map((id) => id.trim()),
+              clientSecret: googleClientSecret,
+            },
+          }
         : {},
     // The mobile app sends `Authorization: Bearer <token>` instead of cookies.
     plugins: [bearer()],

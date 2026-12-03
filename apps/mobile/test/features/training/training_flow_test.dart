@@ -92,14 +92,15 @@ void main() {
 
     await _tap(tester, find.byKey(const ValueKey('set-1-1')));
     await _tap(tester, find.text('Kết thúc buổi tập'));
-    await tester.enterText(find.byType(TextFormField), '30');
-    await _tap(tester, find.text('Lưu'));
+    expect(find.byType(TextFormField), findsNothing, reason: 'nothing to type');
+    expect(find.textContaining('Đã lưu buổi tập 1 phút'), findsOneWidget);
 
     final saved = server.exercises.single;
     expect(saved['activity'], 'Đi bộ nhanh');
-    expect(saved['durationMinutes'], 30);
-    // (4.3 - 1) x 65 kg x half an hour.
-    expect(saved['caloriesBurnedKcal'], 107);
+    // Taken from the clock, which has barely run here.
+    expect(saved['durationMinutes'], 1);
+    // (4.3 - 1) x 65 kg x one minute.
+    expect(saved['caloriesBurnedKcal'], 4);
     expect(saved['muscleGroups'], ['legs']);
     expect(find.text('Bắt đầu tập'), findsNothing, reason: 'plan cleared');
   });
@@ -127,6 +128,27 @@ void main() {
 
     expect(find.text('10 phút'), findsOneWidget, reason: '15 when rested');
     expect(find.text('Chuyển sang bản nhẹ'), findsNothing);
+  });
+
+  testWidgets('stops the clock once everything is ticked', (tester) async {
+    await _open(tester, FakeServer());
+    await _tap(tester, find.textContaining('Xem tất cả'));
+    await _tap(tester, find.text('Đi bộ nhanh'));
+    await _tap(tester, find.text('Thêm vào kế hoạch hôm nay'));
+    await _tap(tester, find.byType(BackButton));
+    await _tap(tester, find.byType(BackButton));
+    await _tap(tester, find.text('Bắt đầu tập'));
+    await _tap(tester, find.byKey(const ValueKey('set-1-1')));
+
+    String clock() =>
+        tester.widget<Text>(find.textContaining('Đang tập ·')).data!;
+    final before = clock();
+    // The elapsed time comes from the real clock, so really wait.
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 1200)),
+    );
+    await tester.pump(const Duration(seconds: 1));
+    expect(clock(), before);
   });
 
   testWidgets('builds no schedule when advice is needed', (tester) async {

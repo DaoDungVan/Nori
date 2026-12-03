@@ -34,11 +34,11 @@ class ApiClient {
   Future<Object?> get(String path, {Map<String, String>? query}) =>
       _send('GET', path, query: query);
 
-  Future<Object?> post(String path, Object body) =>
-      _send('POST', path, body: body);
+  Future<Object?> post(String path, Object body, {Duration? timeout}) =>
+      _send('POST', path, body: body, timeout: timeout);
 
-  Future<Object?> put(String path, Object body) =>
-      _send('PUT', path, body: body);
+  Future<Object?> put(String path, Object body, {Duration? timeout}) =>
+      _send('PUT', path, body: body, timeout: timeout);
 
   Future<Object?> patch(String path, Object body) =>
       _send('PATCH', path, body: body);
@@ -51,6 +51,7 @@ class ApiClient {
     String path, {
     Object? body,
     Map<String, String>? query,
+    Duration? timeout,
   }) async {
     final url = Uri.parse('$baseUrl/api/$path').replace(queryParameters: query);
     final request = http.Request(method, url)
@@ -62,8 +63,9 @@ class ApiClient {
 
     final http.Response response;
     try {
-      final streamed = await _client.send(request).timeout(_timeout);
-      response = await http.Response.fromStream(streamed).timeout(_timeout);
+      final wait = timeout ?? _timeout;
+      final streamed = await _client.send(request).timeout(wait);
+      response = await http.Response.fromStream(streamed).timeout(wait);
     } on TimeoutException {
       throw const ApiException(ApiError.network);
     } on http.ClientException {

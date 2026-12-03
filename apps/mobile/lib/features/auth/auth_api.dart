@@ -12,6 +12,8 @@ enum AuthError {
   tooManyAttempts,
   network,
   server,
+  google,
+  accountNotLinked,
 }
 
 class AuthException implements Exception {
@@ -52,6 +54,13 @@ class AuthApi {
     'password': password,
   });
 
+  /// The server checks Google's signature before trusting the token.
+  Future<Session> signInWithGoogle(String idToken) =>
+      _authenticate('sign-in/social', {
+        'provider': 'google',
+        'idToken': {'token': idToken},
+      });
+
   /// Null when the server no longer accepts the token.
   Future<Session?> restore(String token) async {
     final response = await _send(
@@ -74,7 +83,7 @@ class AuthApi {
     );
   }
 
-  Future<Session> _authenticate(String path, Map<String, String> body) async {
+  Future<Session> _authenticate(String path, Map<String, Object> body) async {
     final response = await _send(
       () => client.post(
         _url(path),
@@ -104,6 +113,8 @@ class AuthApi {
     if (code is String && code.startsWith('USER_ALREADY_EXISTS')) {
       return AuthError.emailTaken;
     }
+    // An account made with a password is not joined to Google on its own.
+    if (code == 'OAUTH_LINK_ERROR') return AuthError.accountNotLinked;
     return switch (status) {
       401 => AuthError.wrongCredentials,
       400 || 422 => AuthError.invalidInput,
