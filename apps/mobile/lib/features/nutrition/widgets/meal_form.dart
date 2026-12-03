@@ -60,14 +60,13 @@ class _MealFormState extends State<MealForm> {
       title: widget.meal == null ? l10n.newMealTitle : l10n.editMealTitle,
       onSubmit: _save,
       children: [
-        if (widget.meal == null)
-          MealEstimateField(
-            client: widget.day.client,
-            onGuess: (name, kcal) {
-              _name.text = name;
-              _calories.text = '$kcal';
-            },
-          ),
+        MealEstimateField(
+          client: widget.day.client,
+          onGuess: (name, kcal) {
+            _name.text = name;
+            _calories.text = '$kcal';
+          },
+        ),
         TextFormField(
           controller: _name,
           decoration: InputDecoration(

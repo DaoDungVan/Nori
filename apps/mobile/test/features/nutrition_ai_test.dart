@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nori/api/api_client.dart';
 import 'package:nori/features/home/day_controller.dart';
+import 'package:nori/features/nutrition/models/meal.dart';
 import 'package:nori/features/nutrition/widgets/goal_form.dart';
 import 'package:nori/features/nutrition/widgets/meal_form.dart';
 import 'package:nori/l10n/app_localizations.dart';
@@ -62,6 +63,21 @@ void main() {
     expect(find.text('600'), findsOneWidget);
     expect(find.textContaining('có thể sai'), findsOneWidget);
     expect(server.meals, isEmpty);
+  });
+
+  testWidgets('offers the model when changing a meal too', (tester) async {
+    final server = FakeServer()..canEstimate = true;
+    final meal = Meal(
+      id: 'm1',
+      mealType: MealType.lunch,
+      name: 'Cơm gà',
+      caloriesKcal: 650,
+      eatenAt: DateTime(2026, 12, 3, 12),
+    );
+    await _show(tester, server, (day) => MealForm(day: day, meal: meal));
+
+    expect(find.text('Để AI ước lượng calo'), findsOneWidget);
+    expect(find.text('Cơm gà'), findsOneWidget);
   });
 
   testWidgets('says so when the model cannot answer', (tester) async {
