@@ -1,4 +1,5 @@
-# Builds the iPhone app and uploads it to TestFlight for internal testers.
+# Builds the iPhone app and uploads it to TestFlight. External testers get a
+# build only after Beta App Review approves it.
 # Started by hand in Codemagic. No secrets and no server address belong here.
 #
 # Set up in Codemagic:
@@ -39,8 +40,7 @@ workflows:
             --type IOS_APP_STORE \
             --create
           keychain add-certificates
-          xcode-project use-profiles \
-            --custom-export-options='{"testFlightInternalTestingOnly": true}'
+          xcode-project use-profiles
       - name: Build the app
         script: |
           flutter build ipa --release \
