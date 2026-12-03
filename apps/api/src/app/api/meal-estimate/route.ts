@@ -1,7 +1,8 @@
 import { mealEstimateInputSchema } from '@nori/shared'
+import { modelConfigured } from '../../../server/ai/gemini'
 import { authed, notFound, readJson } from '../../../server/http'
 import { mayUseModel } from '../../../server/nutrition/eligibility'
-import { estimateMeal, modelConfigured } from '../../../server/nutrition/estimate'
+import { estimateMeal } from '../../../server/nutrition/estimate'
 
 const offeredTo = async (userId: string) => modelConfigured() && (await mayUseModel(userId))
 

@@ -114,30 +114,45 @@ void main() {
     expect(find.text('the app'), findsOneWidget);
   });
 
-  testWidgets('asks for the level only when the job is "other"', (
-    tester,
-  ) async {
-    final server = FakeServer()..profile = null;
+  testWidgets('lets "other" be typed and placed by the model', (tester) async {
+    final server = FakeServer()
+      ..profile = null
+      ..guessedLevel = 'on_feet';
     await _open(tester, server);
-    expect(find.text('Ngồi là chính'), findsNothing);
-
-    await _tap(tester, find.widgetWithText(ChoiceChip, 'Phụ hồ, bốc vác'));
-    expect(
-      find.text('Tính gần đúng theo mức: Làm việc tay chân.'),
-      findsOneWidget,
-    );
-
-    await _tap(tester, find.widgetWithText(ChoiceChip, 'Khác'));
-    await _tap(tester, find.text('Tính cho tôi'));
-    expect(server.profile, isNull);
-
     await _fill(tester, 'Chiều cao (cm)', '170');
     await _fill(tester, 'Cân nặng (kg)', '65');
-    await _fill(tester, 'Năm sinh', '2004');
+    await _fill(tester, 'Năm sinh', '2000');
     await _tap(tester, find.widgetWithText(ChoiceChip, 'Nữ'));
-    await _tap(tester, find.widgetWithText(ChoiceChip, 'Đứng, đi lại nhiều'));
+    await _tap(tester, find.widgetWithText(ChoiceChip, 'Khác'));
+    expect(find.text('Ngồi là chính'), findsNothing);
+
+    await _tap(tester, find.text('Tính cho tôi'));
+    expect(server.profile, isNull, reason: 'no level yet');
+
+    await _fill(tester, 'Bạn làm việc gì?', 'chạy xe giao hàng');
+    await _tap(tester, find.text('Để AI xếp mức'));
+    expect(
+      find.text('Tính gần đúng theo mức: Đứng, đi lại nhiều.'),
+      findsOneWidget,
+    );
     await _tap(tester, find.text('Tính cho tôi'));
     expect(server.profile?['activityLevel'], 'on_feet');
+  });
+
+  testWidgets('offers the levels when the model cannot be used', (
+    tester,
+  ) async {
+    final server = FakeServer()
+      ..profile = null
+      ..failing.add('activity-level');
+    await _open(tester, server);
+    await _fill(tester, 'Năm sinh', '2000');
+    await _tap(tester, find.widgetWithText(ChoiceChip, 'Khác'));
+    await _fill(tester, 'Bạn làm việc gì?', 'làm vườn');
+    await _tap(tester, find.text('Để AI xếp mức'));
+
+    expect(find.textContaining('Chưa xếp được'), findsOneWidget);
+    expect(find.widgetWithText(ChoiceChip, 'Ngồi là chính'), findsOneWidget);
   });
 
   testWidgets('suggests losing above the band, without picking it', (

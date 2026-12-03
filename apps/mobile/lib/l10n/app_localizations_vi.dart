@@ -1300,7 +1300,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get aiMealLabel => 'Bạn đã ăn uống gì?';
 
   @override
-  String get aiMealHint => 'Ví dụ: 1 tô bún bò, 1 ly cà phê sữa';
+  String get aiMealHint =>
+      'Ghi cả số lượng, ví dụ: 4 viên há cảo, 1 ly cà phê sữa';
 
   @override
   String get aiMealButton => 'Để AI ước lượng calo';
@@ -1324,4 +1325,25 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get aiMealFailed => 'Chưa ước lượng được. Bạn tự nhập bên dưới nhé.';
+
+  @override
+  String get jobTextLabel => 'Bạn làm việc gì?';
+
+  @override
+  String get jobTextHint => 'Ví dụ: chạy xe máy giao hàng cả ngày';
+
+  @override
+  String get jobTextAsk => 'Để AI xếp mức';
+
+  @override
+  String get jobTextFirst => 'Bạn bấm “Để AI xếp mức” trước nhé.';
+
+  @override
+  String get jobTextYear => 'Bạn nhập năm sinh ở trên trước nhé.';
+
+  @override
+  String get jobTextFailed => 'Chưa xếp được. Bạn chọn mức giống nhất nhé.';
+
+  @override
+  String get jobTextChange => 'Tự chọn mức khác';
 }

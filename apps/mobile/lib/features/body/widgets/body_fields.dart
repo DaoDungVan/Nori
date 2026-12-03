@@ -14,6 +14,7 @@ import 'daily_life_field.dart';
 class BodyFields extends StatefulWidget {
   const BodyFields({
     required this.onSubmit,
+    required this.guess,
     this.initial,
     this.onDelete,
     this.userId = '',
@@ -22,6 +23,7 @@ class BodyFields extends StatefulWidget {
 
   final BodyInput? initial;
   final String userId;
+  final Future<ActivityLevel?> Function(String text, int birthYear) guess;
   final Future<void> Function(BodyInput input) onSubmit;
   final Future<void> Function()? onDelete;
 
@@ -144,6 +146,8 @@ class _BodyFieldsState extends State<BodyFields> {
           ),
           DailyLifeField(
             userId: widget.userId,
+            guess: widget.guess,
+            birthYear: () => int.tryParse(_year.text),
             initial: widget.initial?.activity,
             onChanged: (value) => setState(() => _activity = value),
           ),

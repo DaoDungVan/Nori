@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { useTestDb } from '@nori/db/testing'
+import { POST as guessLevel } from '../app/api/activity-level/route'
 import { POST as authPost } from '../app/api/auth/[...all]/route'
 import { PUT as putBody } from '../app/api/body-profile/route'
 import { GET, POST } from '../app/api/meal-estimate/route'
@@ -103,6 +104,25 @@ describe('meal estimate', () => {
     answer(429, '')
     expect((await ask(adult)).status).toBe(500)
     expect((await ask(adult, 'a')).status).toBe(400)
+  })
+})
+
+describe('activity guess', () => {
+  const guess = (token: string, birthYear: number) =>
+    guessLevel(request('activity-level', token, 'POST', { text: 'chạy giao hàng', birthYear }), {})
+
+  test('places a described day on a level, for adults with a key', async () => {
+    process.env.GEMINI_API_KEY = 'test-key'
+    answer(200, '{"level":"on_feet"}')
+    expect(await (await guess(adult, YEAR - 25)).json()).toEqual({ level: 'on_feet' })
+    expect(sent.at(-1)).toContain('chạy giao hàng')
+    expect(sent.at(-1)).not.toContain(String(YEAR - 25))
+
+    answer(200, '{"level":null}')
+    expect(await (await guess(adult, YEAR - 25)).json()).toEqual({ level: null })
+    expect((await guess(adult, YEAR - 18)).status).toBe(404)
+    delete process.env.GEMINI_API_KEY
+    expect((await guess(adult, YEAR - 25)).status).toBe(404)
   })
 })
 

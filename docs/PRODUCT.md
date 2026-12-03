@@ -53,7 +53,7 @@ Dashboard và check-in nhanh; bốn nhật ký (sửa, xóa được); lịch s�
 - Dưới 18 tuổi: không đưa con số nào. Thiếu cân (BMI dưới 18,5): không đề xuất giảm.
 - Màn kết quả hiện BMI và khoảng cân tham khảo (BMI 18,5–22,9). Từ 23 thì ghi “cao hơn khoảng tham khảo” và gợi ý giảm cân; trong khoảng thì gợi ý giữ cân. Mốc 23 là điểm hành động y tế công cộng của WHO cho người châu Á ([Lancet 2004](https://pubmed.ncbi.nlm.nih.gov/14726171/)). Chỉ gợi ý, không chọn sẵn.
 - BMI không tách được cơ với mỡ và không cho biết thiếu chất: app không kết luận gì về dinh dưỡng từ chiều cao, cân nặng.
-- Câu hỏi sinh hoạt hằng ngày là chọn nghề, xếp gần đúng vào ba mức; chọn “Khác” thì tự chọn mức. Server chỉ lưu mức, tên nghề lưu trên máy.
+- Câu hỏi sinh hoạt hằng ngày là chọn nghề, xếp gần đúng vào ba mức; chọn “Khác” thì gõ công việc, AI xếp mức và người dùng đổi được; AI không dùng được (dưới 19 theo năm sinh, chưa có khóa, lỗi) thì tự chọn mức. Server chỉ lưu mức, tên nghề lưu trên máy.
 - Ô xác nhận ở màn này chỉ hỏi tuổi khi năm sinh chưa chắc đủ 18, và chỉ hỏi mang thai với nữ.
 - Không chọn sẵn mục tiêu cho người dùng; đặt mục tiêu vẫn phải xác nhận.
 - Server từ chối mục tiêu của người dưới 18, và mục tiêu thấp hơn mức giữ cân của người thiếu cân.
@@ -61,6 +61,8 @@ Dashboard và check-in nhanh; bốn nhật ký (sửa, xóa được); lịch s�
 ## AI ước lượng bữa ăn
 
 - Người dùng kể đã ăn uống gì; model tách món và đoán calo, điền vào form. Không tự lưu: người dùng xem, sửa rồi mới lưu. Màn hình ghi rõ đây là AI ước lượng, có thể sai.
+- Mỗi món ghi kèm khẩu phần model đã tính để người dùng đối chiếu.
+- Cùng model còn xếp công việc người dùng gõ (tối đa 100 ký tự) vào mức vận động.
 - Chỉ gửi câu người dùng gõ (tối đa 300 ký tự), không kèm thông tin tài khoản; không ghi câu đó vào log.
 - Model: Gemini (`GEMINI_API_KEY`, đổi bằng `GEMINI_MODEL`). Bản miễn phí cho Google dùng nội dung để cải thiện sản phẩm, người có thể đọc: chỉ dùng dữ liệu thử, và màn nhập có ghi cảnh báo. Trước khi cho người dùng thật phải chuyển bản trả phí hoặc model khác.
 - Chỉ mở cho người chắc chắn đã đủ 18 tuổi theo năm sinh ([điều khoản](https://aistudio.google.com/docs/terms)).

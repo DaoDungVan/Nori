@@ -98,6 +98,7 @@ class _BodySetupPageState extends State<BodySetupPage> {
                   if (estimate == null)
                     BodyFields(
                       userId: widget.userId,
+                      guess: _body.guessLevel,
                       initial: _entered,
                       onSubmit: _save,
                       onDelete: widget.initial == null ? null : _delete,

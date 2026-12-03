@@ -584,12 +584,19 @@
   "goalConfirmFemale": "Tôi không mang thai và không có rối loạn ăn uống.",
   "goalConfirmMale": "Tôi không có rối loạn ăn uống.",
   "aiMealLabel": "Bạn đã ăn uống gì?",
-  "aiMealHint": "Ví dụ: 1 tô bún bò, 1 ly cà phê sữa",
+  "aiMealHint": "Ghi cả số lượng, ví dụ: 4 viên há cảo, 1 ly cà phê sữa",
   "aiMealButton": "Để AI ước lượng calo",
   "aiMealPrivacy": "Câu bạn gõ được gửi cho Google (bản miễn phí): Google có thể dùng để cải thiện sản phẩm và người thật có thể đọc. Đừng ghi thông tin cá nhân.",
   "aiMealItem": "{name}: khoảng {value} kcal",
   "@aiMealItem": {"placeholders":{"name":{"type":"String"},"value":{"type":"String"}}},
   "aiMealCheck": "AI ước lượng, có thể sai. Bạn xem và sửa rồi hãy lưu.",
   "aiMealNothing": "Nori chưa nhận ra món nào. Bạn thử viết rõ hơn hoặc tự nhập bên dưới.",
-  "aiMealFailed": "Chưa ước lượng được. Bạn tự nhập bên dưới nhé."
+  "aiMealFailed": "Chưa ước lượng được. Bạn tự nhập bên dưới nhé.",
+  "jobTextLabel": "Bạn làm việc gì?",
+  "jobTextHint": "Ví dụ: chạy xe máy giao hàng cả ngày",
+  "jobTextAsk": "Để AI xếp mức",
+  "jobTextFirst": "Bạn bấm “Để AI xếp mức” trước nhé.",
+  "jobTextYear": "Bạn nhập năm sinh ở trên trước nhé.",
+  "jobTextFailed": "Chưa xếp được. Bạn chọn mức giống nhất nhé.",
+  "jobTextChange": "Tự chọn mức khác"
 }

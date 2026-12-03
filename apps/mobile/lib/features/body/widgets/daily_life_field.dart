@@ -7,17 +7,24 @@ import '../../../widgets/choice_field.dart';
 import '../models/body_profile.dart';
 import '../models/daily_job.dart';
 import '../storage/job_storage.dart';
+import 'other_job_field.dart';
 
-/// Asks for a job, and for the level itself only when "other" is picked.
+/// Asks for a job; "other" lets the user describe it instead.
 class DailyLifeField extends StatefulWidget {
   const DailyLifeField({
     required this.userId,
     required this.onChanged,
+    required this.guess,
+    required this.birthYear,
     this.initial,
     super.key,
   });
 
   final String userId;
+  final Future<ActivityLevel?> Function(String text, int birthYear) guess;
+
+  /// What the form above holds now, or null.
+  final int? Function() birthYear;
 
   /// The level already saved, or null the first time.
   final ActivityLevel? initial;
@@ -56,7 +63,7 @@ class _DailyLifeFieldState extends State<DailyLifeField> {
     widget.onChanged(_level);
   }
 
-  void _pickLevel(ActivityLevel level) {
+  void _pickLevel(ActivityLevel? level) {
     setState(() => _level = level);
     widget.onChanged(level);
   }
@@ -91,11 +98,12 @@ class _DailyLifeFieldState extends State<DailyLifeField> {
           onChanged: _pickJob,
         ),
         if (_job == DailyJob.other)
-          ChoiceField<ActivityLevel>(
-            label: l10n.dailyJobWhich,
-            options: levels,
-            value: _level,
-            onChanged: _pickLevel,
+          OtherJobField(
+            levels: levels,
+            level: _level,
+            guess: widget.guess,
+            birthYear: widget.birthYear,
+            onLevel: _pickLevel,
           )
         else if (_job?.level case final level?)
           Text(

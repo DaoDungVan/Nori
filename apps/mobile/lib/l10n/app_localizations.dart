@@ -2377,7 +2377,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiMealHint.
   ///
   /// In vi, this message translates to:
-  /// **'Ví dụ: 1 tô bún bò, 1 ly cà phê sữa'**
+  /// **'Ghi cả số lượng, ví dụ: 4 viên há cảo, 1 ly cà phê sữa'**
   String get aiMealHint;
 
   /// No description provided for @aiMealButton.
@@ -2415,6 +2415,48 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Chưa ước lượng được. Bạn tự nhập bên dưới nhé.'**
   String get aiMealFailed;
+
+  /// No description provided for @jobTextLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn làm việc gì?'**
+  String get jobTextLabel;
+
+  /// No description provided for @jobTextHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ví dụ: chạy xe máy giao hàng cả ngày'**
+  String get jobTextHint;
+
+  /// No description provided for @jobTextAsk.
+  ///
+  /// In vi, this message translates to:
+  /// **'Để AI xếp mức'**
+  String get jobTextAsk;
+
+  /// No description provided for @jobTextFirst.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn bấm “Để AI xếp mức” trước nhé.'**
+  String get jobTextFirst;
+
+  /// No description provided for @jobTextYear.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn nhập năm sinh ở trên trước nhé.'**
+  String get jobTextYear;
+
+  /// No description provided for @jobTextFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa xếp được. Bạn chọn mức giống nhất nhé.'**
+  String get jobTextFailed;
+
+  /// No description provided for @jobTextChange.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tự chọn mức khác'**
+  String get jobTextChange;
 }
 
 class _AppLocalizationsDelegate

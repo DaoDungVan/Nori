@@ -41,6 +41,7 @@ class FakeServer {
 
   /// What the meal estimate route answers.
   bool canEstimate = false;
+  String? guessedLevel;
   List<Map<String, Object?>> guesses = const [];
 
   late final client = MockClient(handle);
@@ -54,6 +55,7 @@ class FakeServer {
     if (failing.contains(resource)) return _json({}, 500);
     if (resource == 'nutrition-goal') return _goal(request);
     if (resource == 'body-profile') return _profile(request);
+    if (resource == 'activity-level') return _json({'level': guessedLevel});
     if (resource == 'meal-estimate') {
       return _json(
         request.method == 'GET'
