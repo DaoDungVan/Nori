@@ -2367,6 +2367,54 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Tôi không có rối loạn ăn uống.'**
   String get goalConfirmMale;
+
+  /// No description provided for @aiMealLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đã ăn uống gì?'**
+  String get aiMealLabel;
+
+  /// No description provided for @aiMealHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ví dụ: 1 tô bún bò, 1 ly cà phê sữa'**
+  String get aiMealHint;
+
+  /// No description provided for @aiMealButton.
+  ///
+  /// In vi, this message translates to:
+  /// **'Để AI ước lượng calo'**
+  String get aiMealButton;
+
+  /// No description provided for @aiMealPrivacy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Câu bạn gõ được gửi cho Google (bản miễn phí): Google có thể dùng để cải thiện sản phẩm và người thật có thể đọc. Đừng ghi thông tin cá nhân.'**
+  String get aiMealPrivacy;
+
+  /// No description provided for @aiMealItem.
+  ///
+  /// In vi, this message translates to:
+  /// **'{name}: khoảng {value} kcal'**
+  String aiMealItem(String name, String value);
+
+  /// No description provided for @aiMealCheck.
+  ///
+  /// In vi, this message translates to:
+  /// **'AI ước lượng, có thể sai. Bạn xem và sửa rồi hãy lưu.'**
+  String get aiMealCheck;
+
+  /// No description provided for @aiMealNothing.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nori chưa nhận ra món nào. Bạn thử viết rõ hơn hoặc tự nhập bên dưới.'**
+  String get aiMealNothing;
+
+  /// No description provided for @aiMealFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa ước lượng được. Bạn tự nhập bên dưới nhé.'**
+  String get aiMealFailed;
 }
 
 class _AppLocalizationsDelegate

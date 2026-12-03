@@ -185,12 +185,13 @@ bun run dev:api
 | `http://localhost:4000/api/health`    | `{"status":"ok"}`                        |
 | `http://localhost:4000/api/health/db` | `{"status":"ok","database":"connected"}` |
 
-| Biến                                       | Ý nghĩa                                     |
-| ------------------------------------------ | ------------------------------------------- |
-| `DATABASE_URL`                             | chuỗi kết nối Postgres (Neon)               |
-| `BETTER_AUTH_SECRET`                       | khóa ký phiên đăng nhập, từ 32 ký tự        |
-| `BETTER_AUTH_URL`                          | địa chỉ của API                             |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | tùy chọn; để trống thì tắt đăng nhập Google |
+| Biến                                       | Ý nghĩa                                                                            |
+| ------------------------------------------ | ---------------------------------------------------------------------------------- |
+| `DATABASE_URL`                             | chuỗi kết nối Postgres (Neon)                                                      |
+| `BETTER_AUTH_SECRET`                       | khóa ký phiên đăng nhập, từ 32 ký tự                                               |
+| `BETTER_AUTH_URL`                          | địa chỉ của API                                                                    |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | tùy chọn; để trống thì tắt đăng nhập Google                                        |
+| `GEMINI_API_KEY`                           | tùy chọn; để trống thì tắt AI ước lượng bữa ăn. Bản miễn phí: chỉ dùng dữ liệu thử |
 
 File `.env` không bao giờ được commit. Muốn dùng PostgreSQL trên máy thì `docker compose up -d postgres` (cổng **5434**).
 

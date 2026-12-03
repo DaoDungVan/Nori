@@ -56,6 +56,15 @@ Dashboard và check-in nhanh; bốn nhật ký (sửa, xóa được); lịch s�
 - Câu hỏi sinh hoạt hằng ngày là chọn nghề, xếp gần đúng vào ba mức; chọn “Khác” thì tự chọn mức. Server chỉ lưu mức, tên nghề lưu trên máy.
 - Ô xác nhận ở màn này chỉ hỏi tuổi khi năm sinh chưa chắc đủ 18, và chỉ hỏi mang thai với nữ.
 - Không chọn sẵn mục tiêu cho người dùng; đặt mục tiêu vẫn phải xác nhận.
+- Server từ chối mục tiêu của người dưới 18, và mục tiêu thấp hơn mức giữ cân của người thiếu cân.
+
+## AI ước lượng bữa ăn
+
+- Người dùng kể đã ăn uống gì; model tách món và đoán calo, điền vào form. Không tự lưu: người dùng xem, sửa rồi mới lưu. Màn hình ghi rõ đây là AI ước lượng, có thể sai.
+- Chỉ gửi câu người dùng gõ (tối đa 300 ký tự), không kèm thông tin tài khoản; không ghi câu đó vào log.
+- Model: Gemini (`GEMINI_API_KEY`, đổi bằng `GEMINI_MODEL`). Bản miễn phí cho Google dùng nội dung để cải thiện sản phẩm, người có thể đọc: chỉ dùng dữ liệu thử, và màn nhập có ghi cảnh báo. Trước khi cho người dùng thật phải chuyển bản trả phí hoặc model khác.
+- Chỉ mở cho người chắc chắn đã đủ 18 tuổi theo năm sinh ([điều khoản](https://aistudio.google.com/docs/terms)).
+- Chưa giới hạn số lượt theo tài khoản; hết hạn mức thì app báo và người dùng tự nhập.
 
 ## Bài tập và lịch tập
 

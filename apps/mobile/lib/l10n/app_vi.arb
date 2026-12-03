@@ -582,5 +582,14 @@
   "@energySuggested": {"placeholders":{"title":{"type":"String"}}},
   "goalConfirmMaleAge": "Tôi đủ 18 tuổi và không có rối loạn ăn uống.",
   "goalConfirmFemale": "Tôi không mang thai và không có rối loạn ăn uống.",
-  "goalConfirmMale": "Tôi không có rối loạn ăn uống."
+  "goalConfirmMale": "Tôi không có rối loạn ăn uống.",
+  "aiMealLabel": "Bạn đã ăn uống gì?",
+  "aiMealHint": "Ví dụ: 1 tô bún bò, 1 ly cà phê sữa",
+  "aiMealButton": "Để AI ước lượng calo",
+  "aiMealPrivacy": "Câu bạn gõ được gửi cho Google (bản miễn phí): Google có thể dùng để cải thiện sản phẩm và người thật có thể đọc. Đừng ghi thông tin cá nhân.",
+  "aiMealItem": "{name}: khoảng {value} kcal",
+  "@aiMealItem": {"placeholders":{"name":{"type":"String"},"value":{"type":"String"}}},
+  "aiMealCheck": "AI ước lượng, có thể sai. Bạn xem và sửa rồi hãy lưu.",
+  "aiMealNothing": "Nori chưa nhận ra món nào. Bạn thử viết rõ hơn hoặc tự nhập bên dưới.",
+  "aiMealFailed": "Chưa ước lượng được. Bạn tự nhập bên dưới nhé."
 }

@@ -6,6 +6,7 @@ import '../../../widgets/number_field.dart';
 import '../../home/day_controller.dart';
 import '../meal_labels.dart';
 import '../models/meal.dart';
+import 'meal_estimate_field.dart';
 
 class MealForm extends StatefulWidget {
   const MealForm({required this.day, this.meal, this.initialType, super.key});
@@ -59,6 +60,14 @@ class _MealFormState extends State<MealForm> {
       title: widget.meal == null ? l10n.newMealTitle : l10n.editMealTitle,
       onSubmit: _save,
       children: [
+        if (widget.meal == null)
+          MealEstimateField(
+            client: widget.day.client,
+            onGuess: (name, kcal) {
+              _name.text = name;
+              _calories.text = '$kcal';
+            },
+          ),
         TextFormField(
           controller: _name,
           decoration: InputDecoration(

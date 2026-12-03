@@ -1,5 +1,6 @@
 import { nutritionGoalInputSchema } from '@nori/shared'
-import { authed, notFound, readJson } from '../../../server/http'
+import { authed, fail, notFound, readJson } from '../../../server/http'
+import { goalRefusal } from '../../../server/nutrition/eligibility'
 import { deleteGoal, getGoal, setGoal } from '../../../server/nutrition/goal'
 
 export const GET = authed(async (_request, userId) => {
@@ -9,6 +10,8 @@ export const GET = authed(async (_request, userId) => {
 
 export const PUT = authed(async (request, userId) => {
   const input = await readJson(request, nutritionGoalInputSchema)
+  const refusal = await goalRefusal(userId, input.dailyCalorieTargetKcal)
+  if (refusal) return fail('invalid_input', refusal)
   return Response.json(await setGoal(userId, input))
 })
 

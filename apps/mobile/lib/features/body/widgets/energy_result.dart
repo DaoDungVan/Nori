@@ -5,6 +5,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../../widgets/display_text.dart';
 import '../../../widgets/soft_card.dart';
 import '../models/body_profile.dart';
+import '../models/confirm_text.dart';
 import 'weight_summary.dart';
 
 /// What the body burns, and the daily targets that may be offered.
@@ -65,15 +66,6 @@ class _EnergyResultState extends State<EnergyResult> {
         _problem = apiErrorText(l10n, exception.error);
       });
     }
-  }
-
-  /// Age is known from the birth year, except for someone who may be 17 still.
-  String _confirmText(AppLocalizations l10n) {
-    final female = widget.input.sex == Sex.female;
-    if (DateTime.now().year - widget.input.birthYear <= 18) {
-      return female ? l10n.goalConfirm : l10n.goalConfirmMaleAge;
-    }
-    return female ? l10n.goalConfirmFemale : l10n.goalConfirmMale;
   }
 
   Widget _option(String title, String meaning, int kcal) {
@@ -154,7 +146,7 @@ class _EnergyResultState extends State<EnergyResult> {
           CheckboxListTile(
             value: _confirmed,
             onChanged: (value) => setState(() => _confirmed = value ?? false),
-            title: Text(_confirmText(l10n)),
+            title: Text(goalConfirmText(l10n, widget.input)),
             controlAffinity: ListTileControlAffinity.leading,
             contentPadding: EdgeInsets.zero,
           ),
