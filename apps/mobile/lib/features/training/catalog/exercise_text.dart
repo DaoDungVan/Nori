@@ -44,3 +44,16 @@ import '../../../l10n/app_localizations.dart';
       62 => (l10n.exNameRunWalk, l10n.exHowRunWalk),
       _ => ('', ''),
     };
+
+/// The common mistake, for the movements that are drawn.
+String? exerciseAvoid(AppLocalizations l10n, int id) => switch (id) {
+  10 => l10n.exAvoidPushUp,
+  11 => l10n.exAvoidKneePushUp,
+  12 => l10n.exAvoidSquat,
+  13 => l10n.exAvoidBridge,
+  15 => l10n.exAvoidLunge,
+  16 => l10n.exAvoidCrunch,
+  20 => l10n.exAvoidWallPushUp,
+  25 => l10n.exAvoidJumpingJack,
+  _ => null,
+};

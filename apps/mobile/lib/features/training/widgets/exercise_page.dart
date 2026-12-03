@@ -1,11 +1,18 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
+import '../../../api/api_client.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../widgets/breakpoints.dart';
+import '../../body/body_api.dart';
 import '../../exercise/muscle_labels.dart';
 import '../../exercise/widgets/body_figure.dart';
 import '../catalog/exercise_text.dart';
 import '../models/catalog_exercise.dart';
+import '../motion/exercise_motions.dart';
+import '../motion/motion_figure.dart';
+import '../session_math.dart';
 import '../training_controller.dart';
 import 'training_labels.dart';
 
@@ -14,11 +21,13 @@ class ExercisePage extends StatelessWidget {
   const ExercisePage({
     required this.training,
     required this.exercise,
+    required this.api,
     super.key,
   });
 
   final TrainingController training;
   final CatalogExercise exercise;
+  final ApiClient api;
 
   Future<void> _add(BuildContext context) async {
     final l10n = AppLocalizations.of(context);
@@ -43,7 +52,22 @@ class ExercisePage extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                if (exerciseMotions[exercise.id] case final motion?) ...[
+                  MotionFigure(motion: motion, label: l10n.motionLabel(name)),
+                  Text(
+                    l10n.motionNote,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodySmall,
+                  ),
+                  const SizedBox(height: 12),
+                ],
                 Text(how, style: theme.textTheme.bodyLarge),
+                const SizedBox(height: 8),
+                _Calories(api: api, exercise: exercise),
+                if (exerciseAvoid(l10n, exercise.id) case final avoid?) ...[
+                  const SizedBox(height: 8),
+                  Text(avoid),
+                ],
                 const SizedBox(height: 16),
                 BodyFigure(
                   trained: exercise.groups.toSet(),
@@ -76,6 +100,65 @@ class ExercisePage extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// What 15 minutes of it burns for this body, once the weight is known.
+class _Calories extends StatefulWidget {
+  const _Calories({required this.api, required this.exercise});
+
+  final ApiClient api;
+  final CatalogExercise exercise;
+
+  @override
+  State<_Calories> createState() => _CaloriesState();
+}
+
+class _CaloriesState extends State<_Calories> {
+  static const _minutes = 15;
+
+  double? _weightKg;
+  bool _loaded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_load());
+  }
+
+  Future<void> _load() async {
+    try {
+      final profile = await BodyApi(widget.api).profile();
+      if (!mounted) return;
+      setState(() {
+        _weightKg = profile?.input.weightKg;
+        _loaded = true;
+      });
+    } on ApiException {
+      return;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final weight = _weightKg;
+    if (!_loaded) return const SizedBox.shrink();
+    if (weight == null) return Text(l10n.exerciseKcalNoWeight);
+
+    final kcal = estimateKcal(
+      [(widget.exercise, 1)],
+      weightKg: weight,
+      minutes: _minutes,
+    );
+    return Text(
+      l10n.exerciseKcal(
+        kcal,
+        _minutes,
+        weight.toStringAsFixed(1).replaceAll('.0', '').replaceAll('.', ','),
+      ),
+      style: Theme.of(context).textTheme.titleMedium,
     );
   }
 }

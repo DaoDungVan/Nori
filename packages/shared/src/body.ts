@@ -36,6 +36,16 @@ export const bodyProfileSchema = z.object({
   estimate: energyEstimateSchema,
 })
 
+/** A day described in the user's words, for a model to place on a level. */
+export const activityGuessInputSchema = z.strictObject({
+  text: z.string().trim().min(2).max(100),
+  /** The model's terms need an adult. */
+  birthYear: z.int().min(1900),
+})
+
+export const activityGuessSchema = z.object({ level: activityLevelSchema.nullable() })
+
+export type ActivityGuess = z.infer<typeof activityGuessSchema>
 export type Sex = z.infer<typeof sexSchema>
 export type ActivityLevel = z.infer<typeof activityLevelSchema>
 export type BodyProfileInput = z.infer<typeof bodyProfileInputSchema>

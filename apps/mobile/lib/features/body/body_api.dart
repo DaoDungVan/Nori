@@ -23,4 +23,16 @@ class BodyApi {
     }
     throw const ApiException(ApiError.server);
   }
+
+  /// Null when the model cannot place what was typed.
+  Future<ActivityLevel?> guessLevel(String text, int birthYear) async {
+    final body = await _client.post('activity-level', {
+      'text': text,
+      'birthYear': birthYear,
+    });
+    final wire = (body! as Map<String, Object?>)['level'];
+    return ActivityLevel.values
+        .where((level) => level.wire == wire)
+        .firstOrNull;
+  }
 }

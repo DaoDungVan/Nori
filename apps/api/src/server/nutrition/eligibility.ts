@@ -15,7 +15,9 @@ export async function goalRefusal(userId: string, kcal: number): Promise<string 
  * The model's terms need an adult. Only a birth year is known, so the year
  * someone turns 18 does not count yet.
  */
+export const isSureAdult = (birthYear: number) => new Date().getFullYear() - birthYear > 18
+
 export async function mayUseModel(userId: string): Promise<boolean> {
   const profile = await getProfile(userId)
-  return profile !== undefined && new Date().getFullYear() - profile.birthYear > 18
+  return profile !== undefined && isSureAdult(profile.birthYear)
 }

@@ -1300,7 +1300,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get aiMealLabel => 'Bạn đã ăn uống gì?';
 
   @override
-  String get aiMealHint => 'Ví dụ: 1 tô bún bò, 1 ly cà phê sữa';
+  String get aiMealHint =>
+      'Ghi cả số lượng, ví dụ: 4 viên há cảo, 1 ly cà phê sữa';
 
   @override
   String get aiMealButton => 'Để AI ước lượng calo';
@@ -1324,4 +1325,75 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get aiMealFailed => 'Chưa ước lượng được. Bạn tự nhập bên dưới nhé.';
+
+  @override
+  String get jobTextLabel => 'Bạn làm việc gì?';
+
+  @override
+  String get jobTextHint => 'Ví dụ: chạy xe máy giao hàng cả ngày';
+
+  @override
+  String get jobTextAsk => 'Để AI xếp mức';
+
+  @override
+  String get jobTextFirst => 'Bạn bấm “Để AI xếp mức” trước nhé.';
+
+  @override
+  String get jobTextYear => 'Bạn nhập năm sinh ở trên trước nhé.';
+
+  @override
+  String get jobTextFailed => 'Chưa xếp được. Bạn chọn mức giống nhất nhé.';
+
+  @override
+  String get jobTextChange => 'Tự chọn mức khác';
+
+  @override
+  String motionLabel(String name) {
+    return 'Hình minh họa động tác $name';
+  }
+
+  @override
+  String get motionNote => 'Hình minh họa đơn giản. Đau thì dừng.';
+
+  @override
+  String get exAvoidPushUp =>
+      'Tránh: võng lưng, đẩy mông cao, khuỷu tay xòe ngang vai.';
+
+  @override
+  String get exAvoidKneePushUp =>
+      'Tránh: gập ở hông, đẩy mông cao, đầu cúi xuống.';
+
+  @override
+  String get exAvoidSquat => 'Tránh: nhón gót, gối đổ vào trong, gù lưng.';
+
+  @override
+  String get exAvoidBridge => 'Tránh: ưỡn lưng quá mức, đẩy bằng mũi chân.';
+
+  @override
+  String get exAvoidLunge =>
+      'Tránh: gối trước đổ vào trong, nghiêng người ra trước nhiều.';
+
+  @override
+  String get exAvoidCrunch => 'Tránh: kéo cổ bằng tay, bật người lên bằng đà.';
+
+  @override
+  String get exAvoidWallPushUp => 'Tránh: võng lưng, nhún vai lên tai.';
+
+  @override
+  String get exAvoidJumpingJack =>
+      'Tránh: tiếp đất mạnh bằng gót, khóa thẳng gối.';
+
+  @override
+  String exerciseKcal(int kcal, int minutes, String weight) {
+    return 'Ước tính khoảng $kcal kcal cho $minutes phút, với cân nặng $weight kg.';
+  }
+
+  @override
+  String get exerciseKcalNoWeight =>
+      'Nhập cân nặng ở tab Hồ sơ để xem ước tính calo.';
+
+  @override
+  String exercisePlannedKcal(int kcal) {
+    return 'Ước tính đốt khoảng $kcal kcal';
+  }
 }

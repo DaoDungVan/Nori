@@ -48,6 +48,7 @@ class WorkoutView extends StatelessWidget {
           listenable: wellbeing,
           builder: (context, _) => TrainingCard(
             training: training,
+            api: api,
             tired: day.isToday && isTired(wellbeing.sleep),
           ),
         ),
