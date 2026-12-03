@@ -24,6 +24,22 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<!-- Where Google sign-in returns to: the iOS client id, reversed. -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.309438423863-dhuf9oi73hqv9t1irm0hgfg7boe66l41</string>
+			</array>
+		</dict>
+	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Nori dùng máy ảnh để bạn chụp bữa ăn.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Nori mở ảnh bạn chọn để gắn vào bữa ăn.</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

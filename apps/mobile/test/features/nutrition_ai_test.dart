@@ -55,7 +55,10 @@ void main() {
         {'name': 'Cà phê sữa', 'caloriesKcal': 120},
       ];
     await _show(tester, server, (day) => MealForm(day: day));
-    expect(find.textContaining('gửi cho Google'), findsOneWidget);
+    expect(
+      find.textContaining('Câu bạn gõ được gửi cho Google'),
+      findsOneWidget,
+    );
 
     await _ask(tester, '1 tô bún bò, 1 ly cà phê sữa');
 

@@ -129,14 +129,14 @@ scripts/             verify, kiểm tra ranh giới, hook
 - [x] Monorepo, rule, hook, CI, bảo vệ nhánh `main`
 - [x] API kiểm tra tình trạng (`/api/health`, `/api/health/db`)
 - [x] App Flutter: màn Hôm nay (ba lá, xem lại ngày cũ), màn Tập (hình cơ 2D), hồ sơ, giao diện sáng / tối / theo hệ thống
-- [x] Thư viện bài tập, yêu thích, lịch tập theo thể trạng và môn thích, kế hoạch hôm nay và màn tập (lưu trên máy)
+- [x] Thư viện bài tập, yêu thích, lịch tập theo thể trạng và môn thích, kế hoạch hôm nay và màn tập (lưu theo tài khoản)
 - [x] Gợi ý sau khi ghi giấc ngủ, tâm trạng: lời nhắc, biểu đồ 7 ngày, buổi tập nhẹ hơn sau đêm ngủ ít
 - [ ] Giới thiệu lần đầu, thói quen yêu thích
 - [x] Linh vật chuyển động (chớp mắt, vẫy tay, nhảy khi chạm)
 - [x] Hình cơ 2D vẽ bằng code, nhóm cơ đã tập phát sáng
 - [ ] Bốn nhật ký và trang chính
 - [x] Tài khoản, database trên Neon, API có kiểm tra quyền sở hữu
-- [ ] Sửa bản ghi trên app, đăng nhập Google, quên mật khẩu, xóa tài khoản
+- [ ] Sửa bản ghi trên app, quên mật khẩu, xóa tài khoản
 - [ ] Lịch sử và xu hướng
 - [ ] Gợi ý AI
 - [ ] Web và deploy
@@ -190,7 +190,7 @@ bun run dev:api
 | `DATABASE_URL`                             | chuỗi kết nối Postgres (Neon)                                                      |
 | `BETTER_AUTH_SECRET`                       | khóa ký phiên đăng nhập, từ 32 ký tự                                               |
 | `BETTER_AUTH_URL`                          | địa chỉ của API                                                                    |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | tùy chọn; để trống thì tắt đăng nhập Google                                        |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | tùy chọn; để trống thì tắt. ID là client web, thêm client iPhone sau dấu phẩy      |
 | `GEMINI_API_KEY`                           | tùy chọn; để trống thì tắt AI ước lượng bữa ăn. Bản miễn phí: chỉ dùng dữ liệu thử |
 
 File `.env` không bao giờ được commit. Muốn dùng PostgreSQL trên máy thì `docker compose up -d postgres` (cổng **5434**).

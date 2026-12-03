@@ -18,7 +18,11 @@ class NutritionApi {
     throw const ApiException(ApiError.server);
   }
 
-  Future<void> addMeal(Meal meal) => _client.post('meals', meal.toInput());
+  /// The id the server gave the meal.
+  Future<String?> addMeal(Meal meal) async {
+    final body = await _client.post('meals', meal.toInput());
+    return body is Map ? body['id'] as String? : null;
+  }
 
   Future<void> updateMeal(Meal meal) =>
       _client.patch('meals/${meal.id}', meal.toInput());

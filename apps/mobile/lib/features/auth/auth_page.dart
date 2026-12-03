@@ -5,6 +5,7 @@ import '../../widgets/mascot/nori_mascot.dart';
 import '../../widgets/motion/switching.dart';
 import 'auth_api.dart';
 import 'widgets/auth_form.dart';
+import 'widgets/google_button.dart';
 
 /// The mascot greets the user above the sign-in or sign-up form.
 class AuthPage extends StatefulWidget {
@@ -55,6 +56,7 @@ class _AuthPageState extends State<AuthPage> {
                     onSignedIn: widget.onSignedIn,
                     onSwitch: () => setState(() => _signingUp = !_signingUp),
                   ),
+                  GoogleButton(api: widget.api, onSignedIn: widget.onSignedIn),
                 ],
               ),
             ),

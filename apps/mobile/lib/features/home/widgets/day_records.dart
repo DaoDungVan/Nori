@@ -10,6 +10,7 @@ import '../../exercise/widgets/exercise_form.dart';
 import '../../nutrition/meal_labels.dart';
 import '../../nutrition/models/meal.dart';
 import '../../nutrition/widgets/meal_form.dart';
+import '../../nutrition/widgets/meal_thumb.dart';
 import '../day_controller.dart';
 
 String _clock(BuildContext context, DateTime time) =>
@@ -20,7 +21,7 @@ DayRecord mealRecord(BuildContext context, DayController day, Meal meal) {
   final l10n = AppLocalizations.of(context);
   final energy = l10n.kcalValue(formatNumber(meal.caloriesKcal));
 
-  return (
+  final DayRecord record = (
     id: meal.id,
     time: meal.eatenAt,
     icon: Icons.restaurant,
@@ -34,6 +35,25 @@ DayRecord mealRecord(BuildContext context, DayController day, Meal meal) {
     ],
     form: MealForm(day: day, meal: meal),
     delete: () => day.deleteMeal(meal.id),
+    picture: null,
+  );
+  if (!meal.hasPhoto) return record;
+  return (
+    id: record.id,
+    time: record.time,
+    icon: record.icon,
+    tone: record.tone,
+    name: record.name,
+    kind: record.kind,
+    value: record.value,
+    details: record.details,
+    form: record.form,
+    delete: record.delete,
+    picture: MealThumb(
+      photos: day.photos,
+      mealId: meal.id,
+      fallback: RecordIcon(record: record),
+    ),
   );
 }
 
@@ -72,5 +92,6 @@ DayRecord workoutRecord(
     ],
     form: ExerciseForm(day: day, workout: workout),
     delete: () => day.deleteWorkout(workout.id),
+    picture: null,
   );
 }

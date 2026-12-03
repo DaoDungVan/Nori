@@ -1007,7 +1007,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get no => 'Không';
 
   @override
-  String get prefsPrivacy => 'Các câu trả lời này chỉ lưu trên máy của bạn.';
+  String get prefsPrivacy =>
+      'Các câu trả lời này được lưu theo tài khoản của bạn, để đổi máy hay cài lại vẫn còn.';
 
   @override
   String get sessionTitle => 'Đang tập';
@@ -1032,6 +1033,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get sessionFinish => 'Kết thúc buổi tập';
 
   @override
+  String sessionSaved(int minutes) {
+    return 'Đã lưu buổi tập $minutes phút.';
+  }
+
+  @override
   String get sessionNothing => 'Bạn đánh dấu ít nhất một hiệp đã tập nhé.';
 
   @override
@@ -1040,17 +1046,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get sessionLeaveAction => 'Bỏ buổi tập';
-
-  @override
-  String get sessionSaveTitle => 'Lưu buổi tập';
-
-  @override
-  String get sessionEstimate =>
-      'Calo được ước tính từ bài tập, thời gian và cân nặng của bạn.';
-
-  @override
-  String get sessionNoWeight =>
-      'Chưa có cân nặng nên buổi tập được lưu không kèm calo.';
 
   @override
   String get energyLoseMeaning => 'Ăn ít hơn mức bạn đốt.';
@@ -1151,6 +1146,17 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get planLighten => 'Chuyển sang bản nhẹ';
+
+  @override
+  String get continueWithGoogle => 'Tiếp tục với Google';
+
+  @override
+  String get errorGoogle =>
+      'Chưa đăng nhập được bằng Google. Bạn thử lại hoặc dùng email nhé.';
+
+  @override
+  String get errorAccountNotLinked =>
+      'Email này đã đăng ký bằng mật khẩu. Bạn đăng nhập bằng email và mật khẩu nhé.';
 
   @override
   String get planLightNote => 'Bản nhẹ: ít hiệp và ít phút hơn.';
@@ -1404,4 +1410,140 @@ class AppLocalizationsVi extends AppLocalizations {
   String exercisePlannedKcal(int kcal) {
     return 'Ước tính đốt khoảng $kcal kcal';
   }
+
+  @override
+  String get remindersTitle => 'Nhắc nhở';
+
+  @override
+  String get remindersEntry => 'Tập luyện, bữa ăn, giờ ngủ…';
+
+  @override
+  String get remindersAll => 'Bật tất cả';
+
+  @override
+  String get remindersPhoneOnly =>
+      'Nhắc nhở chỉ chạy trên điện thoại (Android, iPhone), bản này không bật được.';
+
+  @override
+  String get remindersDenied =>
+      'Nori chưa được phép gửi thông báo. Mở Cài đặt của điện thoại để cho phép.';
+
+  @override
+  String get remindersFailed => 'Chưa đặt được lịch nhắc. Thử lại sau.';
+
+  @override
+  String get remindersNote =>
+      'Chạm vào một dòng để đổi giờ. Điện thoại tự nhắc, kể cả khi không có mạng; giờ có thể lệch vài phút.';
+
+  @override
+  String get reminderWorkout => 'Tập luyện';
+
+  @override
+  String get reminderBreakfast => 'Bữa sáng';
+
+  @override
+  String get reminderLunch => 'Bữa trưa';
+
+  @override
+  String get reminderDinner => 'Bữa tối';
+
+  @override
+  String get reminderWater => 'Uống nước';
+
+  @override
+  String get reminderCheckIn => 'Giấc ngủ và tâm trạng';
+
+  @override
+  String get reminderBedtime => 'Giờ đi ngủ';
+
+  @override
+  String get reminderWeigh => 'Cập nhật cân nặng';
+
+  @override
+  String get reminderWorkoutBody =>
+      'Đến giờ tập rồi. Mở Nori xem buổi hôm nay.';
+
+  @override
+  String get reminderMealBody => 'Ghi lại bữa này vào Nori nhé.';
+
+  @override
+  String get reminderWaterBody => 'Nghỉ tay một chút và uống nước nhé.';
+
+  @override
+  String get reminderCheckInBody =>
+      'Đêm qua bạn ngủ thế nào, hôm nay bạn thấy sao?';
+
+  @override
+  String get reminderBedtimeBody => 'Sắp đến giờ ngủ bạn đã chọn.';
+
+  @override
+  String get reminderWeighBody =>
+      'Nếu đã cân lại, cập nhật để Nori tính cho sát.';
+
+  @override
+  String get reminderEveryDay => 'Hằng ngày';
+
+  @override
+  String get reminderSunday => 'Chủ nhật';
+
+  @override
+  String get reminderNoWorkout => 'Chưa có lịch tập để nhắc';
+
+  @override
+  String get photoTake => 'Chụp món ăn';
+
+  @override
+  String get photoChoose => 'Chọn ảnh';
+
+  @override
+  String get photoRemove => 'Bỏ ảnh';
+
+  @override
+  String get photoOfMeal => 'Ảnh bữa ăn';
+
+  @override
+  String get photoUnreadable => 'Không hiển thị được ảnh này.';
+
+  @override
+  String get photoPrivacy =>
+      'Ảnh được thu nhỏ rồi gửi cho Google (bản miễn phí) để ước lượng: Google có thể dùng và người thật có thể xem. Chỉ chụp đồ ăn, đừng để lộ người hay giấy tờ.';
+
+  @override
+  String get photoLooking => 'Đang xem ảnh…';
+
+  @override
+  String get photoNothing =>
+      'AI chưa nhận ra món nào trong ảnh. Bạn tự nhập nhé.';
+
+  @override
+  String get photoPickerFailed =>
+      'Không mở được máy ảnh hoặc ảnh. Kiểm tra quyền của Nori trong Cài đặt.';
+
+  @override
+  String get photoTooBig => 'Ảnh này quá lớn. Chọn ảnh khác nhé.';
+
+  @override
+  String get photoNotSaved =>
+      'Đã lưu bữa ăn nhưng chưa lưu được ảnh. Mở bữa ăn để thêm lại.';
+
+  @override
+  String sleepRepeat(String bed, String wake) {
+    return 'Giống lần trước ($bed – $wake)? Chạm một mức để ghi.';
+  }
+
+  @override
+  String get avatarTake => 'Chụp ảnh';
+
+  @override
+  String get avatarChange => 'Đổi ảnh đại diện';
+
+  @override
+  String get reminderComeBack => 'Lâu chưa mở Nori';
+
+  @override
+  String get reminderComeBackBody =>
+      'Mấy hôm rồi chưa gặp bạn. Ghé Nori một chút nhé.';
+
+  @override
+  String get reminderComeBackWhen => 'Sau 2, 5 và 10 ngày không mở';
 }

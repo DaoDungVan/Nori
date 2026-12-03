@@ -4,6 +4,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../../widgets/form_sheet.dart';
 import '../models/sleep.dart';
 import '../wellbeing_controller.dart';
+import 'repeat_night.dart';
 import 'run_change.dart';
 import 'sleep_form.dart';
 
@@ -37,6 +38,8 @@ class SleepRow extends StatelessWidget {
         spacing: 10,
         children: [
           Text(l10n.sleepEmpty, style: theme.textTheme.bodyLarge),
+          if (wellbeing.lastSleep case final last?)
+            RepeatNight(wellbeing: wellbeing, last: last),
           FilledButton.tonal(
             onPressed: () => _open(context, null),
             child: Text(l10n.sleepAdd),

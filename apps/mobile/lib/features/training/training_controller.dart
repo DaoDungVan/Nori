@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
+import '../reminders/reminders.dart';
 import 'models/training_prefs.dart';
 import 'storage/favourites_storage.dart';
 import 'storage/plan_storage.dart';
@@ -8,10 +11,12 @@ import 'storage/prefs_storage.dart';
 /// Favourites, today's plan and the training answers, all on the device.
 class TrainingController extends ChangeNotifier {
   TrainingController(String userId, {this._now = DateTime.now})
-    : _favourites = FavouritesStorage(userId),
+    : _userId = userId,
+      _favourites = FavouritesStorage(userId),
       _planStorage = PlanStorage(userId),
       _prefs = PrefsStorage(userId);
 
+  final String _userId;
   final DateTime Function() _now;
   final FavouritesStorage _favourites;
   final PlanStorage _planStorage;
@@ -77,10 +82,12 @@ class TrainingController extends ChangeNotifier {
   Future<void> usePlan(Iterable<int> ids, {bool light = false}) =>
       _setPlan({for (final id in ids) id: 1}, light: light);
 
-  Future<void> savePrefs(TrainingPrefs value) {
+  Future<void> savePrefs(TrainingPrefs value) async {
     prefs = value;
     _notify();
-    return _prefs.write(value);
+    await _prefs.write(value);
+    // The workout reminder follows the training days.
+    unawaited(const Reminders().sync(_userId));
   }
 
   Future<void> _setPlan(Map<int, int> items, {bool light = false}) {

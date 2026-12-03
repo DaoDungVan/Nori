@@ -1,13 +1,12 @@
 import 'dart:async';
-import 'dart:math';
 
 import 'package:flutter/material.dart';
 
 import '../../../api/api_client.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../../widgets/display_text.dart';
 import '../models/meal_guess.dart';
 import '../nutrition_api.dart';
+import 'guess_list.dart';
 
 /// Turns a sentence into a name and calories for the user to check. Shows
 /// nothing when the server does not offer it.
@@ -62,15 +61,7 @@ class _MealEstimateFieldState extends State<MealEstimateField> {
     try {
       final guesses = await _api.estimate(text);
       if (!mounted) return;
-      if (guesses.isNotEmpty) {
-        final name = guesses.map((guess) => guess.name).join(', ');
-        final total = guesses.fold(0, (sum, item) => sum + item.caloriesKcal);
-        // The limits of a meal in packages/shared.
-        widget.onGuess(
-          name.substring(0, min(name.length, 120)),
-          min(total, 10000),
-        );
-      }
+      applyGuesses(guesses, widget.onGuess);
       setState(() => _guesses = guesses);
     } on ApiException {
       if (mounted) setState(() => _failed = true);
@@ -123,12 +114,8 @@ class _MealEstimateFieldState extends State<MealEstimateField> {
             l10n.aiMealFailed,
             style: TextStyle(color: theme.colorScheme.error),
           ),
-        if (guesses != null && guesses.isEmpty) Text(l10n.aiMealNothing),
-        if (guesses != null && guesses.isNotEmpty) ...[
-          for (final guess in guesses)
-            Text(l10n.aiMealItem(guess.name, formatNumber(guess.caloriesKcal))),
-          Text(l10n.aiMealCheck, style: theme.textTheme.bodySmall),
-        ],
+        if (guesses != null)
+          GuessList(guesses: guesses, nothing: l10n.aiMealNothing),
         const Divider(),
       ],
     );

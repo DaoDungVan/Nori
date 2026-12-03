@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Remembers the chosen look on this device.
+import '../../sync/changes.dart';
+
+/// Remembers the chosen look.
 class ThemeStorage {
   const ThemeStorage();
 
@@ -17,5 +19,6 @@ class ThemeStorage {
   Future<void> write(ThemeMode mode) async {
     final preferences = await SharedPreferences.getInstance();
     await preferences.setString(_key, mode.name);
+    Changes.tell(Setting.theme);
   }
 }

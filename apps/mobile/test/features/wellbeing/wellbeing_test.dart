@@ -83,6 +83,28 @@ void main() {
     expect(find.text('Giấc ngủ: 23:00 – 07:00'), findsOneWidget);
   });
 
+  testWidgets('repeats the last night with one tap', (tester) async {
+    final now = DateTime.now();
+    DateTime at(int daysAgo, int hour) =>
+        DateTime(now.year, now.month, now.day - daysAgo, hour);
+    final server = FakeServer()
+      ..sleeps.add({
+        'id': 's1',
+        'bedAt': at(2, 23).toUtc().toIso8601String(),
+        'wokeAt': at(1, 6).toUtc().toIso8601String(),
+        'quality': 3,
+      });
+    await _open(tester, server);
+
+    expect(find.textContaining('23:00 – 06:00'), findsOneWidget);
+    await _tap(tester, find.byKey(const ValueKey('repeat-4')));
+
+    final saved = Sleep.fromJson(server.sleeps.last);
+    expect(saved.bedAt, at(1, 23));
+    expect(saved.wokeAt, at(0, 6));
+    expect(saved.quality, 4);
+  });
+
   testWidgets('a failure stays in its card and can be retried', (tester) async {
     final server = FakeServer()..failing.add('moods');
     await _open(tester, server);

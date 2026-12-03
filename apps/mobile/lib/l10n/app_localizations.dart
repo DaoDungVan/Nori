@@ -1879,7 +1879,7 @@ abstract class AppLocalizations {
   /// No description provided for @prefsPrivacy.
   ///
   /// In vi, this message translates to:
-  /// **'Các câu trả lời này chỉ lưu trên máy của bạn.'**
+  /// **'Các câu trả lời này được lưu theo tài khoản của bạn, để đổi máy hay cài lại vẫn còn.'**
   String get prefsPrivacy;
 
   /// No description provided for @sessionTitle.
@@ -1918,6 +1918,12 @@ abstract class AppLocalizations {
   /// **'Kết thúc buổi tập'**
   String get sessionFinish;
 
+  /// No description provided for @sessionSaved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lưu buổi tập {minutes} phút.'**
+  String sessionSaved(int minutes);
+
   /// No description provided for @sessionNothing.
   ///
   /// In vi, this message translates to:
@@ -1935,24 +1941,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Bỏ buổi tập'**
   String get sessionLeaveAction;
-
-  /// No description provided for @sessionSaveTitle.
-  ///
-  /// In vi, this message translates to:
-  /// **'Lưu buổi tập'**
-  String get sessionSaveTitle;
-
-  /// No description provided for @sessionEstimate.
-  ///
-  /// In vi, this message translates to:
-  /// **'Calo được ước tính từ bài tập, thời gian và cân nặng của bạn.'**
-  String get sessionEstimate;
-
-  /// No description provided for @sessionNoWeight.
-  ///
-  /// In vi, this message translates to:
-  /// **'Chưa có cân nặng nên buổi tập được lưu không kèm calo.'**
-  String get sessionNoWeight;
 
   /// No description provided for @energyLoseMeaning.
   ///
@@ -2121,6 +2109,24 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Chuyển sang bản nhẹ'**
   String get planLighten;
+
+  /// No description provided for @continueWithGoogle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếp tục với Google'**
+  String get continueWithGoogle;
+
+  /// No description provided for @errorGoogle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa đăng nhập được bằng Google. Bạn thử lại hoặc dùng email nhé.'**
+  String get errorGoogle;
+
+  /// No description provided for @errorAccountNotLinked.
+  ///
+  /// In vi, this message translates to:
+  /// **'Email này đã đăng ký bằng mật khẩu. Bạn đăng nhập bằng email và mật khẩu nhé.'**
+  String get errorAccountNotLinked;
 
   /// No description provided for @planLightNote.
   ///
@@ -2547,6 +2553,252 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Ước tính đốt khoảng {kcal} kcal'**
   String exercisePlannedKcal(int kcal);
+
+  /// No description provided for @remindersTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhắc nhở'**
+  String get remindersTitle;
+
+  /// No description provided for @remindersEntry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tập luyện, bữa ăn, giờ ngủ…'**
+  String get remindersEntry;
+
+  /// No description provided for @remindersAll.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bật tất cả'**
+  String get remindersAll;
+
+  /// No description provided for @remindersPhoneOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhắc nhở chỉ chạy trên điện thoại (Android, iPhone), bản này không bật được.'**
+  String get remindersPhoneOnly;
+
+  /// No description provided for @remindersDenied.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nori chưa được phép gửi thông báo. Mở Cài đặt của điện thoại để cho phép.'**
+  String get remindersDenied;
+
+  /// No description provided for @remindersFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa đặt được lịch nhắc. Thử lại sau.'**
+  String get remindersFailed;
+
+  /// No description provided for @remindersNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạm vào một dòng để đổi giờ. Điện thoại tự nhắc, kể cả khi không có mạng; giờ có thể lệch vài phút.'**
+  String get remindersNote;
+
+  /// No description provided for @reminderWorkout.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tập luyện'**
+  String get reminderWorkout;
+
+  /// No description provided for @reminderBreakfast.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bữa sáng'**
+  String get reminderBreakfast;
+
+  /// No description provided for @reminderLunch.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bữa trưa'**
+  String get reminderLunch;
+
+  /// No description provided for @reminderDinner.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bữa tối'**
+  String get reminderDinner;
+
+  /// No description provided for @reminderWater.
+  ///
+  /// In vi, this message translates to:
+  /// **'Uống nước'**
+  String get reminderWater;
+
+  /// No description provided for @reminderCheckIn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giấc ngủ và tâm trạng'**
+  String get reminderCheckIn;
+
+  /// No description provided for @reminderBedtime.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giờ đi ngủ'**
+  String get reminderBedtime;
+
+  /// No description provided for @reminderWeigh.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cập nhật cân nặng'**
+  String get reminderWeigh;
+
+  /// No description provided for @reminderWorkoutBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đến giờ tập rồi. Mở Nori xem buổi hôm nay.'**
+  String get reminderWorkoutBody;
+
+  /// No description provided for @reminderMealBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi lại bữa này vào Nori nhé.'**
+  String get reminderMealBody;
+
+  /// No description provided for @reminderWaterBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghỉ tay một chút và uống nước nhé.'**
+  String get reminderWaterBody;
+
+  /// No description provided for @reminderCheckInBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đêm qua bạn ngủ thế nào, hôm nay bạn thấy sao?'**
+  String get reminderCheckInBody;
+
+  /// No description provided for @reminderBedtimeBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sắp đến giờ ngủ bạn đã chọn.'**
+  String get reminderBedtimeBody;
+
+  /// No description provided for @reminderWeighBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nếu đã cân lại, cập nhật để Nori tính cho sát.'**
+  String get reminderWeighBody;
+
+  /// No description provided for @reminderEveryDay.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hằng ngày'**
+  String get reminderEveryDay;
+
+  /// No description provided for @reminderSunday.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chủ nhật'**
+  String get reminderSunday;
+
+  /// No description provided for @reminderNoWorkout.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có lịch tập để nhắc'**
+  String get reminderNoWorkout;
+
+  /// No description provided for @photoTake.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chụp món ăn'**
+  String get photoTake;
+
+  /// No description provided for @photoChoose.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn ảnh'**
+  String get photoChoose;
+
+  /// No description provided for @photoRemove.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bỏ ảnh'**
+  String get photoRemove;
+
+  /// No description provided for @photoOfMeal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ảnh bữa ăn'**
+  String get photoOfMeal;
+
+  /// No description provided for @photoUnreadable.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không hiển thị được ảnh này.'**
+  String get photoUnreadable;
+
+  /// No description provided for @photoPrivacy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ảnh được thu nhỏ rồi gửi cho Google (bản miễn phí) để ước lượng: Google có thể dùng và người thật có thể xem. Chỉ chụp đồ ăn, đừng để lộ người hay giấy tờ.'**
+  String get photoPrivacy;
+
+  /// No description provided for @photoLooking.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang xem ảnh…'**
+  String get photoLooking;
+
+  /// No description provided for @photoNothing.
+  ///
+  /// In vi, this message translates to:
+  /// **'AI chưa nhận ra món nào trong ảnh. Bạn tự nhập nhé.'**
+  String get photoNothing;
+
+  /// No description provided for @photoPickerFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không mở được máy ảnh hoặc ảnh. Kiểm tra quyền của Nori trong Cài đặt.'**
+  String get photoPickerFailed;
+
+  /// No description provided for @photoTooBig.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ảnh này quá lớn. Chọn ảnh khác nhé.'**
+  String get photoTooBig;
+
+  /// No description provided for @photoNotSaved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lưu bữa ăn nhưng chưa lưu được ảnh. Mở bữa ăn để thêm lại.'**
+  String get photoNotSaved;
+
+  /// No description provided for @sleepRepeat.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giống lần trước ({bed} – {wake})? Chạm một mức để ghi.'**
+  String sleepRepeat(String bed, String wake);
+
+  /// No description provided for @avatarTake.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chụp ảnh'**
+  String get avatarTake;
+
+  /// No description provided for @avatarChange.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đổi ảnh đại diện'**
+  String get avatarChange;
+
+  /// No description provided for @reminderComeBack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lâu chưa mở Nori'**
+  String get reminderComeBack;
+
+  /// No description provided for @reminderComeBackBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mấy hôm rồi chưa gặp bạn. Ghé Nori một chút nhé.'**
+  String get reminderComeBackBody;
+
+  /// No description provided for @reminderComeBackWhen.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sau 2, 5 và 10 ngày không mở'**
+  String get reminderComeBackWhen;
 }
 
 class _AppLocalizationsDelegate

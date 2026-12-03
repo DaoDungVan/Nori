@@ -1,15 +1,26 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 
+import '../../../api/api_client.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../widgets/form_sheet.dart';
 import '../../../widgets/number_field.dart';
 import '../../home/day_controller.dart';
 import '../meal_labels.dart';
 import '../models/meal.dart';
+import '../photo_picker.dart';
 import 'meal_estimate_field.dart';
+import 'meal_photo_field.dart';
 
 class MealForm extends StatefulWidget {
-  const MealForm({required this.day, this.meal, this.initialType, super.key});
+  const MealForm({
+    required this.day,
+    this.meal,
+    this.initialType,
+    this.picker = const PhotoPicker(),
+    super.key,
+  });
 
   final DayController day;
 
@@ -18,6 +29,7 @@ class MealForm extends StatefulWidget {
 
   /// Preselected for a new meal; null picks by the time of day.
   final MealType? initialType;
+  final PhotoPicker picker;
 
   @override
   State<MealForm> createState() => _MealFormState();
@@ -33,6 +45,15 @@ class _MealFormState extends State<MealForm> {
       widget.initialType ??
       mealTypeAt(DateTime.now().hour);
 
+  /// A new picture to send, or the saved one to drop.
+  Uint8List? _photo;
+  bool _photoRemoved = false;
+
+  void _fill(String name, int kcal) {
+    _name.text = name;
+    _calories.text = '$kcal';
+  }
+
   @override
   void dispose() {
     _name.dispose();
@@ -40,7 +61,11 @@ class _MealFormState extends State<MealForm> {
     super.dispose();
   }
 
-  Future<void> _save() {
+  Future<void> _save() async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final photo = _photo;
+    final removed = _photoRemoved;
     final old = widget.meal;
     final meal = Meal(
       id: old?.id ?? '',
@@ -50,7 +75,26 @@ class _MealFormState extends State<MealForm> {
       eatenAt: old?.eatenAt ?? widget.day.timeForNewRecord(),
       note: old?.note,
     );
-    return old == null ? widget.day.addMeal(meal) : widget.day.updateMeal(meal);
+    final day = widget.day;
+    final String? id;
+    if (old == null) {
+      id = await day.addMeal(meal);
+    } else {
+      await day.updateMeal(meal);
+      id = old.id;
+    }
+    if (id == null || (photo == null && !removed)) return;
+    try {
+      if (photo != null) {
+        await day.photos.save(id, photo);
+      } else if (old?.hasPhoto ?? false) {
+        await day.photos.delete(id);
+      }
+      await day.load();
+    } on ApiException {
+      // The meal is saved; saving the form again would record it twice.
+      messenger.showSnackBar(SnackBar(content: Text(l10n.photoNotSaved)));
+    }
   }
 
   @override
@@ -60,13 +104,18 @@ class _MealFormState extends State<MealForm> {
       title: widget.meal == null ? l10n.newMealTitle : l10n.editMealTitle,
       onSubmit: _save,
       children: [
-        MealEstimateField(
+        MealPhotoField(
           client: widget.day.client,
-          onGuess: (name, kcal) {
-            _name.text = name;
-            _calories.text = '$kcal';
+          photos: widget.day.photos,
+          picker: widget.picker,
+          savedFor: (widget.meal?.hasPhoto ?? false) ? widget.meal!.id : null,
+          onChanged: (bytes) {
+            _photo = bytes;
+            _photoRemoved = bytes == null;
           },
+          onGuess: _fill,
         ),
+        MealEstimateField(client: widget.day.client, onGuess: _fill),
         TextFormField(
           controller: _name,
           decoration: InputDecoration(

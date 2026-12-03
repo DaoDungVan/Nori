@@ -29,8 +29,10 @@ class SleepForm extends StatefulWidget {
 }
 
 class _SleepFormState extends State<SleepForm> {
-  late TimeOfDay _bed = _timeOf(widget.sleep?.bedAt, 23);
-  late TimeOfDay _wake = _timeOf(widget.sleep?.wokeAt, 7);
+  /// A new night starts from the times of the last one.
+  late final Sleep? _from = widget.sleep ?? widget.wellbeing.lastSleep;
+  late TimeOfDay _bed = _timeOf(_from?.bedAt.toLocal(), 23);
+  late TimeOfDay _wake = _timeOf(_from?.wokeAt.toLocal(), 7);
   late int _quality = widget.sleep?.quality ?? 3;
 
   /// The day it was opened for, even if another is shown meanwhile.
@@ -40,28 +42,15 @@ class _SleepFormState extends State<SleepForm> {
       ? TimeOfDay(hour: fallbackHour, minute: 0)
       : TimeOfDay.fromDateTime(time);
 
-  DateTime _on(int dayOffset, TimeOfDay time) => DateTime(
-    _day.year,
-    _day.month,
-    _day.day + dayOffset,
-    time.hour,
-    time.minute,
+  Future<void> _save() => widget.wellbeing.saveSleep(
+    Sleep.onNight(
+      _day,
+      bed: (_bed.hour, _bed.minute),
+      wake: (_wake.hour, _wake.minute),
+      quality: _quality,
+      id: widget.sleep?.id ?? '',
+    ),
   );
-
-  Future<void> _save() {
-    final woke = _on(0, _wake);
-    final sameDay = _on(0, _bed);
-    // A bed time that is not before waking was the evening before.
-    final bed = sameDay.isBefore(woke) ? sameDay : _on(-1, _bed);
-    return widget.wellbeing.saveSleep(
-      Sleep(
-        id: widget.sleep?.id ?? '',
-        bedAt: bed,
-        wokeAt: woke,
-        quality: _quality,
-      ),
-    );
-  }
 
   Widget _time(
     String label,
