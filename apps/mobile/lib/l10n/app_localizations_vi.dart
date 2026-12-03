@@ -1069,8 +1069,9 @@ class AppLocalizationsVi extends AppLocalizations {
       'Bạn ngủ đủ 7 giờ, mức người lớn được khuyên mỗi đêm.';
 
   @override
-  String get adviceShortTonight =>
-      'Ít hơn 7 giờ, mức người lớn được khuyên ngủ mỗi đêm. Tối nay thử đi ngủ sớm hơn 30 phút.';
+  String adviceShortTonight(String wake, String bed) {
+    return 'Ít hơn 7 giờ, mức người lớn được khuyên ngủ mỗi đêm. Nếu mai vẫn dậy lúc $wake, tối nay thử đi ngủ trước $bed.';
+  }
 
   @override
   String get adviceShort =>
@@ -1143,6 +1144,13 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get planShowLight => 'Xem bản nhẹ';
+
+  @override
+  String get tiredToday =>
+      'Đêm qua bạn ngủ ít hoặc không ngon, hôm nay nên tập nhẹ hơn.';
+
+  @override
+  String get planLighten => 'Chuyển sang bản nhẹ';
 
   @override
   String get planLightNote => 'Bản nhẹ: ít hiệp và ít phút hơn.';

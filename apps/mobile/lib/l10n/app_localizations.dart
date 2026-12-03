@@ -1981,8 +1981,8 @@ abstract class AppLocalizations {
   /// No description provided for @adviceShortTonight.
   ///
   /// In vi, this message translates to:
-  /// **'Ít hơn 7 giờ, mức người lớn được khuyên ngủ mỗi đêm. Tối nay thử đi ngủ sớm hơn 30 phút.'**
-  String get adviceShortTonight;
+  /// **'Ít hơn 7 giờ, mức người lớn được khuyên ngủ mỗi đêm. Nếu mai vẫn dậy lúc {wake}, tối nay thử đi ngủ trước {bed}.'**
+  String adviceShortTonight(String wake, String bed);
 
   /// No description provided for @adviceShort.
   ///
@@ -2109,6 +2109,18 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Xem bản nhẹ'**
   String get planShowLight;
+
+  /// No description provided for @tiredToday.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đêm qua bạn ngủ ít hoặc không ngon, hôm nay nên tập nhẹ hơn.'**
+  String get tiredToday;
+
+  /// No description provided for @planLighten.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chuyển sang bản nhẹ'**
+  String get planLighten;
 
   /// No description provided for @planLightNote.
   ///

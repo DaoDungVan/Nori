@@ -15,6 +15,7 @@ import '../../session_math.dart';
 import '../../session_record.dart';
 import '../../training_controller.dart';
 import '../training_labels.dart';
+import '../warning_text.dart';
 import 'finish_form.dart';
 import 'session_bar.dart';
 import 'session_tile.dart';
@@ -178,7 +179,10 @@ class _SessionPageState extends State<SessionPage> {
                           _tick(exercise, part, ticked),
                     ),
                   ),
-                Text(l10n.exerciseStop, style: theme.textTheme.bodySmall),
+                WarningText(
+                  l10n.exerciseStop,
+                  style: theme.textTheme.bodySmall,
+                ),
               ],
             ),
           ),

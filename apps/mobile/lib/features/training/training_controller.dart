@@ -34,8 +34,10 @@ class TrainingController extends ChangeNotifier {
   /// Whether today's plan is the easier version.
   bool get light => _current && _plan.light;
 
-  /// The answers as they apply to today's plan.
-  TrainingPrefs? get planPrefs => light ? prefs?.eased() : prefs;
+  /// The answers as they apply to today's plan. Without answers an easier
+  /// plan starts from what a beginner gets.
+  TrainingPrefs? get planPrefs =>
+      light ? (prefs ?? TrainingPrefs.beginner).eased() : prefs;
 
   Future<void> load() async {
     try {
@@ -59,8 +61,13 @@ class TrainingController extends ChangeNotifier {
   }
 
   /// Adding an exercise twice raises its count.
-  Future<void> add(int id) =>
-      _setPlan({...plan, id: (plan[id] ?? 0) + 1}, light: light);
+  /// A plan begun on a tired day starts as the easier version.
+  Future<void> add(int id, {bool tired = false}) => _setPlan({
+    ...plan,
+    id: (plan[id] ?? 0) + 1,
+  }, light: plan.isEmpty ? tired : light);
+
+  Future<void> lighten() => _setPlan(plan, light: true);
 
   Future<void> remove(int id) => _setPlan({...plan}..remove(id), light: light);
 

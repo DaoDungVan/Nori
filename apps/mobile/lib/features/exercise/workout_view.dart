@@ -46,14 +46,18 @@ class WorkoutView extends StatelessWidget {
       children: [
         ListenableBuilder(
           listenable: wellbeing,
-          builder: (context, _) => TrainingCard(
-            training: training,
-            api: api,
-            tired: day.isToday && isTired(wellbeing.sleep),
-          ),
+          builder: (context, _) {
+            final tired = day.isToday && isTired(wellbeing.sleep);
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 12,
+              children: [
+                TrainingCard(training: training, api: api, tired: tired),
+                PlanCard(training: training, day: day, api: api, tired: tired),
+              ],
+            );
+          },
         ),
-        const SizedBox(height: 12),
-        PlanCard(training: training, day: day, api: api),
         const SizedBox(height: 24),
         CountingNumber(
           value: day.activeMinutes,

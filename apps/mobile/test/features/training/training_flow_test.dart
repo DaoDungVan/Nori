@@ -104,6 +104,31 @@ void main() {
     expect(find.text('Bắt đầu tập'), findsNothing, reason: 'plan cleared');
   });
 
+  testWidgets('trains lighter after a short night', (tester) async {
+    final now = DateTime.now();
+    final woke = DateTime(now.year, now.month, now.day, 5);
+    final server = FakeServer()
+      ..sleeps.add({
+        'id': 's1',
+        'bedAt': woke.subtract(const Duration(hours: 4)).toIso8601String(),
+        'wokeAt': woke.toIso8601String(),
+        'quality': 1,
+      });
+    await _open(tester, server);
+    const note = 'Đêm qua bạn ngủ ít hoặc không ngon, hôm nay nên tập nhẹ hơn.';
+    expect(find.text(note), findsOneWidget);
+
+    await _tap(tester, find.textContaining('Xem tất cả'));
+    await _tap(tester, find.text('Đi bộ nhanh'));
+    expect(find.text(note), findsOneWidget);
+    await _tap(tester, find.text('Thêm vào kế hoạch hôm nay'));
+    await _tap(tester, find.byType(BackButton));
+    await _tap(tester, find.byType(BackButton));
+
+    expect(find.text('10 phút'), findsOneWidget, reason: '15 when rested');
+    expect(find.text('Chuyển sang bản nhẹ'), findsNothing);
+  });
+
   testWidgets('builds no schedule when advice is needed', (tester) async {
     await _open(tester, FakeServer());
     await _answer(tester, safety: 'Có');

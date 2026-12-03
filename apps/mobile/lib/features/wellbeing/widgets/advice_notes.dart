@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../l10n/app_localizations.dart';
 import '../advice.dart';
 import '../models/sleep.dart';
+import 'sleep_form.dart';
 
 /// What Nori has to say about the night and the past days.
 class AdviceNotes extends StatelessWidget {
@@ -29,7 +30,15 @@ class AdviceNotes extends StatelessWidget {
         if (sleep.length >= advisedSleep)
           l10n.adviceEnough
         else
-          today ? l10n.adviceShortTonight : l10n.adviceShort,
+          // Counted back from when they got up, not from last night.
+          today
+              ? l10n.adviceShortTonight(
+                  clockText(TimeOfDay.fromDateTime(sleep.wokeAt)),
+                  clockText(
+                    TimeOfDay.fromDateTime(sleep.wokeAt.subtract(advisedSleep)),
+                  ),
+                )
+              : l10n.adviceShort,
         if (today && isTired(sleep)) l10n.adviceLighter,
       ],
       if (lowDays(week) >= lowDaysToMention) l10n.adviceTalk,

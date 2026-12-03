@@ -15,6 +15,7 @@ import '../motion/motion_figure.dart';
 import '../session_math.dart';
 import '../training_controller.dart';
 import 'training_labels.dart';
+import 'warning_text.dart';
 
 /// How to do one exercise, which muscles work and what it loads.
 class ExercisePage extends StatelessWidget {
@@ -22,6 +23,7 @@ class ExercisePage extends StatelessWidget {
     required this.training,
     required this.exercise,
     required this.api,
+    this.tired = false,
     super.key,
   });
 
@@ -29,10 +31,13 @@ class ExercisePage extends StatelessWidget {
   final CatalogExercise exercise;
   final ApiClient api;
 
+  /// Last night was short or poor.
+  final bool tired;
+
   Future<void> _add(BuildContext context) async {
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
-    await training.add(exercise.id);
+    await training.add(exercise.id, tired: tired);
     messenger.showSnackBar(SnackBar(content: Text(l10n.addedToToday)));
   }
 
@@ -52,6 +57,10 @@ class ExercisePage extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                if (tired) ...[
+                  Text(l10n.tiredToday, style: theme.textTheme.titleSmall),
+                  const SizedBox(height: 12),
+                ],
                 if (exerciseMotions[exercise.id] case final motion?) ...[
                   MotionFigure(motion: motion, label: l10n.motionLabel(name)),
                   Text(
@@ -66,7 +75,7 @@ class ExercisePage extends StatelessWidget {
                 _Calories(api: api, exercise: exercise),
                 if (exerciseAvoid(l10n, exercise.id) case final avoid?) ...[
                   const SizedBox(height: 8),
-                  Text(avoid),
+                  WarningText(avoid),
                 ],
                 const SizedBox(height: 16),
                 BodyFigure(
@@ -80,7 +89,7 @@ class ExercisePage extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 if (exercise.strains.isNotEmpty)
-                  Text(
+                  WarningText(
                     l10n.exerciseStrains(
                       [
                         for (final area in exercise.strains)
@@ -88,7 +97,11 @@ class ExercisePage extends StatelessWidget {
                       ].join(', '),
                     ),
                   ),
-                Text(l10n.exerciseStop, style: theme.textTheme.bodySmall),
+                const SizedBox(height: 4),
+                WarningText(
+                  l10n.exerciseStop,
+                  style: theme.textTheme.bodySmall,
+                ),
                 const SizedBox(height: 16),
                 FilledButton.icon(
                   onPressed: () => _add(context),

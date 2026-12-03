@@ -50,6 +50,7 @@ class TrainingCard extends StatelessWidget {
                   if (!training.loaded)
                     const Center(child: CircularProgressIndicator())
                   else if (prefs == null) ...[
+                    if (tired) Text(l10n.tiredToday),
                     Text(l10n.planIntro),
                     FilledButton(
                       onPressed: () =>
@@ -69,7 +70,7 @@ class TrainingCard extends StatelessWidget {
                   OutlinedButton.icon(
                     onPressed: () => _push(
                       context,
-                      LibraryPage(training: training, api: api),
+                      LibraryPage(training: training, api: api, tired: tired),
                     ),
                     icon: const Icon(Icons.menu_book_outlined),
                     label: Text(l10n.libraryCount(exerciseCatalog.length)),

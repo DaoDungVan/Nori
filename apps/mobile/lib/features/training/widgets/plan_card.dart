@@ -17,12 +17,16 @@ class PlanCard extends StatelessWidget {
     required this.training,
     required this.day,
     required this.api,
+    this.tired = false,
     super.key,
   });
 
   final TrainingController training;
   final DayController day;
   final ApiClient api;
+
+  /// Last night was short or poor.
+  final bool tired;
 
   Future<void> _clear(BuildContext context) async {
     final l10n = AppLocalizations.of(context);
@@ -55,6 +59,21 @@ class PlanCard extends StatelessWidget {
               child: Text(l10n.todayPlanEmpty),
             )
           else ...[
+            if (tired && !training.light)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: 6,
+                  children: [
+                    Text(l10n.tiredToday),
+                    FilledButton.tonal(
+                      onPressed: training.lighten,
+                      child: Text(l10n.planLighten),
+                    ),
+                  ],
+                ),
+              ),
             if (training.light)
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
