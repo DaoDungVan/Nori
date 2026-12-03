@@ -1,9 +1,14 @@
 import { z } from 'zod'
+import { mealPhotoSchema } from './photo'
 
-/** What the user says they ate or drank. Nothing else is sent to the model. */
-export const mealEstimateInputSchema = z.strictObject({
-  text: z.string().trim().min(3).max(300),
-})
+/**
+ * What the user says they ate or drank, or a picture of it. Nothing else is
+ * sent to the model.
+ */
+export const mealEstimateInputSchema = z.union([
+  z.strictObject({ text: z.string().trim().min(3).max(300) }),
+  mealPhotoSchema,
+])
 
 /** A model's guess, shown for the user to change before saving. */
 export const mealEstimateSchema = z.object({

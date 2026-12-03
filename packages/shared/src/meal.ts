@@ -19,7 +19,7 @@ export const mealUpdateSchema = z
   .partial()
   .refine((value) => Object.keys(value).length > 0, 'Nothing to update')
 
-export const mealSchema = z.object({ id: z.uuid(), ...fields })
+export const mealSchema = z.object({ id: z.uuid(), ...fields, hasPhoto: z.boolean() })
 
 export type MealInput = z.infer<typeof mealInputSchema>
 export type MealUpdate = z.infer<typeof mealUpdateSchema>

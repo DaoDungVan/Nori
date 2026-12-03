@@ -7,6 +7,7 @@ import {
   integer,
   pgEnum,
   pgTable,
+  primaryKey,
   real,
   text,
   timestamp,
@@ -109,6 +110,42 @@ export const mealLog = pgTable(
   (table) => [
     index('meal_log_user_time_idx').on(table.userId, table.eatenAt),
     check('meal_log_calories_check', sql`${table.caloriesKcal} between 0 and 10000`),
+  ],
+)
+
+/** One small picture of a meal, as base64. It goes when the meal goes. */
+export const mealPhoto = pgTable(
+  'meal_photo',
+  {
+    mealId: uuid('meal_id')
+      .primaryKey()
+      .references(() => mealLog.id, { onDelete: 'cascade' }),
+    userId: ownerId(),
+    imageBase64: text('image_base64').notNull(),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (table) => [
+    index('meal_photo_user_idx').on(table.userId),
+    // PHOTO_MAX_LENGTH in packages/shared.
+    check('meal_photo_size_check', sql`char_length(${table.imageBase64}) <= 2800000`),
+  ],
+)
+
+/** What the app keeps for an account, one row per kind. Shapes: packages/shared. */
+export const userSetting = pgTable(
+  'user_setting',
+  {
+    userId: ownerId(),
+    key: text('key').notNull(),
+    /** JSON text. */
+    value: text('value').notNull(),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.userId, table.key] }),
+    check('user_setting_size_check', sql`char_length(${table.value}) <= 2900000`),
   ],
 )
 
