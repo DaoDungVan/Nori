@@ -1295,4 +1295,33 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get goalConfirmMale => 'Tôi không có rối loạn ăn uống.';
+
+  @override
+  String get aiMealLabel => 'Bạn đã ăn uống gì?';
+
+  @override
+  String get aiMealHint => 'Ví dụ: 1 tô bún bò, 1 ly cà phê sữa';
+
+  @override
+  String get aiMealButton => 'Để AI ước lượng calo';
+
+  @override
+  String get aiMealPrivacy =>
+      'Câu bạn gõ được gửi cho Google (bản miễn phí): Google có thể dùng để cải thiện sản phẩm và người thật có thể đọc. Đừng ghi thông tin cá nhân.';
+
+  @override
+  String aiMealItem(String name, String value) {
+    return '$name: khoảng $value kcal';
+  }
+
+  @override
+  String get aiMealCheck =>
+      'AI ước lượng, có thể sai. Bạn xem và sửa rồi hãy lưu.';
+
+  @override
+  String get aiMealNothing =>
+      'Nori chưa nhận ra món nào. Bạn thử viết rõ hơn hoặc tự nhập bên dưới.';
+
+  @override
+  String get aiMealFailed => 'Chưa ước lượng được. Bạn tự nhập bên dưới nhé.';
 }

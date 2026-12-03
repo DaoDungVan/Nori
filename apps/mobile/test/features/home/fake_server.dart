@@ -39,6 +39,10 @@ class FakeServer {
   /// Routes that answer with a server error.
   final failing = <String>{};
 
+  /// What the meal estimate route answers.
+  bool canEstimate = false;
+  List<Map<String, Object?>> guesses = const [];
+
   late final client = MockClient(handle);
 
   Future<http.Response> handle(http.Request request) async {
@@ -50,6 +54,13 @@ class FakeServer {
     if (failing.contains(resource)) return _json({}, 500);
     if (resource == 'nutrition-goal') return _goal(request);
     if (resource == 'body-profile') return _profile(request);
+    if (resource == 'meal-estimate') {
+      return _json(
+        request.method == 'GET'
+            ? {'available': canEstimate}
+            : {'items': guesses},
+      );
+    }
 
     final records = switch (resource) {
       'meals' => meals,

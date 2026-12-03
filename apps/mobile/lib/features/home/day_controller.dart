@@ -9,10 +9,12 @@ import '../nutrition/nutrition_api.dart';
 
 /// The records of the shown day, shared by the screens that show them.
 class DayController extends ChangeNotifier {
-  DayController(ApiClient client, {required this.onUnauthorized})
+  DayController(this.client, {required this.onUnauthorized})
     : _nutrition = NutritionApi(client),
       _exercises = ExerciseApi(client);
 
+  /// For what is asked outside the records of a day.
+  final ApiClient client;
   final NutritionApi _nutrition;
   final ExerciseApi _exercises;
   final VoidCallback onUnauthorized;
