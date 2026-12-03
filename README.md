@@ -225,7 +225,7 @@ Không cần máy Mac. `codemagic.yaml` ở thư mục gốc build file iOS và 
 - Trong App Store Connect: tạo app với Bundle ID `com.daodungvan.nori`.
 - Không đưa file `.p8`, khóa chứng chỉ hay địa chỉ server vào repo.
 
-Chưa build lần nào.
+Bước **Publishing** phải báo đã tải file `.ipa` lên; build xanh mà ghi `No artifacts were found` thì chưa có gì trên TestFlight.
 
 ### App
 
