@@ -50,14 +50,16 @@ class SleepRow extends StatelessWidget {
         '${clockText(TimeOfDay.fromDateTime(sleep.wokeAt))}';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 6,
       children: [
         Text(
           '${sleepLength(l10n, sleep.length)} · '
           '${qualityLabel(l10n, sleep.quality)}',
           style: theme.textTheme.titleSmall,
         ),
-        Text('${l10n.sleepTitle}: $times', style: theme.textTheme.bodySmall),
+        Text('${l10n.sleepTitle}: $times', style: theme.textTheme.bodyMedium),
         Wrap(
+          spacing: 8,
           children: [
             TextButton(
               onPressed: () => _open(context, sleep),
