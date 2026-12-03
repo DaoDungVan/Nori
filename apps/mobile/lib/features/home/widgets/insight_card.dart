@@ -52,7 +52,7 @@ class InsightCard extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Text(
-                '${l10n.seeBody} →',
+                l10n.seeBody,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: theme.colorScheme.primary,
                 ),
