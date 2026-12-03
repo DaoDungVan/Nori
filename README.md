@@ -220,7 +220,7 @@ Chỉ deploy khi chủ repo đồng ý.
 
 ### Bản iPhone qua Codemagic và TestFlight
 
-Không cần máy Mac. `codemagic.yaml` ở thư mục gốc build file iOS và tải lên TestFlight cho người thử nội bộ, chạy bằng tay trong Codemagic.
+Không cần máy Mac. `codemagic.yaml` ở thư mục gốc build file iOS và tải lên TestFlight, chạy bằng tay trong Codemagic. Người thử nội bộ dùng được ngay; người thử bên ngoài phải chờ Apple duyệt (Beta App Review).
 
 - Trong Codemagic: thêm key App Store Connect ở Developer Portal với tên `Nori`; tạo nhóm biến `nori_ios` gồm `CERTIFICATE_PRIVATE_KEY` và `API_URL`, đánh dấu cả hai là bí mật.
 - Trong App Store Connect: tạo app với Bundle ID `com.daodungvan.nori`.
