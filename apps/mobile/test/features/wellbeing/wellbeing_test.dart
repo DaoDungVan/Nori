@@ -80,7 +80,7 @@ void main() {
     expect(night.wokeAt.day, DateTime.now().day);
     expect(night.quality, 4);
     expect(find.text('8 giờ · Ngon'), findsOneWidget);
-    expect(find.text('Giấc ngủ: 23:00 → 07:00'), findsOneWidget);
+    expect(find.text('Giấc ngủ: 23:00 – 07:00'), findsOneWidget);
   });
 
   testWidgets('a failure stays in its card and can be retried', (tester) async {

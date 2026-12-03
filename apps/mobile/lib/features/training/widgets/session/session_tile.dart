@@ -6,6 +6,7 @@ import '../../catalog/exercise_text.dart';
 import '../../models/catalog_exercise.dart';
 import '../../motion/exercise_motions.dart';
 import '../../motion/motion_figure.dart';
+import '../warning_text.dart';
 
 /// One exercise of the running session, with a chip for each set.
 class SessionTile extends StatelessWidget {
@@ -58,7 +59,7 @@ class SessionTile extends StatelessWidget {
             if (kcal case final value?) Text(l10n.exercisePlannedKcal(value)),
             Text(how, style: theme.textTheme.bodySmall),
             if (exerciseAvoid(l10n, exercise.id) case final avoid?)
-              Text(avoid, style: theme.textTheme.bodySmall),
+              WarningText(avoid, style: theme.textTheme.bodySmall),
             Wrap(
               spacing: 8,
               runSpacing: 4,

@@ -75,7 +75,7 @@ Dashboard và check-in nhanh; bốn nhật ký (sửa, xóa được); lịch s�
 - Thư viện 39 bài (đi bộ, chạy, đạp xe, bơi, hít đất và bài không cần tạ, tạ và máy, thể thao, yoga) là **dữ liệu mẫu** trong app. Độ nặng (MET) là giá trị gần đúng theo Compendium of Physical Activities 2011, chưa đối chiếu từng bài.
 - Lịch gợi ý dựa trên: mức đã tập, số ngày mỗi tuần, các nơi tập được, môn thích, chỗ đang đau. Từ 3 ngày mỗi tuần thì buổi sức mạnh và buổi chạy, đạp xe, bơi xen kẽ. Người mới không được gợi ý bài khó; bài tạo lực lên chỗ đau bị loại.
 - Ngày nghỉ vẫn xem được buổi kế tiếp để tập nếu muốn.
-- Đêm trước ngủ dưới 6 giờ hoặc ngủ tệ (mức 1–2) thì gợi ý bản nhẹ: bớt một hiệp, ít phút hơn, không có bài khó. Người dùng vẫn chọn được bản đầy đủ. Mốc 6 giờ là quy tắc của app, không phải khuyến cáo y khoa.
+- Đêm trước ngủ dưới 6 giờ hoặc ngủ tệ (mức 1–2) thì gợi ý bản nhẹ: bớt một hiệp, ít phút hơn, không có bài khó. Người dùng vẫn chọn được bản đầy đủ. Mốc 6 giờ là quy tắc của app, không phải khuyến cáo y khoa. Hôm đó tab Tập và màn bài tập nhắc tập nhẹ hơn; kế hoạch bắt đầu bằng cách thêm bài là bản nhẹ, kế hoạch có sẵn thì có nút chuyển. Ngủ dưới 7 giờ thì giờ nên đi ngủ tối nay tính lùi 7 giờ từ giờ vừa dậy.
 - Trả lời "Có" cho câu hỏi bệnh tim, huyết áp cao, mang thai, đau ngực hoặc choáng khi vận động thì không tự lên lịch, khuyên hỏi bác sĩ. Không lưu cụ thể bệnh nào.
 - Câu trả lời, bài yêu thích và kế hoạch hôm nay chỉ lưu trên máy, tách theo tài khoản; đổi máy thì không theo sang. Kế hoạch chỉ dùng trong đúng ngày đó. Buổi tập đã lưu mới lên server.
 - Calo buổi tập: (MET − 1) × cân nặng × giờ, trừ 1 để không tính phần nghỉ hai lần. Chưa có cân nặng thì không ghi calo.

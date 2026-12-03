@@ -243,7 +243,7 @@ void main() {
     expect(find.text('Hôm nay bạn tập ngực và tay'), findsOneWidget);
     expect(find.text('Hít đất'), findsOneWidget);
 
-    await _tap(tester, find.text('Xem hình cơ →'));
+    await _tap(tester, find.text('Xem hình cơ'));
     expect(find.text('Đã tập: Ngực, Tay'), findsOneWidget);
   });
 

@@ -34,6 +34,14 @@ class TrainingPrefs {
     },
   );
 
+  /// Used where nothing has been answered yet.
+  static const beginner = TrainingPrefs(
+    experience: Experience.starting,
+    days: 2,
+    places: {},
+    needsAdvice: false,
+  );
+
   final Experience experience;
 
   /// Training days a week, from 2 to 5.

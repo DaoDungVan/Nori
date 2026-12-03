@@ -503,7 +503,8 @@
     }
   },
   "adviceEnough": "Bạn ngủ đủ 7 giờ, mức người lớn được khuyên mỗi đêm.",
-  "adviceShortTonight": "Ít hơn 7 giờ, mức người lớn được khuyên ngủ mỗi đêm. Tối nay thử đi ngủ sớm hơn 30 phút.",
+  "adviceShortTonight": "Ít hơn 7 giờ, mức người lớn được khuyên ngủ mỗi đêm. Nếu mai vẫn dậy lúc {wake}, tối nay thử đi ngủ trước {bed}.",
+  "@adviceShortTonight": {"placeholders":{"wake":{"type":"String"},"bed":{"type":"String"}}},
   "adviceShort": "Ít hơn 7 giờ, mức người lớn được khuyên ngủ mỗi đêm.",
   "adviceLighter": "Nếu hôm nay có tập, tab Tập sẽ gợi ý bản nhẹ hơn.",
   "adviceTalk": "Mấy ngày gần đây bạn ghi là không vui. Nói chuyện với người bạn tin cậy hoặc người có chuyên môn có thể giúp.",
@@ -536,6 +537,8 @@
   "planTired": "Đêm qua bạn ngủ ít hoặc không ngon, nên đây là bản nhẹ hơn.",
   "planShowFull": "Xem bản đầy đủ",
   "planShowLight": "Xem bản nhẹ",
+  "tiredToday": "Đêm qua bạn ngủ ít hoặc không ngon, hôm nay nên tập nhẹ hơn.",
+  "planLighten": "Chuyển sang bản nhẹ",
   "planLightNote": "Bản nhẹ: ít hiệp và ít phút hơn.",
   "exNameIntervalRun": "Chạy biến tốc",
   "exHowIntervalRun": "Chạy nhanh 1 phút rồi chạy chậm 2 phút, lặp lại. Khởi động trước 5 phút.",

@@ -105,7 +105,7 @@ void main() {
     }
     await _open(tester, server);
 
-    expect(find.textContaining('Tối nay thử đi ngủ sớm'), findsOneWidget);
+    expect(find.textContaining('tối nay thử đi ngủ trước'), findsOneWidget);
     expect(find.textContaining('tab Tập sẽ gợi ý'), findsOneWidget);
     expect(find.textContaining('người bạn tin cậy'), findsOneWidget);
     expect(find.byType(WeekChecks), findsOneWidget);

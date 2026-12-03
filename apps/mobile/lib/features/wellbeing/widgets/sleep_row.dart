@@ -46,7 +46,7 @@ class SleepRow extends StatelessWidget {
     }
 
     final times =
-        '${clockText(TimeOfDay.fromDateTime(sleep.bedAt))} → '
+        '${clockText(TimeOfDay.fromDateTime(sleep.bedAt))} – '
         '${clockText(TimeOfDay.fromDateTime(sleep.wokeAt))}';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

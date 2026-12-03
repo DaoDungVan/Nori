@@ -13,10 +13,16 @@ import 'training_labels.dart';
 
 /// Every exercise of the catalogue, filtered by kind or favourite.
 class LibraryPage extends StatefulWidget {
-  const LibraryPage({required this.training, required this.api, super.key});
+  const LibraryPage({
+    required this.training,
+    required this.api,
+    this.tired = false,
+    super.key,
+  });
 
   final TrainingController training;
   final ApiClient api;
+  final bool tired;
 
   @override
   State<LibraryPage> createState() => _LibraryPageState();
@@ -113,8 +119,12 @@ class _LibraryPageState extends State<LibraryPage> {
       ),
       onTap: () => Navigator.of(context).push(
         MaterialPageRoute<void>(
-          builder: (context) =>
-              ExercisePage(training: training, exercise: one, api: widget.api),
+          builder: (context) => ExercisePage(
+            training: training,
+            exercise: one,
+            api: widget.api,
+            tired: widget.tired,
+          ),
         ),
       ),
     );
