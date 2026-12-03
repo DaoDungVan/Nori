@@ -31,12 +31,12 @@ class SleepRow extends StatelessWidget {
     final sleep = wellbeing.sleep;
 
     if (sleep == null) {
-      return Wrap(
-        alignment: WrapAlignment.spaceBetween,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        spacing: 12,
+      // The button takes the whole width, so it sits under the line.
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 10,
         children: [
-          Text(l10n.sleepEmpty, style: theme.textTheme.bodyMedium),
+          Text(l10n.sleepEmpty, style: theme.textTheme.bodyLarge),
           FilledButton.tonal(
             onPressed: () => _open(context, null),
             child: Text(l10n.sleepAdd),
