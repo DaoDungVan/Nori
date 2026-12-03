@@ -8,6 +8,7 @@ import '../../../widgets/confirm_dialog.dart';
 import '../../../widgets/display_text.dart';
 import '../../../widgets/number_field.dart';
 import '../models/body_profile.dart';
+import 'daily_life_field.dart';
 
 /// The form for height, weight, birth year, sex and daily activity.
 class BodyFields extends StatefulWidget {
@@ -15,10 +16,12 @@ class BodyFields extends StatefulWidget {
     required this.onSubmit,
     this.initial,
     this.onDelete,
+    this.userId = '',
     super.key,
   });
 
   final BodyInput? initial;
+  final String userId;
   final Future<void> Function(BodyInput input) onSubmit;
   final Future<void> Function()? onDelete;
 
@@ -139,14 +142,9 @@ class _BodyFieldsState extends State<BodyFields> {
             value: _sex,
             onChanged: (value) => setState(() => _sex = value),
           ),
-          ChoiceField<ActivityLevel>(
-            label: l10n.bodyActivity,
-            options: {
-              ActivityLevel.mostlySitting: l10n.activityMostlySitting,
-              ActivityLevel.onFeet: l10n.activityOnFeet,
-              ActivityLevel.physicalWork: l10n.activityPhysicalWork,
-            },
-            value: _activity,
+          DailyLifeField(
+            userId: widget.userId,
+            initial: widget.initial?.activity,
             onChanged: (value) => setState(() => _activity = value),
           ),
           if (error != null)

@@ -1223,4 +1223,76 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get exHowRunWalk =>
       'Chạy chậm 1 phút rồi đi bộ 2 phút, lặp lại. Hợp với người mới tập chạy.';
+
+  @override
+  String get dailyJobStudent => 'Học sinh, sinh viên';
+
+  @override
+  String get dailyJobOffice => 'Làm văn phòng';
+
+  @override
+  String get dailyJobDriver => 'Lái ô tô';
+
+  @override
+  String get dailyJobSales => 'Bán hàng, phục vụ';
+
+  @override
+  String get dailyJobTeacher => 'Giáo viên';
+
+  @override
+  String get dailyJobHome => 'Nội trợ, chăm con';
+
+  @override
+  String get dailyJobBuilder => 'Phụ hồ, bốc vác';
+
+  @override
+  String get dailyJobFarmer => 'Làm nông';
+
+  @override
+  String get dailyJobOther => 'Khác';
+
+  @override
+  String dailyJobLevel(String level) {
+    return 'Tính gần đúng theo mức: $level.';
+  }
+
+  @override
+  String get dailyJobWhich => 'Một ngày của bạn giống mức nào nhất?';
+
+  @override
+  String bmiValue(String value) {
+    return 'BMI của bạn: $value';
+  }
+
+  @override
+  String get bmiWithin =>
+      'Cân nặng đang trong khoảng tham khảo so với chiều cao.';
+
+  @override
+  String get bmiAbove =>
+      'Cân nặng đang cao hơn khoảng tham khảo so với chiều cao.';
+
+  @override
+  String bmiRange(int min, int max) {
+    return 'Khoảng tham khảo cho chiều cao của bạn: $min–$max kg.';
+  }
+
+  @override
+  String get bmiNote => 'BMI chỉ để tham khảo, không tách được cơ với mỡ.';
+
+  @override
+  String energySuggested(String title) {
+    return '$title · Gợi ý';
+  }
+
+  @override
+  String get goalConfirmMaleAge =>
+      'Tôi đủ 18 tuổi và không có rối loạn ăn uống.';
+
+  @override
+  String get goalConfirmFemale =>
+      'Tôi không mang thai và không có rối loạn ăn uống.';
+
+  @override
+  String get goalConfirmMale => 'Tôi không có rối loạn ăn uống.';
 }

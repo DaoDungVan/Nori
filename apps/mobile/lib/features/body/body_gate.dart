@@ -12,12 +12,14 @@ class BodyGate extends StatefulWidget {
     required this.api,
     required this.onSignOut,
     required this.child,
+    this.userId = '',
     super.key,
   });
 
   final ApiClient api;
   final VoidCallback onSignOut;
   final Widget child;
+  final String userId;
 
   @override
   State<BodyGate> createState() => _BodyGateState();
@@ -53,6 +55,7 @@ class _BodyGateState extends State<BodyGate> {
     null => const Scaffold(body: Center(child: CircularProgressIndicator())),
     true => BodySetupPage(
       api: widget.api,
+      userId: widget.userId,
       onDone: () => setState(() => _ask = false),
       onSignOut: widget.onSignOut,
     ),

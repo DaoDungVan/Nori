@@ -9,9 +9,15 @@ import '../body_setup_page.dart';
 
 /// The profile row that opens the measurements again.
 class BodyTile extends StatelessWidget {
-  const BodyTile({required this.api, required this.onChanged, super.key});
+  const BodyTile({
+    required this.api,
+    required this.onChanged,
+    this.userId = '',
+    super.key,
+  });
 
   final ApiClient api;
+  final String userId;
 
   /// Called after the page closes: the target may have changed.
   final VoidCallback onChanged;
@@ -26,6 +32,7 @@ class BodyTile extends StatelessWidget {
         MaterialPageRoute<void>(
           builder: (context) => BodySetupPage(
             api: api,
+            userId: userId,
             initial: profile,
             onDone: () => Navigator.of(context).pop(),
           ),

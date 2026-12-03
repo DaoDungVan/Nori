@@ -49,6 +49,9 @@ class BodyInput {
 /// Why a number is not offered.
 enum EnergyLimit { underAge, underweight }
 
+/// Where the weight sits for the height.
+enum WeightBand { under, within, above }
+
 /// Worked out by the server. A null number must not be offered.
 class EnergyEstimate {
   const EnergyEstimate({
@@ -57,6 +60,9 @@ class EnergyEstimate {
     this.loseTargetKcal,
     this.maintainTargetKcal,
     this.limit,
+    this.bmi,
+    this.band,
+    this.referenceKg,
   });
 
   factory EnergyEstimate.fromJson(Map<String, Object?> json) => EnergyEstimate(
@@ -69,6 +75,12 @@ class EnergyEstimate {
       'underweight' => EnergyLimit.underweight,
       _ => null,
     },
+    bmi: (json['bmi'] as num?)?.toDouble(),
+    band: WeightBand.values.asNameMap()[json['weightBand']],
+    referenceKg: switch (json['referenceWeightKg']) {
+      {'min': final int min, 'max': final int max} => (min: min, max: max),
+      _ => null,
+    },
   );
 
   final int? restingKcal;
@@ -76,6 +88,9 @@ class EnergyEstimate {
   final int? loseTargetKcal;
   final int? maintainTargetKcal;
   final EnergyLimit? limit;
+  final double? bmi;
+  final WeightBand? band;
+  final ({int min, int max})? referenceKg;
 }
 
 class BodyProfile {
