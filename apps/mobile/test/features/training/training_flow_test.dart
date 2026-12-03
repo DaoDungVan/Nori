@@ -78,6 +78,9 @@ void main() {
 
     await _tap(tester, find.text('Đi bộ nhanh'));
     await _tap(tester, find.text('Thêm vào kế hoạch hôm nay'));
+    // The message about the first add covers the button until it leaves.
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
     await _tap(tester, find.text('Thêm vào kế hoạch hôm nay'));
     await _tap(tester, find.byType(BackButton));
     await _tap(tester, find.byType(BackButton));

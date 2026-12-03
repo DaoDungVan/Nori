@@ -1346,4 +1346,54 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get jobTextChange => 'Tự chọn mức khác';
+
+  @override
+  String motionLabel(String name) {
+    return 'Hình minh họa động tác $name';
+  }
+
+  @override
+  String get motionNote => 'Hình minh họa đơn giản. Đau thì dừng.';
+
+  @override
+  String get exAvoidPushUp =>
+      'Tránh: võng lưng, đẩy mông cao, khuỷu tay xòe ngang vai.';
+
+  @override
+  String get exAvoidKneePushUp =>
+      'Tránh: gập ở hông, đẩy mông cao, đầu cúi xuống.';
+
+  @override
+  String get exAvoidSquat => 'Tránh: nhón gót, gối đổ vào trong, gù lưng.';
+
+  @override
+  String get exAvoidBridge => 'Tránh: ưỡn lưng quá mức, đẩy bằng mũi chân.';
+
+  @override
+  String get exAvoidLunge =>
+      'Tránh: gối trước đổ vào trong, nghiêng người ra trước nhiều.';
+
+  @override
+  String get exAvoidCrunch => 'Tránh: kéo cổ bằng tay, bật người lên bằng đà.';
+
+  @override
+  String get exAvoidWallPushUp => 'Tránh: võng lưng, nhún vai lên tai.';
+
+  @override
+  String get exAvoidJumpingJack =>
+      'Tránh: tiếp đất mạnh bằng gót, khóa thẳng gối.';
+
+  @override
+  String exerciseKcal(int kcal, int minutes, String weight) {
+    return 'Ước tính khoảng $kcal kcal cho $minutes phút, với cân nặng $weight kg.';
+  }
+
+  @override
+  String get exerciseKcalNoWeight =>
+      'Nhập cân nặng ở tab Hồ sơ để xem ước tính calo.';
+
+  @override
+  String exercisePlannedKcal(int kcal) {
+    return 'Ước tính đốt khoảng $kcal kcal';
+  }
 }

@@ -70,6 +70,8 @@ Dashboard và check-in nhanh; bốn nhật ký (sửa, xóa được); lịch s�
 
 ## Bài tập và lịch tập
 
+- Cả 39 bài có hình người cử động giữa hai tư thế (vẽ đơn giản trong app, chưa được huấn luyện viên duyệt); tám bài không cần dụng cụ thêm một dòng lỗi hay mắc. Tôn trọng chế độ giảm chuyển động.
+- Màn bài tập hiện calo ước tính cho 15 phút, lúc đang tập hiện cho phần đã lên kế hoạch; chưa có cân nặng thì không đưa số.
 - Thư viện 39 bài (đi bộ, chạy, đạp xe, bơi, hít đất và bài không cần tạ, tạ và máy, thể thao, yoga) là **dữ liệu mẫu** trong app. Độ nặng (MET) là giá trị gần đúng theo Compendium of Physical Activities 2011, chưa đối chiếu từng bài.
 - Lịch gợi ý dựa trên: mức đã tập, số ngày mỗi tuần, các nơi tập được, môn thích, chỗ đang đau. Từ 3 ngày mỗi tuần thì buổi sức mạnh và buổi chạy, đạp xe, bơi xen kẽ. Người mới không được gợi ý bài khó; bài tạo lực lên chỗ đau bị loại.
 - Ngày nghỉ vẫn xem được buổi kế tiếp để tập nếu muốn.

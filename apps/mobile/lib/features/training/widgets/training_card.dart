@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../api/api_client.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../home/widgets/today/section_card.dart';
 import '../catalog/exercise_catalog.dart';
@@ -11,9 +12,15 @@ import 'week_plan.dart';
 
 /// The week's schedule and what it suggests for today.
 class TrainingCard extends StatelessWidget {
-  const TrainingCard({required this.training, this.tired = false, super.key});
+  const TrainingCard({
+    required this.training,
+    required this.api,
+    this.tired = false,
+    super.key,
+  });
 
   final TrainingController training;
+  final ApiClient api;
 
   /// Last night was short or poor.
   final bool tired;
@@ -60,8 +67,10 @@ class TrainingCard extends StatelessWidget {
                     ),
                   ],
                   OutlinedButton.icon(
-                    onPressed: () =>
-                        _push(context, LibraryPage(training: training)),
+                    onPressed: () => _push(
+                      context,
+                      LibraryPage(training: training, api: api),
+                    ),
                     icon: const Icon(Icons.menu_book_outlined),
                     label: Text(l10n.libraryCount(exerciseCatalog.length)),
                   ),

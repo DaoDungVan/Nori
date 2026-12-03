@@ -78,6 +78,16 @@ class _SessionPageState extends State<SessionPage> {
     super.dispose();
   }
 
+  /// The planned minutes of a timed exercise, or its sets with their rest.
+  int? _kcal(CatalogExercise exercise, int times) {
+    final weight = _weightKg;
+    if (weight == null) return null;
+    final minutes = exercise.inSets
+        ? plannedSets(_prefs, times) * minutesPerSet
+        : plannedMinutes(exercise, _prefs, times);
+    return estimateKcal([(exercise, 1)], weightKg: weight, minutes: minutes);
+  }
+
   bool get _anyDone => _done.values.any((parts) => parts.isNotEmpty);
 
   void _tick(CatalogExercise exercise, int part, bool ticked) => setState(() {
@@ -161,6 +171,7 @@ class _SessionPageState extends State<SessionPage> {
                     child: SessionTile(
                       exercise: exercise,
                       planned: plannedText(l10n, exercise, _prefs, times),
+                      kcal: _kcal(exercise, times),
                       parts: exercise.inSets ? plannedSets(_prefs, times) : 1,
                       done: _done[exercise.id] ?? const {},
                       onChanged: (part, ticked) =>

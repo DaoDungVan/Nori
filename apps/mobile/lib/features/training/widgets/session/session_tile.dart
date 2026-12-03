@@ -4,12 +4,15 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../../widgets/soft_card.dart';
 import '../../catalog/exercise_text.dart';
 import '../../models/catalog_exercise.dart';
+import '../../motion/exercise_motions.dart';
+import '../../motion/motion_figure.dart';
 
 /// One exercise of the running session, with a chip for each set.
 class SessionTile extends StatelessWidget {
   const SessionTile({
     required this.exercise,
     required this.planned,
+    this.kcal,
     required this.parts,
     required this.done,
     required this.onChanged,
@@ -18,6 +21,9 @@ class SessionTile extends StatelessWidget {
 
   final CatalogExercise exercise;
   final String planned;
+
+  /// Estimated for the planned time, or null without a body weight.
+  final int? kcal;
 
   /// Sets to tick. A timed exercise has one.
   final int parts;
@@ -43,7 +49,16 @@ class SessionTile extends StatelessWidget {
                 fontWeight: FontWeight.w700,
               ),
             ),
+            if (exerciseMotions[exercise.id] case final motion?)
+              MotionFigure(
+                motion: motion,
+                label: l10n.motionLabel(name),
+                height: 120,
+              ),
+            if (kcal case final value?) Text(l10n.exercisePlannedKcal(value)),
             Text(how, style: theme.textTheme.bodySmall),
+            if (exerciseAvoid(l10n, exercise.id) case final avoid?)
+              Text(avoid, style: theme.textTheme.bodySmall),
             Wrap(
               spacing: 8,
               runSpacing: 4,

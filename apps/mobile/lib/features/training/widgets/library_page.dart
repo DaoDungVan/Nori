@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../api/api_client.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../widgets/breakpoints.dart';
 import '../../exercise/muscle_labels.dart';
@@ -12,9 +13,10 @@ import 'training_labels.dart';
 
 /// Every exercise of the catalogue, filtered by kind or favourite.
 class LibraryPage extends StatefulWidget {
-  const LibraryPage({required this.training, super.key});
+  const LibraryPage({required this.training, required this.api, super.key});
 
   final TrainingController training;
+  final ApiClient api;
 
   @override
   State<LibraryPage> createState() => _LibraryPageState();
@@ -111,7 +113,8 @@ class _LibraryPageState extends State<LibraryPage> {
       ),
       onTap: () => Navigator.of(context).push(
         MaterialPageRoute<void>(
-          builder: (context) => ExercisePage(training: training, exercise: one),
+          builder: (context) =>
+              ExercisePage(training: training, exercise: one, api: widget.api),
         ),
       ),
     );

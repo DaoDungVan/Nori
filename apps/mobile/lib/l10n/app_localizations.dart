@@ -2457,6 +2457,84 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Tự chọn mức khác'**
   String get jobTextChange;
+
+  /// No description provided for @motionLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hình minh họa động tác {name}'**
+  String motionLabel(String name);
+
+  /// No description provided for @motionNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hình minh họa đơn giản. Đau thì dừng.'**
+  String get motionNote;
+
+  /// No description provided for @exAvoidPushUp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tránh: võng lưng, đẩy mông cao, khuỷu tay xòe ngang vai.'**
+  String get exAvoidPushUp;
+
+  /// No description provided for @exAvoidKneePushUp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tránh: gập ở hông, đẩy mông cao, đầu cúi xuống.'**
+  String get exAvoidKneePushUp;
+
+  /// No description provided for @exAvoidSquat.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tránh: nhón gót, gối đổ vào trong, gù lưng.'**
+  String get exAvoidSquat;
+
+  /// No description provided for @exAvoidBridge.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tránh: ưỡn lưng quá mức, đẩy bằng mũi chân.'**
+  String get exAvoidBridge;
+
+  /// No description provided for @exAvoidLunge.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tránh: gối trước đổ vào trong, nghiêng người ra trước nhiều.'**
+  String get exAvoidLunge;
+
+  /// No description provided for @exAvoidCrunch.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tránh: kéo cổ bằng tay, bật người lên bằng đà.'**
+  String get exAvoidCrunch;
+
+  /// No description provided for @exAvoidWallPushUp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tránh: võng lưng, nhún vai lên tai.'**
+  String get exAvoidWallPushUp;
+
+  /// No description provided for @exAvoidJumpingJack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tránh: tiếp đất mạnh bằng gót, khóa thẳng gối.'**
+  String get exAvoidJumpingJack;
+
+  /// No description provided for @exerciseKcal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ước tính khoảng {kcal} kcal cho {minutes} phút, với cân nặng {weight} kg.'**
+  String exerciseKcal(int kcal, int minutes, String weight);
+
+  /// No description provided for @exerciseKcalNoWeight.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập cân nặng ở tab Hồ sơ để xem ước tính calo.'**
+  String get exerciseKcalNoWeight;
+
+  /// No description provided for @exercisePlannedKcal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ước tính đốt khoảng {kcal} kcal'**
+  String exercisePlannedKcal(int kcal);
 }
 
 class _AppLocalizationsDelegate

@@ -598,5 +598,21 @@
   "jobTextFirst": "Bạn bấm “Để AI xếp mức” trước nhé.",
   "jobTextYear": "Bạn nhập năm sinh ở trên trước nhé.",
   "jobTextFailed": "Chưa xếp được. Bạn chọn mức giống nhất nhé.",
-  "jobTextChange": "Tự chọn mức khác"
+  "jobTextChange": "Tự chọn mức khác",
+  "motionLabel": "Hình minh họa động tác {name}",
+  "@motionLabel": {"placeholders":{"name":{"type":"String"}}},
+  "motionNote": "Hình minh họa đơn giản. Đau thì dừng.",
+  "exAvoidPushUp": "Tránh: võng lưng, đẩy mông cao, khuỷu tay xòe ngang vai.",
+  "exAvoidKneePushUp": "Tránh: gập ở hông, đẩy mông cao, đầu cúi xuống.",
+  "exAvoidSquat": "Tránh: nhón gót, gối đổ vào trong, gù lưng.",
+  "exAvoidBridge": "Tránh: ưỡn lưng quá mức, đẩy bằng mũi chân.",
+  "exAvoidLunge": "Tránh: gối trước đổ vào trong, nghiêng người ra trước nhiều.",
+  "exAvoidCrunch": "Tránh: kéo cổ bằng tay, bật người lên bằng đà.",
+  "exAvoidWallPushUp": "Tránh: võng lưng, nhún vai lên tai.",
+  "exAvoidJumpingJack": "Tránh: tiếp đất mạnh bằng gót, khóa thẳng gối.",
+  "exerciseKcal": "Ước tính khoảng {kcal} kcal cho {minutes} phút, với cân nặng {weight} kg.",
+  "@exerciseKcal": {"placeholders":{"kcal":{"type":"int"},"minutes":{"type":"int"},"weight":{"type":"String"}}},
+  "exerciseKcalNoWeight": "Nhập cân nặng ở tab Hồ sơ để xem ước tính calo.",
+  "exercisePlannedKcal": "Ước tính đốt khoảng {kcal} kcal",
+  "@exercisePlannedKcal": {"placeholders":{"kcal":{"type":"int"}}}
 }
