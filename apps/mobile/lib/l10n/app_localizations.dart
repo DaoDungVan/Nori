@@ -2247,6 +2247,126 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Chạy chậm 1 phút rồi đi bộ 2 phút, lặp lại. Hợp với người mới tập chạy.'**
   String get exHowRunWalk;
+
+  /// No description provided for @dailyJobStudent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Học sinh, sinh viên'**
+  String get dailyJobStudent;
+
+  /// No description provided for @dailyJobOffice.
+  ///
+  /// In vi, this message translates to:
+  /// **'Làm văn phòng'**
+  String get dailyJobOffice;
+
+  /// No description provided for @dailyJobDriver.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lái ô tô'**
+  String get dailyJobDriver;
+
+  /// No description provided for @dailyJobSales.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bán hàng, phục vụ'**
+  String get dailyJobSales;
+
+  /// No description provided for @dailyJobTeacher.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giáo viên'**
+  String get dailyJobTeacher;
+
+  /// No description provided for @dailyJobHome.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nội trợ, chăm con'**
+  String get dailyJobHome;
+
+  /// No description provided for @dailyJobBuilder.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phụ hồ, bốc vác'**
+  String get dailyJobBuilder;
+
+  /// No description provided for @dailyJobFarmer.
+  ///
+  /// In vi, this message translates to:
+  /// **'Làm nông'**
+  String get dailyJobFarmer;
+
+  /// No description provided for @dailyJobOther.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khác'**
+  String get dailyJobOther;
+
+  /// No description provided for @dailyJobLevel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tính gần đúng theo mức: {level}.'**
+  String dailyJobLevel(String level);
+
+  /// No description provided for @dailyJobWhich.
+  ///
+  /// In vi, this message translates to:
+  /// **'Một ngày của bạn giống mức nào nhất?'**
+  String get dailyJobWhich;
+
+  /// No description provided for @bmiValue.
+  ///
+  /// In vi, this message translates to:
+  /// **'BMI của bạn: {value}'**
+  String bmiValue(String value);
+
+  /// No description provided for @bmiWithin.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cân nặng đang trong khoảng tham khảo so với chiều cao.'**
+  String get bmiWithin;
+
+  /// No description provided for @bmiAbove.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cân nặng đang cao hơn khoảng tham khảo so với chiều cao.'**
+  String get bmiAbove;
+
+  /// No description provided for @bmiRange.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khoảng tham khảo cho chiều cao của bạn: {min}–{max} kg.'**
+  String bmiRange(int min, int max);
+
+  /// No description provided for @bmiNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'BMI chỉ để tham khảo, không tách được cơ với mỡ.'**
+  String get bmiNote;
+
+  /// No description provided for @energySuggested.
+  ///
+  /// In vi, this message translates to:
+  /// **'{title} · Gợi ý'**
+  String energySuggested(String title);
+
+  /// No description provided for @goalConfirmMaleAge.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tôi đủ 18 tuổi và không có rối loạn ăn uống.'**
+  String get goalConfirmMaleAge;
+
+  /// No description provided for @goalConfirmFemale.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tôi không mang thai và không có rối loạn ăn uống.'**
+  String get goalConfirmFemale;
+
+  /// No description provided for @goalConfirmMale.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tôi không có rối loạn ăn uống.'**
+  String get goalConfirmMale;
 }
 
 class _AppLocalizationsDelegate

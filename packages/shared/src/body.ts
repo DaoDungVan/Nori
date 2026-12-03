@@ -24,6 +24,11 @@ export const energyEstimateSchema = z.object({
   loseTargetKcal: z.int().nullable(),
   maintainTargetKcal: z.int().nullable(),
   limit: z.enum(['under_age', 'underweight']).nullable(),
+  /** Weight over height squared, cut to one decimal. Adults only. */
+  bmi: z.number().nullable(),
+  weightBand: z.enum(['under', 'within', 'above']).nullable(),
+  /** Whole kilograms that fall within the band for this height. */
+  referenceWeightKg: z.object({ min: z.int(), max: z.int() }).nullable(),
 })
 
 export const bodyProfileSchema = z.object({

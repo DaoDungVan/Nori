@@ -5,11 +5,13 @@ import '../../../l10n/app_localizations.dart';
 import '../../../widgets/display_text.dart';
 import '../../../widgets/soft_card.dart';
 import '../models/body_profile.dart';
+import 'weight_summary.dart';
 
 /// What the body burns, and the daily targets that may be offered.
 class EnergyResult extends StatefulWidget {
   const EnergyResult({
     required this.estimate,
+    required this.input,
     required this.onUse,
     required this.onLater,
     required this.onBack,
@@ -18,6 +20,9 @@ class EnergyResult extends StatefulWidget {
   });
 
   final EnergyEstimate estimate;
+
+  /// What the estimate was worked out from.
+  final BodyInput input;
 
   /// The daily target saved now, or null when none is.
   final int? current;
@@ -62,6 +67,15 @@ class _EnergyResultState extends State<EnergyResult> {
     }
   }
 
+  /// Age is known from the birth year, except for someone who may be 17 still.
+  String _confirmText(AppLocalizations l10n) {
+    final female = widget.input.sex == Sex.female;
+    if (DateTime.now().year - widget.input.birthYear <= 18) {
+      return female ? l10n.goalConfirm : l10n.goalConfirmMaleAge;
+    }
+    return female ? l10n.goalConfirmFemale : l10n.goalConfirmMale;
+  }
+
   Widget _option(String title, String meaning, int kcal) {
     final l10n = AppLocalizations.of(context);
     final picked = _target == kcal;
@@ -88,6 +102,23 @@ class _EnergyResultState extends State<EnergyResult> {
     final lose = estimate.loseTargetKcal;
     final maintain = estimate.maintainTargetKcal;
     final minor = estimate.limit == EnergyLimit.underAge;
+    final suggested = switch (estimate.band) {
+      WeightBand.above when lose != null => lose,
+      WeightBand.within => maintain,
+      _ => null,
+    };
+    String named(String title, int kcal) =>
+        kcal == suggested ? l10n.energySuggested(title) : title;
+    final choices = [
+      if (lose != null)
+        _option(named(l10n.energyLose, lose), l10n.energyLoseMeaning, lose),
+      if (maintain != null)
+        _option(
+          named(l10n.energyMaintain, maintain),
+          l10n.energyMaintainMeaning,
+          maintain,
+        ),
+    ];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -96,6 +127,7 @@ class _EnergyResultState extends State<EnergyResult> {
         if (minor)
           Text(l10n.energyUnderAge)
         else ...[
+          WeightSummary(estimate: estimate),
           if (burn != null) ...[
             Text(l10n.energyTitle, textAlign: TextAlign.center),
             Text(
@@ -117,14 +149,12 @@ class _EnergyResultState extends State<EnergyResult> {
           Text(l10n.energyChoose, style: theme.textTheme.titleMedium),
           if (widget.current case final current?)
             Text(l10n.energyCurrent(formatNumber(current))),
-          if (lose != null)
-            _option(l10n.energyLose, l10n.energyLoseMeaning, lose),
-          if (maintain != null)
-            _option(l10n.energyMaintain, l10n.energyMaintainMeaning, maintain),
+          // The suggested one goes first; nothing is picked for the user.
+          ...(suggested == maintain ? choices.reversed : choices),
           CheckboxListTile(
             value: _confirmed,
             onChanged: (value) => setState(() => _confirmed = value ?? false),
-            title: Text(l10n.goalConfirm),
+            title: Text(_confirmText(l10n)),
             controlAffinity: ListTileControlAffinity.leading,
             contentPadding: EdgeInsets.zero,
           ),

@@ -24,6 +24,9 @@ describe('energy estimate', () => {
       loseTargetKcal: 1430,
       maintainTargetKcal: 1930,
       limit: null,
+      bmi: 22.4,
+      weightBand: 'within',
+      referenceWeightKg: { min: 54, max: 66 },
     })
     expect(estimateEnergy({ ...ADULT, sex: 'female' }, YEAR).restingKcal).toBe(1442)
   })
@@ -39,6 +42,11 @@ describe('energy estimate', () => {
     expect(thin.loseTargetKcal).toBeNull()
   })
 
+  test('sets the weight band at 18.5 and 23', () => {
+    const band = (weightKg: number) => estimateEnergy({ ...ADULT, weightKg }, YEAR).weightBand
+    expect([53, 54, 66, 67].map(band)).toEqual(['under', 'within', 'within', 'above'])
+  })
+
   test('offers no numbers to a child', () => {
     expect(estimateEnergy({ ...ADULT, birthYear: YEAR - 17 }, YEAR)).toEqual({
       restingKcal: null,
@@ -46,6 +54,9 @@ describe('energy estimate', () => {
       loseTargetKcal: null,
       maintainTargetKcal: null,
       limit: 'under_age',
+      bmi: null,
+      weightBand: null,
+      referenceWeightKg: null,
     })
   })
 })

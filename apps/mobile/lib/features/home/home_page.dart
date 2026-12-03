@@ -22,8 +22,7 @@ import 'widgets/side_nav.dart';
 import 'widgets/tab_stack.dart';
 import 'widgets/today/over_notice.dart';
 
-/// The signed-in app: today, training and the profile. A wide window gets
-/// side navigation, a narrow one the floating tabs.
+/// Today, training and the profile; a wide window gets side navigation.
 class HomePage extends StatefulWidget {
   const HomePage({
     required this.name,
@@ -174,6 +173,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                         child: ProfileView(
                           name: widget.name,
                           api: widget.api,
+                          userId: widget.userId,
                           day: _day,
                           onSignOut: _signOut,
                         ),

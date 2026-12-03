@@ -108,6 +108,7 @@ class _AuthGateState extends State<AuthGate> {
     return BodyGate(
       key: ValueKey(session.token),
       api: api,
+      userId: session.userId,
       onSignOut: _signOut,
       child: HomePage(
         name: session.name,

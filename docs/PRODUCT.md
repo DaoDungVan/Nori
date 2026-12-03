@@ -51,6 +51,10 @@ Dashboard và check-in nhanh; bốn nhật ký (sửa, xóa được); lịch s�
 - Người dùng mới nhập chiều cao, cân nặng, năm sinh, giới tính và mức vận động thường ngày trước khi vào app. Chỉ dùng để ước tính; sửa và xóa được ở Hồ sơ.
 - Server tính (`apps/api/src/server/body/energy.ts`): lúc nghỉ theo Mifflin-St Jeor 1990; nhân hệ số vận động 1,2 / 1,375 / 1,55 (lựa chọn gần đúng, chưa tính buổi tập vì app cộng riêng); giảm cân là bớt 500 kcal theo hướng dẫn AHA/ACC/TOS 2013, không dưới 1200.
 - Dưới 18 tuổi: không đưa con số nào. Thiếu cân (BMI dưới 18,5): không đề xuất giảm.
+- Màn kết quả hiện BMI và khoảng cân tham khảo (BMI 18,5–22,9). Từ 23 thì ghi “cao hơn khoảng tham khảo” và gợi ý giảm cân; trong khoảng thì gợi ý giữ cân. Mốc 23 là điểm hành động y tế công cộng của WHO cho người châu Á ([Lancet 2004](https://pubmed.ncbi.nlm.nih.gov/14726171/)). Chỉ gợi ý, không chọn sẵn.
+- BMI không tách được cơ với mỡ và không cho biết thiếu chất: app không kết luận gì về dinh dưỡng từ chiều cao, cân nặng.
+- Câu hỏi sinh hoạt hằng ngày là chọn nghề, xếp gần đúng vào ba mức; chọn “Khác” thì tự chọn mức. Server chỉ lưu mức, tên nghề lưu trên máy.
+- Ô xác nhận ở màn này chỉ hỏi tuổi khi năm sinh chưa chắc đủ 18, và chỉ hỏi mang thai với nữ.
 - Không chọn sẵn mục tiêu cho người dùng; đặt mục tiêu vẫn phải xác nhận.
 
 ## Bài tập và lịch tập

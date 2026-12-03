@@ -18,11 +18,15 @@ class BodySetupPage extends StatefulWidget {
     required this.onDone,
     this.initial,
     this.onSignOut,
+    this.userId = '',
     super.key,
   });
 
   final ApiClient api;
   final VoidCallback onDone;
+
+  /// Whose job label to remember on this device.
+  final String userId;
 
   /// The measurements being changed. Null the first time.
   final BodyProfile? initial;
@@ -93,6 +97,7 @@ class _BodySetupPageState extends State<BodySetupPage> {
                   Center(child: NoriMascot(label: l10n.mascotLabel, size: 96)),
                   if (estimate == null)
                     BodyFields(
+                      userId: widget.userId,
                       initial: _entered,
                       onSubmit: _save,
                       onDelete: widget.initial == null ? null : _delete,
@@ -100,6 +105,7 @@ class _BodySetupPageState extends State<BodySetupPage> {
                   else
                     EnergyResult(
                       estimate: estimate,
+                      input: _entered!,
                       current: _current,
                       onUse: _useTarget,
                       onLater: widget.onDone,

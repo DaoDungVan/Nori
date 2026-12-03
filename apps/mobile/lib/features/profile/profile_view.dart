@@ -21,6 +21,7 @@ class ProfileView extends StatelessWidget {
     required this.api,
     required this.day,
     required this.onSignOut,
+    this.userId = '',
     super.key,
   });
 
@@ -28,6 +29,7 @@ class ProfileView extends StatelessWidget {
   final ApiClient api;
   final DayController day;
   final VoidCallback onSignOut;
+  final String userId;
 
   Future<void> _signOut(BuildContext context) async {
     final l10n = AppLocalizations.of(context);
@@ -67,7 +69,7 @@ class ProfileView extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 20),
-            BodyTile(api: api, onChanged: day.load),
+            BodyTile(api: api, userId: userId, onChanged: day.load),
             const SizedBox(height: 8),
             SoftCard(
               child: ListTile(
